@@ -162,6 +162,11 @@ input:focus {
     opacity: 0.9;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .extra-links {
     margin-top: 22px;
     text-align: center;
@@ -187,15 +192,33 @@ input:focus {
 
 #message {
     display: none;
-    padding: 12px;
+    padding: 14px;
     margin-top: 15px;
     border-radius: 8px;
-    background: #eef0ff;
-    color: #5543a5;
     font-size: 14px;
+    line-height: 1.6;
+}
+
+.success {
+    background: #e2f7eb;
+    color: #187443;
+}
+
+.error {
+    background: #fff0e5;
+    color: #a34518;
+}
+
+#nameBox {
+    display: none;
+}
+
+#backToLogin {
+    display: none;
 }
 
 @media (max-width: 850px) {
+
     .container {
         flex-direction: column;
     }
@@ -289,21 +312,33 @@ input:focus {
 
             <div class="role-selector">
 
-                <button class="role active"
-                    id="student"
-                    onclick="selectRole('student')">
+                <button type="button"
+                    class="role active"
+                    id="student">
                     🎓 Student
                 </button>
 
-                <button class="role"
-                    id="teacher"
-                    onclick="selectRole('teacher')">
+                <button type="button"
+                    class="role"
+                    id="teacher">
                     👨‍🏫 Teacher
                 </button>
 
             </div>
 
             <form id="loginForm">
+
+                <div id="nameBox">
+
+                    <label for="fullName">Full Name</label>
+
+                    <input type="text"
+                        id="fullName"
+                        maxlength="60"
+                        placeholder="Enter your full name"
+                        autocomplete="name">
+
+                </div>
 
                 <label for="email">Email address</label>
 
@@ -321,8 +356,11 @@ input:focus {
                     autocomplete="current-password"
                     required>
 
-                <button class="login-button" type="submit">
-                    Sign In
+                <button class="login-button"
+                    id="submitButton"
+                    type="submit"
+                    disabled>
+                    Connecting...
                 </button>
 
             </form>
@@ -331,16 +369,22 @@ input:focus {
 
             <div class="extra-links">
 
-                <button onclick="showMessage()">
+                <button type="button" id="forgotPassword">
                     Forgot password?
                 </button>
 
-                <br>
+                <div id="registrationLink">
 
-                New student?
+                    New student?
 
-                <button onclick="showMessage()">
-                    Create an account
+                    <button type="button" id="registerButton">
+                        Create an account
+                    </button>
+
+                </div>
+
+                <button type="button" id="backToLogin">
+                    Back to Sign In
                 </button>
 
             </div>
@@ -357,50 +401,525 @@ input:focus {
 
 </div>
 
-<script>
-let selectedRole = 'student';
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import {
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    sendEmailVerification,
+    sendPasswordResetEmail,
+    signOut,
+    reload
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const teacherUID = "KeJvbOCSSMf3XuzNh2gs4uNnGUR2";
+
+let selectedRole = "student";
+let registerMode = false;
+let busy = false;
+
+const form = document.getElementById("loginForm");
+
+const emailInput = document.getElementById("email");
+
+const passwordInput = document.getElementById("password");
+
+const nameInput = document.getElementById("fullName");
+
+const submitButton = document.getElementById("submitButton");
+
+const nameBox = document.getElementById("nameBox");
+
+
+function showMessage(text, success = false) {
+
+    const message = document.getElementById("message");
+
+    message.style.display = "block";
+
+    message.className = success ? "success" : "error";
+
+    message.textContent = text;
+
+}
+
+
+function clearMessage() {
+
+    document.getElementById("message").style.display = "none";
+
+}
+
 
 function selectRole(role) {
 
+    if (busy) return;
+
     selectedRole = role;
 
-    document.getElementById('student')
-        .classList.toggle('active', role === 'student');
+    registerMode = false;
 
-    document.getElementById('teacher')
-        .classList.toggle('active', role === 'teacher');
+    document.getElementById("student")
+        .classList.toggle("active", role === "student");
 
-    document.getElementById('heading').textContent =
-        role === 'student'
-        ? 'Welcome back!'
-        : 'Teacher Portal';
+    document.getElementById("teacher")
+        .classList.toggle("active", role === "teacher");
 
-    document.getElementById('subtitle').textContent =
-        role === 'student'
-        ? 'Sign in to your personal learning space.'
-        : 'Manage students, lessons and learning resources.';
+    document.getElementById("heading").textContent =
+        role === "teacher"
+        ? "Teacher Portal"
+        : "Welcome back!";
+
+    document.getElementById("subtitle").textContent =
+        role === "teacher"
+        ? "Manage students, lessons and learning resources."
+        : "Sign in to your personal learning space.";
+
+    nameBox.style.display = "none";
+
+    nameInput.required = false;
+
+    passwordInput.autocomplete = "current-password";
+
+    passwordInput.minLength = 0;
+
+    submitButton.textContent = "Sign In";
+
+    document.getElementById("registrationLink")
+        .style.display =
+        role === "student" ? "block" : "none";
+
+    document.getElementById("backToLogin")
+        .style.display = "none";
+
+    clearMessage();
+
 }
 
-function showMessage() {
 
-    const message = document.getElementById('message');
+function openRegistration() {
 
-    message.style.display = 'block';
+    if (busy) return;
 
-    message.textContent =
-        'Account services will be available after the secure authentication system is connected.';
+    selectRole("student");
+
+    registerMode = true;
+
+    document.getElementById("heading").textContent =
+        "Create your account";
+
+    document.getElementById("subtitle").textContent =
+        "Join your personal learning space. Your teacher will approve your account.";
+
+    nameBox.style.display = "block";
+
+    nameInput.required = true;
+
+    passwordInput.autocomplete = "new-password";
+
+    passwordInput.minLength = 8;
+
+    submitButton.textContent = "Create Account";
+
+    document.getElementById("registrationLink")
+        .style.display = "none";
+
+    document.getElementById("backToLogin")
+        .style.display = "inline-block";
+
 }
 
-document.getElementById('loginForm')
-    .addEventListener('submit', function(event) {
 
-        event.preventDefault();
+document.getElementById("student").onclick =
+    () => selectRole("student");
 
-        document.getElementById('password').value = '';
 
-        showMessage();
+document.getElementById("teacher").onclick =
+    () => selectRole("teacher");
 
-    });
+
+document.getElementById("registerButton").onclick =
+    openRegistration;
+
+
+document.getElementById("backToLogin").onclick =
+    () => selectRole("student");
+
+
+// PASSWORD RESET
+
+document.getElementById("forgotPassword")
+    .onclick = async function() {
+
+    if (busy) return;
+
+    const email = emailInput.value.trim();
+
+    if (!email || !emailInput.checkValidity()) {
+
+        showMessage("Please enter your email address first.");
+
+        return;
+
+    }
+
+    try {
+
+        await sendPasswordResetEmail(auth, email);
+
+        showMessage(
+            "If an account exists, a password reset email will be sent.",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage(
+            "Unable to send the reset email. Please try again."
+        );
+
+    }
+
+};
+
+
+// CREATE STUDENT PROFILE
+
+async function createStudentProfile(user, name) {
+
+    const userRef = doc(db, "users", user.uid);
+
+    const existing = await getDoc(userRef);
+
+    if (!existing.exists()) {
+
+        await setDoc(userRef, {
+
+            name: name,
+
+            email: user.email,
+
+            role: "student",
+
+            status: "pending",
+
+            createdAt: serverTimestamp()
+
+        });
+
+    }
+
+}
+
+
+// LOGIN AND REGISTRATION
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (busy) return;
+
+    clearMessage();
+
+    const email = emailInput.value.trim();
+
+    const password = passwordInput.value;
+
+    busy = true;
+
+    submitButton.disabled = true;
+
+    submitButton.textContent = "Please wait...";
+
+    try {
+
+        // STUDENT REGISTRATION
+
+        if (registerMode) {
+
+            const name = nameInput.value.trim();
+
+            if (!name || password.length < 8) {
+
+                showMessage(
+                    "Please enter your name and a password of at least 8 characters."
+                );
+
+                return;
+
+            }
+
+            const credential =
+                await createUserWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+            await createStudentProfile(
+                credential.user,
+                name
+            );
+
+            await sendEmailVerification(
+                credential.user
+            );
+
+            await signOut(auth);
+
+            busy = false;
+
+            selectRole("student");
+
+            showMessage(
+                "Account created successfully! Please verify your email and wait for your teacher's approval.",
+                true
+            );
+
+            return;
+
+        }
+
+
+        // SIGN IN
+
+        const credential =
+            await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+        const user = credential.user;
+
+        await reload(user);
+
+        await user.getIdToken(true);
+
+        const userRef = doc(db, "users", user.uid);
+
+        const userDoc = await getDoc(userRef);
+
+        if (!userDoc.exists()) {
+
+            await signOut(auth);
+
+            showMessage(
+                "Your account profile is incomplete. Contact your teacher."
+            );
+
+            return;
+
+        }
+
+        const profile = userDoc.data();
+
+
+        // TEACHER LOGIN
+
+        if (selectedRole === "teacher") {
+
+            if (
+
+                user.uid === teacherUID &&
+
+                profile.role === "teacher" &&
+
+                profile.status === "active"
+
+            ) {
+
+                showMessage(
+                    "Login successful. Opening Teacher Portal...",
+                    true
+                );
+
+                window.location.replace("teacher.html");
+
+            } else {
+
+                await signOut(auth);
+
+                showMessage(
+                    "You do not have teacher access."
+                );
+
+            }
+
+            return;
+
+        }
+
+
+        // STUDENT LOGIN
+
+        if (profile.role !== "student") {
+
+            await signOut(auth);
+
+            showMessage(
+                "Please select the correct account type."
+            );
+
+            return;
+
+        }
+
+
+        // EMAIL VERIFICATION
+
+        if (!user.emailVerified) {
+
+            try {
+
+                await sendEmailVerification(user);
+
+                showMessage(
+                    "Please verify your email address. A new verification email has been sent."
+                );
+
+            } catch {
+
+                showMessage(
+                    "Please check your inbox or spam folder for the verification email."
+                );
+
+            }
+
+            await signOut(auth);
+
+            return;
+
+        }
+
+
+        // TEACHER APPROVAL
+
+        if (profile.status === "pending") {
+
+            await signOut(auth);
+
+            showMessage(
+                "Your account is waiting for teacher approval."
+            );
+
+            return;
+
+        }
+
+
+        // SUSPENDED ACCOUNT
+
+        if (profile.status !== "active") {
+
+            await signOut(auth);
+
+            showMessage(
+                "Your account is not active. Please contact your teacher."
+            );
+
+            return;
+
+        }
+
+
+        // OPEN STUDENT PORTAL
+
+        showMessage(
+            "Login successful. Opening your learning space...",
+            true
+        );
+
+        window.location.replace("student.html");
+
+
+    } catch (error) {
+
+        const messages = {
+
+            "auth/email-already-in-use":
+                "This email is already registered. Please sign in.",
+
+            "auth/invalid-email":
+                "Please enter a valid email address.",
+
+            "auth/invalid-credential":
+                "Incorrect email or password.",
+
+            "auth/user-not-found":
+                "Incorrect email or password.",
+
+            "auth/wrong-password":
+                "Incorrect email or password.",
+
+            "auth/weak-password":
+                "Please choose a stronger password.",
+
+            "auth/too-many-requests":
+                "Too many attempts. Please try again later.",
+
+            "auth/network-request-failed":
+                "Please check your internet connection.",
+
+            "auth/user-disabled":
+                "This account has been disabled.",
+
+            "auth/unauthorized-domain":
+                "This website domain is not authorised in Firebase.",
+
+            "permission-denied":
+                "Database permission denied."
+
+        };
+
+        showMessage(
+
+            messages[error.code] ||
+
+            "Unable to complete the request. " +
+            (error.code || "Please try again.")
+
+        );
+
+        if (auth.currentUser) {
+
+            await signOut(auth).catch(() => {});
+
+        }
+
+    } finally {
+
+        busy = false;
+
+        submitButton.disabled = false;
+
+        submitButton.textContent =
+            registerMode ? "Create Account" : "Sign In";
+
+        passwordInput.value = "";
+
+    }
+
+});
+
+
+// ENABLE LOGIN WHEN FIREBASE IS LOADED
+
+submitButton.disabled = false;
+
+submitButton.textContent = "Sign In";
+
 </script>
 
 </body>
