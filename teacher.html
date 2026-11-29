@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:'Segoe UI',Arial,sans-serif;
+background:#f3f5fc;
+color:#202b4b;
+}
+.sidebar{
+position:fixed;
+width:250px;
+height:100vh;
+background:linear-gradient(160deg,#17213e,#343267);
+color:white;
+padding:22px 15px;
+overflow:auto;
+}
+.logo{
+font-size:23px;
+font-weight:bold;
+padding:10px;
+margin-bottom:25px;
+}
+.sidebar button{
+width:100%;
+text-align:left;
+background:none;
+border:0;
+color:white;
+padding:15px;
+border-radius:10px;
+font-size:15px;
+cursor:pointer;
+margin-bottom:5px;
+}
+.sidebar button:hover,
+.sidebar button.active{
+background:#7569c4;
+}
+.main{
+margin-left:250px;
+padding:30px;
+}
+h1,h2,h3{margin-top:0}
+.muted{color:#788198;line-height:1.6}
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin:25px 0;
+}
+.stat{
+padding:25px;
+border-radius:18px;
+}
+.stat strong{
+display:block;
+font-size:35px;
+margin-top:10px;
+}
+.card{
+background:white;
+border:1px solid #e4e7f1;
+border-radius:18px;
+padding:25px;
+margin-bottom:20px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+.action{
+padding:25px;
+border-radius:18px;
+cursor:pointer;
+border:0;
+text-align:left;
+color:#202b4b;
+font:inherit;
+}
+.action:hover{filter:brightness(.97)}
+.action span{
+display:block;
+font-size:32px;
+margin-bottom:12px;
+}
+.action strong{font-size:19px}
+label{
+display:block;
+font-weight:600;
+margin:12px 0 6px;
+}
+input,textarea,select{
+width:100%;
+padding:13px;
+border:1px solid #dce0ec;
+border-radius:9px;
+font:inherit;
+}
+.primary,.secondary,.danger{
+border:0;
+border-radius:9px;
+padding:13px 20px;
+font-weight:600;
+cursor:pointer;
+margin-top:15px;
+}
+.primary{
+background:linear-gradient(120deg,#6352cf,#8546d9);
+color:white;
+}
+.secondary{
+background:#eee9ff;
+color:#6342bf;
+}
+.danger{
+background:#fce4e4;
+color:#b42332;
+}
+.page{display:none}
+.page.active{display:block}
+.record{
+padding:18px;
+margin:12px 0;
+background:#f5f6fc;
+border-radius:12px;
+overflow-wrap:anywhere;
+}
+.record p{
+white-space:pre-wrap;
+}
+.question{
+background:#f4f2ff;
+padding:20px;
+border-radius:12px;
+margin:15px 0;
+}
+.notice{
+background:#fff3d7;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+font-size:14px;
+}
+@media(max-width:900px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+.sidebar nav{
+display:flex;
+overflow:auto;
+}
+.sidebar button{min-width:150px}
+.main{margin:0;padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div class="logo">
+🎓 Student Personal Space
+<p style="font-size:13px;font-weight:normal">
+Teacher Administration
+</p>
+</div>
+
+<nav id="menu"></nav>
+
+<button onclick="location.href='student.html'">
+👁 Preview Student Portal
+</button>
+
+<button onclick="location.href='index.html'">
+🚪 Exit
+</button>
+
+</aside>
+
+<main class="main">
+
+<h1>Welcome, Teacher! 👋</h1>
+
+<p class="muted">
+Manage your students, lessons and learning resources.
+</p>
+
+<div class="notice">
+Demo mode: Use fictional information only.
+Changes are temporary and are not yet shared
+with the Student Portal.
+</div>
+
+<section id="dashboard" class="page active">
+
+<div class="stats">
+
+<div class="stat" style="background:#e6e0ff">
+👥 Students
+<strong id="studentCount">0</strong>
+</div>
+
+<div class="stat" style="background:#dcecff">
+📖 Lessons
+<strong id="lessonCount">0</strong>
+</div>
+
+<div class="stat" style="background:#d9f4e7">
+📝 Tests
+<strong id="testCount">0</strong>
+</div>
+
+<div class="stat" style="background:#ffebcb">
+📚 Resources
+<strong id="libraryCount">0</strong>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Quick Actions</h2>
+
+<div class="grid">
+
+<button class="action"
+style="background:#e8e1ff"
+onclick="showPage('students')">
+<span>👤</span>
+<strong>Add Student</strong>
+<p>Create a student profile.</p>
+</button>
+
+<button class="action"
+style="background:#dcecff"
+onclick="showPage('lessons')">
+<span>📖</span>
+<strong>Create New Lesson</strong>
+<p>Add learning materials and explanations.</p>
+</button>
+
+<button class="action"
+style="background:#d9f4e7"
+onclick="showPage('tests')">
+<span>📝</span>
+<strong>Create Practice Test</strong>
+<p>Create automatically marked quizzes.</p>
+</button>
+
+<button class="action"
+style="background:#ffebcb"
+onclick="showPage('library')">
+<span>📚</span>
+<strong>Manage Digital Library</strong>
+<p>Add books, PDFs and useful resources.</p>
+</button>
+
+<button class="action"
+style="background:#fce0ed"
+onclick="showPage('listening')">
+<span>🎧</span>
+<strong>Add Listening Activity</strong>
+<p>Add audio and comprehension tasks.</p>
+</button>
+
+<button class="action"
+style="background:#d8f2f5"
+onclick="showPage('homework')">
+<span>📋</span>
+<strong>Assign Homework</strong>
+<p>Create personalised assignments.</p>
+</button>
+
+</div>
+</div>
+
+</section>
+
+<div id="dynamicPages"></div>
+
+<section id="tests" class="page">
+
+<div class="card">
+
+<h2>📝 Test Builder</h2>
+
+<form id="testForm">
+
+<label>Test Title</label>
+<input name="title" required
+placeholder="e.g. Present Perfect Test">
+
+<label>English Level</label>
+<select name="level">
+<option>A1</option>
+<option>A2</option>
+<option>B1</option>
+<option>B2</option>
+<option>C1</option>
+</select>
+
+<label>Skill</label>
+<select name="skill">
+<option>Grammar</option>
+<option>Vocabulary</option>
+<option>Reading</option>
+<option>Listening</option>
+</select>
+
+<label>Instructions</label>
+<textarea name="instructions" rows="3"
+placeholder="Choose the correct answer."></textarea>
+
+<div id="questions"></div>
+
+<button type="button" class="secondary"
+onclick="addQuestion()">
++ Add Question
+</button>
+
+<button class="primary" type="submit">
+Save Test
+</button>
+
+</form>
+
+</div>
+
+<div class="card">
+<h2>Created Tests</h2>
+<div id="testsList"></div>
+</div>
+
+</section>
+
+<section id="results" class="page">
+
+<div class="card">
+<h2>📊 Student Results</h2>
+<p class="muted">
+Student results will appear here after the
+database and authentication are connected.
+</p>
+</div>
+
+</section>
+
+<footer class="muted" style="font-size:13px">
+Student Personal Space © 2026 · Teacher Portal
+</footer>
+
+</main>
+
+<script>
+
+const navigation=[
+['dashboard','🏠 Dashboard'],
+['students','👥 Manage Students'],
+['lessons','📖 Manage Lessons'],
+['tests','📝 Test Builder'],
+['results','📊 Student Results'],
+['library','📚 Digital Library'],
+['listening','🎧 Listening Lab'],
+['homework','📋 Homework'],
+['feedback','💬 Teacher Feedback']
+];
+
+const data={
+students:[],
+lessons:[],
+tests:[],
+library:[],
+listening:[],
+homework:[],
+feedback:[]
+};
+
+const levels=['A1','A2','B1','B2','C1'];
+
+const configs={
+
+students:{
+title:'Manage Students',
+button:'Save Student',
+fields:[
+['name','Student Name','text'],
+['email','Email Address','email'],
+['level','English Level',levels],
+['goal','Learning Goals','textarea']
+]},
+
+lessons:{
+title:'Manage Lessons',
+button:'Save Lesson',
+fields:[
+['title','Lesson Title','text'],
+['level','English Level',levels],
+['date','Lesson Date','date'],
+['objective','Learning Objectives','textarea'],
+['content','Lesson Content','textarea'],
+['examples','Examples and Exercises','textarea'],
+['link','Additional Resource Link','url']
+]},
+
+library:{
+title:'Digital Library',
+button:'Add Resource',
+fields:[
+['title','Book or Resource Title','text'],
+['author','Author or Publisher','text'],
+['category','Category',[
+'Grammar','Vocabulary','Reading',
+'IELTS','EAP','Fiction',
+'Non-fiction','Reference'
+]],
+['level','English Level',levels],
+['description','Description','textarea'],
+['link','Book, PDF or Resource URL','url']
+]},
+
+listening:{
+title:'Listening Lab',
+button:'Save Listening Activity',
+fields:[
+['title','Activity Title','text'],
+['level','English Level',levels],
+['link','Audio or Video URL','url'],
+['instructions','Listening Instructions','textarea'],
+['transcript','Transcript','textarea'],
+['task','Comprehension Tasks','textarea']
+]},
+
+homework:{
+title:'Assign Homework',
+button:'Save Homework',
+fields:[
+['title','Homework Title','text'],
+['student','Assign to Student','text'],
+['deadline','Deadline','date'],
+['instructions','Instructions','textarea'],
+['link','Resource Link','url']
+]},
+
+feedback:{
+title:'Teacher Feedback',
+button:'Save Feedback',
+fields:[
+['student','Student Name','text'],
+['strengths','Strengths','textarea'],
+['improvement','Areas for Improvement','textarea'],
+['nextsteps','Next Steps','textarea']
+]}
+
+};
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(
+p=>p.classList.remove('active')
+);
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('#menu button').forEach(
+b=>b.classList.toggle('active',b.dataset.page===id)
+);
+
+window.scrollTo(0,0);
+
+}
+
+navigation.forEach(([id,label])=>{
+
+const button=document.createElement('button');
+button.textContent=label;
+button.dataset.page=id;
+button.onclick=()=>showPage(id);
+
+if(id==='dashboard'){
+button.classList.add('active');
+}
+
+document.getElementById('menu').appendChild(button);
+
+});
+
+Object.entries(configs).forEach(([id,config])=>{
+
+const section=document.createElement('section');
+section.id=id;
+section.className='page';
+
+const card=document.createElement('div');
+card.className='card';
+
+const heading=document.createElement('h2');
+heading.textContent=config.title;
+card.appendChild(heading);
+
+const form=document.createElement('form');
+
+config.fields.forEach(([name,label,type],i)=>{
+
+const lab=document.createElement('label');
+lab.textContent=label;
+
+const fieldId=id+'-'+name;
+lab.htmlFor=fieldId;
+
+form.appendChild(lab);
+
+let field;
+
+if(Array.isArray(type)){
+
+field=document.createElement('select');
+
+type.forEach(value=>{
+
+const option=document.createElement('option');
+option.value=value;
+option.textContent=value;
+field.appendChild(option);
+
+});
+
+}else if(type==='textarea'){
+
+field=document.createElement('textarea');
+field.rows=5;
+
+}else{
+
+field=document.createElement('input');
+field.type=type;
+
+}
+
+field.name=name;
+field.id=fieldId;
+
+if(i===0)field.required=true;
+
+form.appendChild(field);
+
+});
+
+const save=document.createElement('button');
+save.type='submit';
+save.className='primary';
+save.textContent=config.button;
+form.appendChild(save);
+
+form.onsubmit=e=>{
+
+e.preventDefault();
+
+const record=Object.fromEntries(
+new FormData(form).entries()
+);
+
+data[id].push(record);
+form.reset();
+renderRecords(id);
+updateCounts();
+
+};
+
+card.appendChild(form);
+section.appendChild(card);
+
+const listCard=document.createElement('div');
+listCard.className='card';
+
+const listTitle=document.createElement('h2');
+listTitle.textContent='Saved Records';
+
+const list=document.createElement('div');
+list.id=id+'List';
+
+listCard.append(listTitle,list);
+section.appendChild(listCard);
+
+document.getElementById('dynamicPages')
+.appendChild(section);
+
+});
+
+function renderRecords(id){
+
+const list=document.getElementById(id+'List');
+list.replaceChildren();
+
+if(!data[id].length){
+list.textContent='No records yet.';
+return;
+}
+
+data[id].forEach((record,index)=>{
+
+const item=document.createElement('div');
+item.className='record';
+
+Object.entries(record).forEach(([key,value])=>{
+
+if(!value)return;
+
+const p=document.createElement('p');
+
+p.textContent=key==='questions'
+? 'Questions: '+value.length
+: key.charAt(0).toUpperCase()+
+key.slice(1)+': '+value;
+
+item.appendChild(p);
+
+});
+
+const remove=document.createElement('button');
+remove.className='danger';
+remove.textContent='Delete';
+
+remove.onclick=()=>{
+
+if(confirm('Delete this record?')){
+
+data[id].splice(index,1);
+renderRecords(id);
+updateCounts();
+
+}
+
+};
+
+item.appendChild(remove);
+list.appendChild(item);
+
+});
+
+}
+
+function updateCounts(){
+
+document.getElementById('studentCount')
+.textContent=data.students.length;
+
+document.getElementById('lessonCount')
+.textContent=data.lessons.length;
+
+document.getElementById('testCount')
+.textContent=data.tests.length;
+
+document.getElementById('libraryCount')
+.textContent=data.library.length;
+
+}
+
+function addQuestion(){
+
+const box=document.createElement('div');
+box.className='question';
+
+box.innerHTML=`
+
+<h3>Test Question</h3>
+
+<label>Question</label>
+<textarea class="questionText" required></textarea>
+
+<label>Option A</label>
+<input class="optionA" required>
+
+<label>Option B</label>
+<input class="optionB" required>
+
+<label>Option C</label>
+<input class="optionC" required>
+
+<label>Option D</label>
+<input class="optionD" required>
+
+<label>Correct Answer</label>
+
+<select class="correctAnswer">
+<option value="0">Option A</option>
+<option value="1">Option B</option>
+<option value="2">Option C</option>
+<option value="3">Option D</option>
+</select>
+
+<label>Answer Explanation</label>
+<textarea class="explanation" rows="2"></textarea>
+
+<button type="button" class="danger">
+Remove Question
+</button>
+
+`;
+
+box.querySelector('.danger').onclick=()=>box.remove();
+
+document.getElementById('questions').appendChild(box);
+
+}
+
+document.getElementById('testForm').onsubmit=e=>{
+
+e.preventDefault();
+
+const questions=[...document.querySelectorAll('.question')]
+.map(box=>({
+
+question:box.querySelector('.questionText').value,
+
+options:[
+box.querySelector('.optionA').value,
+box.querySelector('.optionB').value,
+box.querySelector('.optionC').value,
+box.querySelector('.optionD').value
+],
+
+correct:Number(
+box.querySelector('.correctAnswer').value
+),
+
+explanation:box.querySelector('.explanation').value
+
+}));
+
+if(!questions.length){
+
+alert('Please add at least one question.');
+return;
+
+}
+
+const record=Object.fromEntries(
+new FormData(e.target).entries()
+);
+
+record.questions=questions;
+
+data.tests.push(record);
+
+e.target.reset();
+
+document.getElementById('questions')
+.replaceChildren();
+
+addQuestion();
+renderRecords('tests');
+updateCounts();
+
+};
+
+Object.keys(data).forEach(renderRecords);
+
+addQuestion();
+updateCounts();
+
+</script>
+
+</body>
+</html>
