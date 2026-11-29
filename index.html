@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Personal Space</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fc;
+    color: #17213e;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.left-panel {
+    width: 55%;
+    padding: 70px;
+    background: linear-gradient(145deg, #111c3d, #39348b, #7655d6);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 45px;
+}
+
+.left-panel h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.left-panel p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #e2e5ff;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.feature {
+    padding: 22px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    font-size: 16px;
+}
+
+.feature span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.right-panel {
+    width: 45%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 15px 60px rgba(25,35,80,0.10);
+}
+
+.login-card h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #788198;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.role-selector {
+    display: flex;
+    background: #eef0f8;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.role {
+    flex: 1;
+    border: none;
+    padding: 14px;
+    border-radius: 9px;
+    background: transparent;
+    color: #64708b;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.role.active {
+    background: white;
+    color: #6544ce;
+    box-shadow: 0 2px 8px #dce0ee;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #dce0ec;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #7655d6;
+}
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(120deg, #6352cf, #8546d9);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    opacity: 0.9;
+}
+
+.extra-links {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #788198;
+}
+
+.extra-links button {
+    border: none;
+    background: transparent;
+    color: #7655d6;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 7px;
+}
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: #8991a5;
+}
+
+#message {
+    display: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    background: #eef0ff;
+    color: #5543a5;
+    font-size: 14px;
+}
+
+@media (max-width: 850px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left-panel, .right-panel {
+        width: 100%;
+    }
+
+    .left-panel {
+        padding: 35px 25px;
+    }
+
+    .left-panel h1 {
+        font-size: 36px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .features {
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section class="left-panel">
+
+        <div class="logo">
+            🎓 STUDENT PERSONAL SPACE
+        </div>
+
+        <h1>Your learning.<br>Your space.<br>Your future.</h1>
+
+        <p>
+            A personalised learning environment designed
+            to help you build confidence, develop your
+            English skills and achieve your academic goals.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <span>📊</span>
+                Track Your Progress
+            </div>
+
+            <div class="feature">
+                <span>📝</span>
+                Interactive Tests
+            </div>
+
+            <div class="feature">
+                <span>📚</span>
+                Digital Library
+            </div>
+
+            <div class="feature">
+                <span>🎧</span>
+                Listening Lab
+            </div>
+
+            <div class="feature">
+                <span>📖</span>
+                Personalised Lessons
+            </div>
+
+            <div class="feature">
+                <span>🎯</span>
+                Learning Goals
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="right-panel">
+
+        <div class="login-card">
+
+            <h2 id="heading">Welcome back!</h2>
+
+            <p class="subtitle" id="subtitle">
+                Sign in to your personal learning space.
+            </p>
+
+            <div class="role-selector">
+
+                <button class="role active"
+                    id="student"
+                    onclick="selectRole('student')">
+                    🎓 Student
+                </button>
+
+                <button class="role"
+                    id="teacher"
+                    onclick="selectRole('teacher')">
+                    👨‍🏫 Teacher
+                </button>
+
+            </div>
+
+            <form id="loginForm">
+
+                <label for="email">Email address</label>
+
+                <input type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+
+                <label for="password">Password</label>
+
+                <input type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+
+                <button class="login-button" type="submit">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div id="message" role="status"></div>
+
+            <div class="extra-links">
+
+                <button onclick="showMessage()">
+                    Forgot password?
+                </button>
+
+                <br>
+
+                New student?
+
+                <button onclick="showMessage()">
+                    Create an account
+                </button>
+
+            </div>
+
+            <div class="footer">
+                Student Personal Space © 2026
+                <br><br>
+                Learn. Practise. Progress. Achieve.
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+let selectedRole = 'student';
+
+function selectRole(role) {
+
+    selectedRole = role;
+
+    document.getElementById('student')
+        .classList.toggle('active', role === 'student');
+
+    document.getElementById('teacher')
+        .classList.toggle('active', role === 'teacher');
+
+    document.getElementById('heading').textContent =
+        role === 'student'
+        ? 'Welcome back!'
+        : 'Teacher Portal';
+
+    document.getElementById('subtitle').textContent =
+        role === 'student'
+        ? 'Sign in to your personal learning space.'
+        : 'Manage students, lessons and learning resources.';
+}
+
+function showMessage() {
+
+    const message = document.getElementById('message');
+
+    message.style.display = 'block';
+
+    message.textContent =
+        'Account services will be available after the secure authentication system is connected.';
+}
+
+document.getElementById('loginForm')
+    .addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        document.getElementById('password').value = '';
+
+        showMessage();
+
+    });
+</script>
+
+</body>
+</html>
