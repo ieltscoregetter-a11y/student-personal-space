@@ -1,0 +1,2641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vocabulary Learning Hub | Student Personal Space</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --navy: #17263f;
+    --purple: #7052d5;
+    --purple-light: #eee9ff;
+    --green: #16835b;
+    --orange: #e6a23c;
+    --background: #f4f6fb;
+    --white: #ffffff;
+    --text: #24334c;
+    --muted: #748097;
+    --border: #e3e8f1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1, h2, h3 {
+    font-family: 'Manrope', sans-serif;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+header {
+    background: var(--navy);
+    padding: 18px 30px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    background: var(--purple);
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.brand-title {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    color: #b8c5df;
+    margin-top: 5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-button {
+    background: #ffffff14;
+    border: 1px solid #ffffff30;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 10px;
+}
+
+.hero {
+    background: linear-gradient(
+        125deg,
+        #17263f,
+        #3c327b,
+        #7052d5
+    );
+    color: white;
+    padding: 48px 36px;
+}
+
+.hero-inner {
+    max-width: 1350px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 15px 0;
+    font-weight: 800;
+}
+
+.hero p {
+    color: #e4e3fa;
+    max-width: 740px;
+    font-size: 16px;
+}
+
+.hero-tag {
+    display: inline-block;
+    border: 1px solid #ffffff50;
+    background: #ffffff16;
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.hero-stat {
+    min-width: 130px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    border-radius: 14px;
+    padding: 17px;
+}
+
+.hero-stat strong {
+    display: block;
+    font-size: 25px;
+}
+
+.hero-stat span {
+    font-size: 12px;
+    color: #d9dafa;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 285px minmax(0,1fr);
+    gap: 25px;
+    max-width: 1450px;
+    margin: auto;
+    padding: 28px;
+}
+
+.sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    align-self: start;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 {
+    margin-bottom: 6px;
+}
+
+.sidebar-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 65vh;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-top: 20px;
+}
+
+.topic-button {
+    display: flex;
+    text-align: left;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px;
+    width: 100%;
+}
+
+.topic-button.active {
+    background: var(--purple-light);
+    border-color: #b9aaf3;
+    color: #573bb5;
+}
+
+.topic-button.locked {
+    cursor: default;
+    opacity: .48;
+}
+
+.topic-number {
+    background: #eceef6;
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.topic-name {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.topic-status {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.unit-heading {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.unit-label {
+    font-size: 12px;
+    color: var(--purple);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.unit-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 13px 15px;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tab.active {
+    color: white;
+    background: var(--purple);
+}
+
+.section {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 18px;
+    min-width: 0;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.info-box {
+    background: #f1edff;
+    border: 1px solid #e3dafc;
+    border-radius: 12px;
+    padding: 17px;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.progress-track {
+    height: 8px;
+    border-radius: 20px;
+    background: #e9e7f2;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--purple);
+    transition: width .3s;
+}
+
+.flashcard {
+    background: linear-gradient(
+        135deg,
+        #1e2e4c,
+        #3c397f
+    );
+    color: white;
+    min-height: 330px;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.flashcard h2 {
+    font-size: clamp(25px,5vw,42px);
+    margin: 15px 0;
+}
+
+.flashcard .pronunciation {
+    color: #c8c8f4;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.flashcard .word-type {
+    background: #ffffff15;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.flashcard .example {
+    max-width: 600px;
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 15px 0;
+}
+
+.flashcard .flip-hint {
+    color: #c4c7df;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.flashcard .collocation {
+    background: #ffffff15;
+    border-radius: 10px;
+    padding: 12px 20px;
+    line-height: 1.7;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.btn {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.btn-primary {
+    color: white;
+    background: var(--purple);
+}
+
+.btn-secondary {
+    background: #edf0f8;
+    color: var(--text);
+}
+
+.btn-success {
+    background: #dff5e9;
+    color: #187246;
+}
+
+.btn-warning {
+    background: #fff0d9;
+    color: #936012;
+}
+
+.btn-danger {
+    background: #fce5e7;
+    color: #b33243;
+}
+
+.rating-buttons {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.rating-buttons button {
+    padding: 15px 8px;
+    border: 2px solid transparent;
+}
+
+.rating-buttons button.selected {
+    border-color: currentColor;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.stat-card {
+    background: #f6f7fb;
+    padding: 20px 12px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.context-card,
+.question-card,
+.translation-card,
+.speaking-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.context-card h3 {
+    font-size: 21px;
+}
+
+.context-text {
+    font-size: 16px;
+    line-height: 2;
+}
+
+.target-word {
+    color: #573bb5;
+    background: #eee8ff;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.word-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.word-tag {
+    background: #eee9ff;
+    color: #573bb5;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+.answer-box {
+    background: #f0f8f4;
+    border-left: 4px solid #16835b;
+    border-radius: 8px;
+    padding: 17px;
+    line-height: 1.8;
+    margin-top: 16px;
+}
+
+.question-number {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--purple);
+    margin-bottom: 8px;
+}
+
+.question-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+    margin: 9px 0;
+    cursor: pointer;
+}
+
+.option:has(input:checked) {
+    background: #eee9ff;
+    border-color: #b4a3f0;
+}
+
+.option.correct {
+    background: #e2f6e8;
+    border-color: #5fb887;
+}
+
+.option.incorrect {
+    background: #fce4e6;
+    border-color: #d77a86;
+}
+
+textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 15px;
+    border: 1px solid #d8deea;
+    border-radius: 11px;
+    resize: vertical;
+    margin: 12px 0;
+    line-height: 1.8;
+}
+
+textarea:focus {
+    outline: 2px solid #c5b8ff;
+}
+
+.translation-text {
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.score-box {
+    background: #eef7f3;
+    border: 1px solid #cfe8dc;
+    padding: 25px;
+    text-align: center;
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+.score-box h2 {
+    font-size: 40px;
+    color: var(--green);
+}
+
+.teacher-card {
+    background: var(--navy);
+    color: white;
+    border-radius: 16px;
+    margin-top: 20px;
+    padding: 22px;
+    text-align: center;
+}
+
+.teacher-card img {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff40;
+    margin-bottom: 12px;
+}
+
+.teacher-card p {
+    color: #b9c5df;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.access-message {
+    max-width: 650px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+@media(max-width:900px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .topic-list {
+        max-height: 220px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 32px 20px;
+    }
+
+    header {
+        padding: 15px 20px;
+    }
+
+}
+
+@media(max-width:500px) {
+
+    .flashcard {
+        padding: 22px 15px;
+    }
+
+    .rating-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        gap: 6px;
+    }
+
+    .stat-card {
+        padding: 13px 6px;
+    }
+
+    .stat-card span {
+        font-size: 10px;
+    }
+
+    .tab {
+        padding: 10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-icon">🎓</div>
+
+        <div>
+            <div class="brand-title">
+                Student Personal Space
+            </div>
+
+            <div class="brand-subtitle">
+                Vocabulary Learning Hub
+            </div>
+        </div>
+
+    </div>
+
+    <div class="header-actions">
+
+        <span id="studentName"></span>
+
+        <a href="./student.html"
+           class="header-button">
+            My Dashboard
+        </a>
+
+    </div>
+
+</header>
+
+<div id="accessMessage" class="access-message">
+
+    <h2>Checking your account...</h2>
+
+    <p>Please wait while your access is verified.</p>
+
+</div>
+
+<div id="learningApp" hidden>
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <span class="hero-tag">
+            ENGLISH VOCABULARY PROGRAMME
+        </span>
+
+        <h1>Learn Words. Understand Context.</h1>
+
+        <p>
+            Build your active vocabulary through
+            interactive flashcards, realistic contexts,
+            quizzes and bilingual translation practice.
+        </p>
+
+        <p>
+            Sözləri sadəcə əzbərləməyin.
+            Onları kontekst daxilində öyrənin və
+            gündəlik ünsiyyətdə düzgün istifadə edin.
+        </p>
+
+        <div class="hero-stats">
+
+            <div class="hero-stat">
+                <strong>26</strong>
+                <span>Planned Topics</span>
+            </div>
+
+            <div class="hero-stat">
+                <strong id="availableUnits">0</strong>
+                <span>Available Units</span>
+            </div>
+
+            <div class="hero-stat">
+                <strong id="totalWords">0</strong>
+                <span>Vocabulary Items</span>
+            </div>
+
+            <div class="hero-stat">
+                <strong>B1–B2</strong>
+                <span>English Level</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <h3>📚 Course Topics</h3>
+
+        <div class="sidebar-description">
+
+            Based on the topic sequence of
+            Intermediate Vocabulary by B. J. Thomas.
+
+        </div>
+
+        <div id="topicList"
+             class="topic-list">
+        </div>
+
+        <div class="teacher-card">
+
+            <img src="./teacher.jpg"
+                 alt="Your English teacher">
+
+            <p>YOUR ENGLISH TEACHER</p>
+
+            <h3>Elnur Nazaraliyev</h3>
+
+            <p>English · IELTS · EAP</p>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="unit-heading">
+
+            <div id="unitLabel"
+                 class="unit-label">
+            </div>
+
+            <h2 id="unitTitle"></h2>
+
+            <p id="unitTitleAZ"></p>
+
+            <div id="unitSource"
+                 class="muted">
+            </div>
+
+        </div>
+
+        <nav class="tabs">
+
+            <button class="tab active"
+                    data-tab="overview">
+                🏠 Overview
+            </button>
+
+            <button class="tab"
+                    data-tab="flashcards">
+                🃏 Flashcards
+            </button>
+
+            <button class="tab"
+                    data-tab="context">
+                📖 Context
+            </button>
+
+            <button class="tab"
+                    data-tab="quiz">
+                📝 Topic Quiz
+            </button>
+
+            <button class="tab"
+                    data-tab="translation">
+                🇦🇿 Translation
+            </button>
+
+            <button class="tab"
+                    data-tab="speaking">
+                🎙 Speaking
+            </button>
+
+            <button class="tab"
+                    data-tab="progress">
+                📊 My Progress
+            </button>
+
+        </nav>
+
+        <section id="stageContent"
+                 class="section">
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+
+    Student Personal Space · Vocabulary Learning Hub
+
+    <br><br>
+
+    Designed for independent English language learning.
+
+</footer>
+
+</div>
+
+<script type="module">
+
+import { vocabularyUnits } from "./vocabulary-data.js";
+
+import { auth, db } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const $ = id => document.getElementById(id);
+
+const topics = [
+
+    "Air Travel",
+    "Bank Accounts",
+    "Books and Reading",
+    "Cars",
+    "Cinema and Films",
+    "Doctors and Hospitals",
+    "Education",
+    "Elections and Government",
+    "Flats and Houses",
+    "Food and Restaurants",
+    "Gambling, Smoking and Drinking",
+    "Industry and Agriculture",
+    "International Relations",
+    "Law and Order",
+    "Music",
+    "Natural Disasters",
+    "Public Transport",
+    "Romance and Marriage",
+    "Shopping",
+    "Sport",
+    "Television and Newspapers",
+    "Theatre",
+    "Travel",
+    "War",
+    "Welfare State",
+    "Work"
+
+];
+
+let currentUnit = vocabularyUnits[0];
+
+let currentTab = "overview";
+
+let cardIndex = 0;
+
+let flipped = false;
+
+let progress = {};
+
+let quizAnswers = {};
+
+let quizSubmitted = false;
+
+let translationAnswers = {};
+
+let quizScore = null;
+
+
+// SAFE HTML TEXT
+
+function escapeHTML(value = "") {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+
+}
+
+
+// ACCOUNT VERIFICATION
+
+function showAccessMessage(message) {
+
+    $("learningApp").hidden = true;
+
+    $("accessMessage").hidden = false;
+
+    $("accessMessage").innerHTML = `
+
+        <h2>Vocabulary Learning Hub</h2>
+
+        <p>${escapeHTML(message)}</p>
+
+        <a href="./index.html"
+           class="btn btn-primary">
+            Return to Login
+        </a>
+
+        <br><br>
+
+        <button id="logoutButton"
+                class="btn btn-secondary">
+            Sign Out
+        </button>
+
+    `;
+
+    $("logoutButton").onclick = async () => {
+
+        await signOut(auth);
+
+        location.href = "./index.html";
+
+    };
+
+}
+
+
+onAuthStateChanged(auth, async user => {
+
+    if (!user) {
+
+        progress = {};
+        translationAnswers = {};
+        quizAnswers = {};
+        quizScore = null;
+        quizSubmitted = false;
+
+        showAccessMessage(
+            "Please sign in to access your vocabulary lessons."
+        );
+
+        return;
+
+    }
+
+    try {
+
+        await user.reload();
+
+        const profile = await getDoc(
+            doc(db, "users", user.uid)
+        );
+
+        if (!profile.exists()) {
+
+            showAccessMessage(
+                "Your student profile could not be found."
+            );
+
+            return;
+
+        }
+
+        const data = profile.data();
+
+        if (data.status !== "active") {
+
+            showAccessMessage(
+                "Your account requires teacher approval."
+            );
+
+            return;
+
+        }
+
+        if (!["student","teacher"].includes(data.role)) {
+
+            showAccessMessage("Access denied.");
+
+            return;
+
+        }
+
+        if (
+            data.role === "student" &&
+            !user.emailVerified
+        ) {
+
+            showAccessMessage(
+                "Please verify your email address first."
+            );
+
+            return;
+
+        }
+
+        $("studentName").textContent =
+            data.name || "Welcome";
+
+        $("accessMessage").hidden = true;
+
+        $("learningApp").hidden = false;
+
+        initialise();
+
+    } catch (error) {
+
+        showAccessMessage(
+            "Unable to verify your account. " +
+            error.message
+        );
+
+    }
+
+});
+
+
+// INITIALISATION
+
+function initialise() {
+
+    $("availableUnits").textContent =
+        vocabularyUnits.length;
+
+    $("totalWords").textContent =
+        vocabularyUnits.reduce(
+            (total, unit) =>
+                total + unit.flashcards.length,
+            0
+        );
+
+    renderTopics();
+
+    renderUnitHeader();
+
+    renderStage();
+
+}
+
+
+// TOPIC NAVIGATION
+
+function renderTopics() {
+
+    $("topicList").innerHTML = topics.map(
+        (topic, index) => {
+
+            const unit = vocabularyUnits.find(
+                item => item.title === topic
+            );
+
+            return `
+
+                <button
+
+                    class="topic-button
+                    ${unit?.id === currentUnit.id ? "active" : ""}
+                    ${!unit ? "locked" : ""}"
+
+                    data-unit="${unit?.id || ""}"
+
+                    ${!unit ? "disabled" : ""}>
+
+                    <span class="topic-number">
+                        ${String(index + 1).padStart(2,"0")}
+                    </span>
+
+                    <span class="topic-name">
+
+                        ${escapeHTML(topic)}
+
+                        <span class="topic-status">
+
+                            ${unit
+                                ? unit.flashcards.length +
+                                  " vocabulary items"
+                                : "Coming soon"}
+
+                        </span>
+
+                    </span>
+
+                </button>
+
+            `;
+
+        }
+    ).join("");
+
+    document.querySelectorAll("[data-unit]")
+        .forEach(button => {
+
+            button.onclick = () => {
+
+                const unit = vocabularyUnits.find(
+                    item =>
+                        item.id === button.dataset.unit
+                );
+
+                if (!unit) return;
+
+                currentUnit = unit;
+
+                cardIndex = 0;
+
+                flipped = false;
+
+                quizAnswers = {};
+
+                quizSubmitted = false;
+
+                quizScore = null;
+
+                setTab("overview");
+
+                renderTopics();
+
+                renderUnitHeader();
+
+            };
+
+        });
+
+}
+
+
+function renderUnitHeader() {
+
+    $("unitLabel").textContent =
+        currentUnit.id.replace("-"," ").toUpperCase()
+        + " · " + currentUnit.level;
+
+    $("unitTitle").textContent =
+        currentUnit.icon + " " + currentUnit.title;
+
+    $("unitTitleAZ").textContent =
+        currentUnit.titleAZ;
+
+    $("unitSource").textContent =
+        currentUnit.source +
+        " · Pages " + currentUnit.pages;
+
+}
+
+
+function setTab(tab) {
+
+    currentTab = tab;
+
+    document.querySelectorAll(".tab")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.tab === tab
+            );
+
+        });
+
+    renderStage();
+
+}
+
+
+document.querySelectorAll(".tab")
+    .forEach(button => {
+
+        button.onclick = () =>
+            setTab(button.dataset.tab);
+
+    });
+
+
+function renderStage() {
+
+    const stages = {
+
+        overview: renderOverview,
+
+        flashcards: renderFlashcards,
+
+        context: renderContexts,
+
+        quiz: renderQuiz,
+
+        translation: renderTranslations,
+
+        speaking: renderSpeaking,
+
+        progress: renderProgress
+
+    };
+
+    stages[currentTab]();
+
+}
+
+
+function heading(title, description) {
+
+    return `
+
+        <div class="section-heading">
+
+            <h2>${escapeHTML(title)}</h2>
+
+            <p>${escapeHTML(description)}</p>
+
+        </div>
+
+    `;
+
+}
+
+
+// OVERVIEW
+
+function renderOverview() {
+
+    $("stageContent").innerHTML = `
+
+        ${heading(
+            "Your Learning Journey",
+            "Mövzunu aşağıdakı mərhələlər üzrə öyrənin."
+        )}
+
+        <div class="info-box">
+
+            <strong>Learning Objectives</strong>
+
+            <ul>
+
+                ${currentUnit.objectives.map(
+                    (objective, i) => `
+
+                        <li>
+
+                            ${escapeHTML(objective)}
+
+                            <br>
+
+                            <span class="muted">
+
+                                ${escapeHTML(
+                                    currentUnit.objectivesAZ[i]
+                                )}
+
+                            </span>
+
+                        </li>
+
+                    `
+                ).join("")}
+
+            </ul>
+
+        </div>
+
+        ${[
+            ["flashcards","🃏 Flashcards",
+                currentUnit.flashcards.length +
+                " söz və ifadəni öyrənin."],
+
+            ["context","📖 Context Learning",
+                "Sözləri real həyat situasiyalarında oxuyun."],
+
+            ["quiz","📝 Topic Vocabulary Quiz",
+                currentUnit.quiz.length +
+                " sualla biliklərinizi yoxlayın."],
+
+            ["translation","🇦🇿 Translation Practice",
+                "Azərbaycan dilindəki cümlələri ingilis dilinə tərcümə edin."],
+
+            ["speaking","🎙 Speaking Practice",
+                "Öyrəndiyiniz sözlərdən danışıq zamanı istifadə edin."]
+
+        ].map(item => `
+
+            <div class="context-card">
+
+                <h3>${escapeHTML(item[1])}</h3>
+
+                <p>${escapeHTML(item[2])}</p>
+
+                <button class="btn btn-primary"
+                        data-start="${item[0]}">
+
+                    Start Learning →
+
+                </button>
+
+            </div>
+
+        `).join("")}
+
+    `;
+
+    document.querySelectorAll("[data-start]")
+        .forEach(button => {
+
+            button.onclick = () =>
+                setTab(button.dataset.start);
+
+        });
+
+}
+
+
+// AUDIO PRONUNCIATION
+
+function speak(text) {
+
+    if (!("speechSynthesis" in window)) {
+
+        alert("Audio is not supported by this browser.");
+
+        return;
+
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance =
+        new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "en-GB";
+
+    utterance.rate = 0.85;
+
+    speechSynthesis.speak(utterance);
+
+}
+
+
+// FLASHCARDS
+
+function getUnitProgress() {
+
+    if (!progress[currentUnit.id]) {
+
+        progress[currentUnit.id] = {};
+
+    }
+
+    return progress[currentUnit.id];
+
+}
+
+
+function renderFlashcards() {
+
+    const card =
+        currentUnit.flashcards[cardIndex];
+
+    const ratings = getUnitProgress();
+
+    const values = Object.values(ratings);
+
+    $("stageContent").innerHTML = `
+
+        ${heading(
+            "Interactive Flashcards",
+            "Əvvəlcə sözü və nümunəni oxuyun. Mənasını təxmin etdikdən sonra kartı çevirin."
+        )}
+
+        <div class="button-row">
+
+            <strong>${escapeHTML(card.group)}</strong>
+
+            <span class="muted">
+
+                Card ${cardIndex + 1}
+                / ${currentUnit.flashcards.length}
+
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div class="progress-fill"
+                style="width:${
+                    (cardIndex + 1) /
+                    currentUnit.flashcards.length * 100
+                }%">
+
+            </div>
+
+        </div>
+
+        <div class="flashcard"
+             id="flashcard"
+             tabindex="0"
+             role="button"
+             aria-label="Flip vocabulary card">
+
+            ${!flipped ? `
+
+                <span class="word-type">
+
+                    ${escapeHTML(card.partOfSpeech)}
+
+                </span>
+
+                <h2>${escapeHTML(card.word)}</h2>
+
+                <div class="pronunciation">
+
+                    ${escapeHTML(card.pronunciation)}
+
+                </div>
+
+                <div class="example">
+
+                    ${escapeHTML(card.example)}
+
+                </div>
+
+                <div class="flip-hint">
+
+                    Click to reveal the meaning
+
+                    <br>
+
+                    Mənasını görmək üçün karta basın.
+
+                </div>
+
+            ` : `
+
+                <h2>${escapeHTML(card.meaningAZ)}</h2>
+
+                <div class="example">
+
+                    ${escapeHTML(card.definition)}
+
+                </div>
+
+                <div class="example">
+
+                    ${escapeHTML(card.exampleAZ)}
+
+                </div>
+
+                <div class="collocation">
+
+                    Useful Collocation
+
+                    <br>
+
+                    <strong>
+
+                        ${escapeHTML(card.collocation)}
+
+                    </strong>
+
+                </div>
+
+                <div class="flip-hint">
+
+                    Click to return to the English word.
+
+                </div>
+
+            `}
+
+        </div>
+
+        <div class="button-row">
+
+            <button id="speakWord"
+                    class="btn btn-secondary">
+
+                🔊 Listen to Word
+
+            </button>
+
+            <button id="speakExample"
+                    class="btn btn-secondary">
+
+                🔊 Listen to Example
+
+            </button>
+
+            <button id="flipCard"
+                    class="btn btn-primary">
+
+                ↻ Flip Card
+
+            </button>
+
+        </div>
+
+        <div class="rating-buttons">
+
+            ${[
+                ["practice","Need Practice","Yenidən çalışmalıyam","danger"],
+                ["learning","Learning","Öyrənirəm","warning"],
+                ["mastered","Mastered","Öyrənmişəm","success"]
+
+            ].map(item => `
+
+                <button
+
+                    class="btn btn-${item[3]}
+                    ${ratings[card.word] === item[0]
+                        ? "selected" : ""}"
+
+                    data-rating="${item[0]}">
+
+                    ${item[1]}
+
+                    <br>
+
+                    <small>${item[2]}</small>
+
+                </button>
+
+            `).join("")}
+
+        </div>
+
+        <div class="button-row">
+
+            <button id="previousCard"
+                    class="btn btn-secondary"
+                    ${cardIndex === 0
+                        ? "disabled" : ""}>
+
+                ← Previous
+
+            </button>
+
+            <button id="nextCard"
+                    class="btn btn-primary"
+                    ${cardIndex ===
+                        currentUnit.flashcards.length - 1
+                        ? "disabled" : ""}>
+
+                Next →
+
+            </button>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <strong style="color:#16835b">
+
+                    ${values.filter(
+                        value => value === "mastered"
+                    ).length}
+
+                </strong>
+
+                <span>Mastered</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <strong style="color:#d39325">
+
+                    ${values.filter(
+                        value => value === "learning"
+                    ).length}
+
+                </strong>
+
+                <span>Learning</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <strong style="color:#c34b59">
+
+                    ${values.filter(
+                        value => value === "practice"
+                    ).length}
+
+                </strong>
+
+                <span>Need Practice</span>
+
+            </div>
+
+        </div>
+
+    `;
+
+    function flip() {
+
+        flipped = !flipped;
+
+        renderFlashcards();
+
+    }
+
+    $("flashcard").onclick = flip;
+
+    $("flipCard").onclick = flip;
+
+    $("flashcard").onkeydown = event => {
+
+        if (
+            event.key === "Enter" ||
+            event.key === " "
+        ) {
+
+            event.preventDefault();
+
+            flip();
+
+        }
+
+    };
+
+    $("speakWord").onclick =
+        () => speak(card.word);
+
+    $("speakExample").onclick =
+        () => speak(card.example);
+
+    $("previousCard").onclick = () => {
+
+        if (cardIndex > 0) {
+
+            cardIndex--;
+
+            flipped = false;
+
+            renderFlashcards();
+
+        }
+
+    };
+
+    $("nextCard").onclick = () => {
+
+        if (
+            cardIndex <
+            currentUnit.flashcards.length - 1
+        ) {
+
+            cardIndex++;
+
+            flipped = false;
+
+            renderFlashcards();
+
+        }
+
+    };
+
+    document.querySelectorAll("[data-rating]")
+        .forEach(button => {
+
+            button.onclick = () => {
+
+                ratings[card.word] =
+                    button.dataset.rating;
+
+                renderFlashcards();
+
+            };
+
+        });
+
+}
+
+
+// CONTEXT LEARNING
+
+function highlightWords(text, words) {
+
+    let result = escapeHTML(text);
+
+    const sorted = [...words].sort(
+        (a,b) => b.length - a.length
+    );
+
+    if (!sorted.length) return result;
+
+    const pattern = sorted.map(word =>
+
+        word.replace(
+            /[.*+?^${}()|[\]\\]/g,
+            "\\$&"
+        )
+
+    ).join("|");
+
+    const regex = new RegExp(
+        "\\b(" + pattern + ")\\b",
+        "gi"
+    );
+
+    return result.replace(
+        regex,
+        '<span class="target-word">$1</span>'
+    );
+
+}
+
+
+function renderContexts() {
+
+    $("stageContent").innerHTML = `
+
+        ${heading(
+            "Vocabulary in Context",
+            "Mətni əvvəlcə ingilis dilində oxuyun və yeni sözlərin mənasını kontekstdən müəyyən etməyə çalışın."
+        )}
+
+        ${currentUnit.contexts.map(
+            (context,i) => `
+
+                <article class="context-card">
+
+                    <div class="question-number">
+
+                        CONTEXT ${i+1}
+
+                    </div>
+
+                    <h3>
+
+                        ${escapeHTML(context.title)}
+
+                    </h3>
+
+                    <p class="context-text">
+
+                        ${highlightWords(
+                            context.text,
+                            context.targetWords
+                        )}
+
+                    </p>
+
+                    <div class="word-tags">
+
+                        ${context.targetWords.map(
+                            word => `
+
+                                <span class="word-tag">
+
+                                    ${escapeHTML(word)}
+
+                                </span>
+
+                            `
+                        ).join("")}
+
+                    </div>
+
+                    <div class="button-row">
+
+                        <button
+                            class="btn btn-secondary"
+                            data-read="${i}">
+
+                            🔊 Listen to Text
+
+                        </button>
+
+                        <button
+                            class="btn btn-primary"
+                            data-reveal="context-${i}">
+
+                            🇦🇿 Show Azerbaijani Translation
+
+                        </button>
+
+                    </div>
+
+                    <div class="answer-box"
+                         id="context-${i}"
+                         hidden>
+
+                        ${escapeHTML(context.textAZ)}
+
+                    </div>
+
+                </article>
+
+            `
+        ).join("")}
+
+    `;
+
+    bindRevealButtons();
+
+    document.querySelectorAll("[data-read]")
+        .forEach(button => {
+
+            button.onclick = () => speak(
+
+                currentUnit.contexts[
+                    Number(button.dataset.read)
+                ].text
+
+            );
+
+        });
+
+}
+
+
+// REVEAL ANSWERS
+
+function bindRevealButtons() {
+
+    document.querySelectorAll("[data-reveal]")
+        .forEach(button => {
+
+            button.onclick = () => {
+
+                const target =
+                    $(button.dataset.reveal);
+
+                target.hidden = !target.hidden;
+
+            };
+
+        });
+
+}
+
+
+// TOPIC QUIZ
+
+function renderQuiz() {
+
+    $("stageContent").innerHTML = `
+
+        ${heading(
+            "Topic Vocabulary Quiz",
+            "Hər sual üçün yalnız bir düzgün cavab seçin."
+        )}
+
+        <div class="info-box">
+
+            ${currentUnit.quiz.length} questions
+
+            · Multiple Choice
+
+            · Automatic Feedback
+
+        </div>
+
+        ${currentUnit.quiz.map(
+            (question,i) => `
+
+                <div class="question-card">
+
+                    <div class="question-number">
+
+                        QUESTION ${i+1}
+
+                    </div>
+
+                    <div class="question-title">
+
+                        ${escapeHTML(question.question)}
+
+                    </div>
+
+                    ${question.options.map(
+                        (option,j) => `
+
+                            <label class="option
+
+                                ${quizSubmitted &&
+                                    j === question.answer
+                                    ? "correct" : ""}
+
+                                ${quizSubmitted &&
+                                    quizAnswers[i] === j &&
+                                    j !== question.answer
+                                    ? "incorrect" : ""}">
+
+                                <input
+                                    type="radio"
+                                    name="question-${i}"
+                                    value="${j}"
+                                    data-question="${i}"
+
+                                    ${quizAnswers[i] === j
+                                        ? "checked" : ""}
+
+                                    ${quizSubmitted
+                                        ? "disabled" : ""}>
+
+                                <span>
+
+                                    ${String.fromCharCode(65+j)}.
+
+                                    ${escapeHTML(option)}
+
+                                </span>
+
+                            </label>
+
+                        `
+                    ).join("")}
+
+                    ${quizSubmitted ? `
+
+                        <div class="answer-box">
+
+                            <strong>Explanation:</strong>
+
+                            <br>
+
+                            ${escapeHTML(
+                                question.explanationAZ ||
+                                question.explanation
+                            )}
+
+                        </div>
+
+                    ` : ""}
+
+                </div>
+
+            `
+        ).join("")}
+
+        ${quizSubmitted ? `
+
+            <div class="score-box">
+
+                <h2>${quizScore}%</h2>
+
+                <p>
+
+                    ${currentUnit.quiz.filter(
+                        (question,i) =>
+                            quizAnswers[i] ===
+                            question.answer
+                    ).length}
+
+                    / ${currentUnit.quiz.length}
+
+                    correct answers
+
+                </p>
+
+                <button id="retryQuiz"
+                        class="btn btn-primary">
+
+                    Try Again
+
+                </button>
+
+            </div>
+
+        ` : `
+
+            <p id="quizCounter" class="muted">
+
+                ${Object.keys(quizAnswers).length}
+
+                / ${currentUnit.quiz.length} answered
+
+            </p>
+
+            <button id="submitQuiz"
+                    class="btn btn-primary">
+
+                Submit Answers
+
+            </button>
+
+        `}
+
+    `;
+
+    document.querySelectorAll("[data-question]")
+        .forEach(input => {
+
+            input.onchange = () => {
+
+                quizAnswers[
+                    Number(input.dataset.question)
+                ] = Number(input.value);
+
+                $("quizCounter").textContent =
+
+                    Object.keys(quizAnswers).length +
+
+                    " / " +
+
+                    currentUnit.quiz.length +
+
+                    " answered";
+
+            };
+
+        });
+
+    if ($("submitQuiz")) {
+
+        $("submitQuiz").onclick = () => {
+
+            if (
+                Object.keys(quizAnswers).length !==
+                currentUnit.quiz.length
+            ) {
+
+                alert(
+                    "Zəhmət olmasa, bütün sualları cavablandırın."
+                );
+
+                return;
+
+            }
+
+            const correct =
+                currentUnit.quiz.filter(
+                    (question,i) =>
+                        quizAnswers[i] === question.answer
+                ).length;
+
+            quizScore = Math.round(
+                correct /
+                currentUnit.quiz.length * 100
+            );
+
+            quizSubmitted = true;
+
+            renderQuiz();
+
+            document.querySelector(".score-box")
+                ?.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        };
+
+    }
+
+    if ($("retryQuiz")) {
+
+        $("retryQuiz").onclick = () => {
+
+            quizAnswers = {};
+
+            quizSubmitted = false;
+
+            quizScore = null;
+
+            renderQuiz();
+
+            $("stageContent").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        };
+
+    }
+
+}
+
+
+// AZERBAIJANI TO ENGLISH TRANSLATION
+
+function renderTranslations() {
+
+    $("stageContent").innerHTML = `
+
+        ${heading(
+            "Azerbaijani to English Translation",
+            "Azərbaycan dilində verilmiş cümlələri öyrəndiyiniz söz və ifadələrdən istifadə edərək ingilis dilinə tərcümə edin."
+        )}
+
+        <div class="info-box">
+
+            <strong>How to complete this task</strong>
+
+            <p>
+
+                Əvvəlcə cümləni müstəqil şəkildə
+                tərcümə edin.
+
+                Çətinlik çəkdikdə ipucuna baxın.
+
+                Daha sonra öz tərcümənizi nümunə
+                cavabla müqayisə edin.
+
+                Eyni fikri düzgün ifadə edən
+                alternativ tərcümələr də qəbul olunur.
+
+            </p>
+
+        </div>
+
+        ${currentUnit.translations.map(
+            (task,i) => `
+
+                <div class="translation-card">
+
+                    <div class="question-number">
+
+                        SENTENCE ${i+1}
+
+                    </div>
+
+                    <div class="translation-text">
+
+                        ${escapeHTML(task.az)}
+
+                    </div>
+
+                    <textarea
+                        data-translation="${i}"
+                        placeholder="Write your English translation here...">${escapeHTML(
+                            translationAnswers[
+                                currentUnit.id + "-" + i
+                            ] || ""
+                        )}</textarea>
+
+                    <div class="button-row">
+
+                        <button
+                            class="btn btn-secondary"
+                            data-reveal="hint-${i}">
+
+                            💡 Show Hint
+
+                        </button>
+
+                        <button
+                            class="btn btn-primary"
+                            data-model="${i}">
+
+                            Show Model Answer
+
+                        </button>
+
+                    </div>
+
+                    <div id="hint-${i}"
+                         class="info-box"
+                         hidden>
+
+                        Target vocabulary:
+
+                        <strong>
+
+                            ${escapeHTML(task.hint)}
+
+                        </strong>
+
+                    </div>
+
+                    <div id="model-${i}"
+                         class="answer-box"
+                         hidden>
+
+                        <strong>Model Answer</strong>
+
+                        <p>
+
+                            ${escapeHTML(task.modelAnswer)}
+
+                        </p>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-model-audio="${i}">
+
+                            🔊 Listen
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `
+        ).join("")}
+
+    `;
+
+    bindRevealButtons();
+
+    document.querySelectorAll("[data-translation]")
+        .forEach(input => {
+
+            input.oninput = () => {
+
+                translationAnswers[
+                    currentUnit.id + "-" +
+                    input.dataset.translation
+                ] = input.value;
+
+            };
+
+        });
+
+    document.querySelectorAll("[data-model]")
+        .forEach(button => {
+
+            button.onclick = () => {
+
+                const index = button.dataset.model;
+
+                const answer =
+                    translationAnswers[
+                        currentUnit.id + "-" + index
+                    ];
+
+                if (!answer?.trim()) {
+
+                    alert(
+                        "Əvvəlcə cümləni özünüz tərcümə edin."
+                    );
+
+                    return;
+
+                }
+
+                $("model-" + index).hidden = false;
+
+            };
+
+        });
+
+    document.querySelectorAll("[data-model-audio]")
+        .forEach(button => {
+
+            button.onclick = () => speak(
+
+                currentUnit.translations[
+                    Number(button.dataset.modelAudio)
+                ].modelAnswer
+
+            );
+
+        });
+
+}
+
+
+// SPEAKING PRACTICE
+
+function renderSpeaking() {
+
+    $("stageContent").innerHTML = `
+
+        ${heading(
+            "Active Vocabulary – Speaking",
+            "Suallara ingilis dilində şifahi cavab verin. Mövzu üzrə öyrəndiyiniz sözlərdən istifadə etməyə çalışın."
+        )}
+
+        <div class="info-box">
+
+            Try to speak for 1–2 minutes
+            on each question.
+
+            <br>
+
+            Hər sual üzrə 1–2 dəqiqə danışmağa
+            çalışın və fikirlərinizi nümunələrlə
+            əsaslandırın.
+
+        </div>
+
+        ${currentUnit.speaking.map(
+            (task,i) => `
+
+                <div class="speaking-card">
+
+                    <div class="question-number">
+
+                        SPEAKING TASK ${i+1}
+
+                    </div>
+
+                    <h3>
+
+                        ${escapeHTML(task.question)}
+
+                    </h3>
+
+                    <p class="muted">
+
+                        ${escapeHTML(task.questionAZ)}
+
+                    </p>
+
+                    <button
+                        class="btn btn-secondary"
+                        data-speak-question="${i}">
+
+                        🔊 Listen to Question
+
+                    </button>
+
+                </div>
+
+            `
+        ).join("")}
+
+    `;
+
+    document.querySelectorAll("[data-speak-question]")
+        .forEach(button => {
+
+            button.onclick = () => speak(
+
+                currentUnit.speaking[
+                    Number(button.dataset.speakQuestion)
+                ].question
+
+            );
+
+        });
+
+}
+
+
+// LEARNING PROGRESS
+
+function renderProgress() {
+
+    const ratings = getUnitProgress();
+
+    const values = Object.values(ratings);
+
+    const mastered = values.filter(
+        value => value === "mastered"
+    ).length;
+
+    const learning = values.filter(
+        value => value === "learning"
+    ).length;
+
+    const practice = values.filter(
+        value => value === "practice"
+    ).length;
+
+    const percent = Math.round(
+
+        mastered /
+        currentUnit.flashcards.length * 100
+
+    );
+
+    const attemptedTranslations =
+        currentUnit.translations.filter(
+            (_,i) =>
+
+                translationAnswers[
+                    currentUnit.id + "-" + i
+                ]?.trim()
+
+        ).length;
+
+    $("stageContent").innerHTML = `
+
+        ${heading(
+            "My Vocabulary Progress",
+            "Bu məşğələ ərzində öyrəndiyiniz sözləri və nəticələrinizi izləyin."
+        )}
+
+        <div class="score-box">
+
+            <h2>${percent}%</h2>
+
+            <p>
+
+                Vocabulary Mastered
+
+                <br>
+
+                ${mastered} of
+                ${currentUnit.flashcards.length}
+                words
+
+            </p>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <strong style="color:#16835b">
+
+                    ${mastered}
+
+                </strong>
+
+                <span>Mastered</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <strong style="color:#d39325">
+
+                    ${learning}
+
+                </strong>
+
+                <span>Learning</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <strong style="color:#c34b59">
+
+                    ${practice}
+
+                </strong>
+
+                <span>Need Practice</span>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="context-card">
+
+            <h3>Topic Quiz Result</h3>
+
+            <strong>
+
+                ${quizScore === null
+                    ? "Not completed yet"
+                    : quizScore + "%"}
+
+            </strong>
+
+        </div>
+
+        <div class="context-card">
+
+            <h3>Translation Practice</h3>
+
+            <p>
+
+                ${attemptedTranslations} /
+
+                ${currentUnit.translations.length}
+
+                sentences attempted
+
+            </p>
+
+        </div>
+
+        <div class="context-card">
+
+            <h3>Words to Review</h3>
+
+            <div class="word-tags">
+
+                ${currentUnit.flashcards.filter(
+                    card =>
+                        ratings[card.word] === "practice"
+                ).map(card => `
+
+                    <span class="word-tag">
+
+                        ${escapeHTML(card.word)}
+
+                    </span>
+
+                `).join("") || "No words marked for review."}
+
+            </div>
+
+        </div>
+
+        <div class="info-box">
+
+            Progress is currently available for this
+            session only.
+
+            <br>
+
+            Nəticələr hələlik yalnız cari məşğələ
+            ərzində saxlanılır.
+
+        </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+
+</html>
