@@ -1687,5 +1687,480 @@ document.querySelectorAll(".learning-hub-card")
 
 </script>
 <script type="module" src="./speaking-coach.js"></script>
+
+<style>
+
+:root {
+    --student-sidebar-width: 250px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.sidebar {
+    width: var(--student-sidebar-width);
+    z-index: 100;
+    transition: transform .25s ease;
+}
+
+.main {
+    margin-left: var(--student-sidebar-width);
+    min-width: 0;
+    padding: 30px;
+    transition: margin-left .25s ease;
+}
+
+body.student-menu-closed .sidebar {
+    transform: translateX(-100%);
+}
+
+body.student-menu-closed .main {
+    margin-left: 0;
+}
+
+#studentMenuToggle {
+    position: sticky;
+    top: 10px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #202b4b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#studentLearningHub {
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.learning-hub-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,280px),1fr));
+    gap: 20px;
+}
+
+.learning-hub-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-direction: column;
+}
+
+.learning-hub-card .hub-button {
+    margin-top: auto;
+}
+
+.student-section-cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,280px),1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+#studentLearningHub[hidden] {
+    display: none !important;
+}
+
+@media(max-width:1000px) {
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 250px;
+        overflow-y: auto;
+    }
+
+    .sidebar nav {
+        display: block;
+    }
+
+    .sidebar button {
+        width: 100%;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    body:not(.student-menu-closed) .main {
+        margin-left: 250px;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    body:not(.student-menu-closed) .main {
+        margin-left: 0;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .learning-hub-grid,
+    .student-section-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+<script>
+
+(function fixStudentDashboard() {
+
+    const main = document.querySelector(".main");
+
+    const sidebar = document.querySelector(".sidebar");
+
+    const hub = document.getElementById(
+        "studentLearningHub"
+    );
+
+    const dashboard = document.getElementById(
+        "dashboard"
+    );
+
+    if (!main || !sidebar || !hub || !dashboard) {
+        return;
+    }
+
+
+    // COLLAPSIBLE SIDEBAR
+
+    if (!document.getElementById("studentMenuToggle")) {
+
+        const toggle = document.createElement("button");
+
+        toggle.id = "studentMenuToggle";
+
+        toggle.textContent = "☰ Hide Menu";
+
+        toggle.setAttribute("aria-expanded","true");
+
+        main.prepend(toggle);
+
+        function updateMenuLabel() {
+
+            const closed = document.body.classList.contains(
+                "student-menu-closed"
+            );
+
+            toggle.textContent = closed
+                ? "☰ Show Menu"
+                : "☰ Hide Menu";
+
+            toggle.setAttribute(
+                "aria-expanded",
+                String(!closed)
+            );
+
+        }
+
+        if (window.innerWidth <= 1000) {
+
+            document.body.classList.add(
+                "student-menu-closed"
+            );
+
+        }
+
+        updateMenuLabel();
+
+        toggle.onclick = () => {
+
+            document.body.classList.toggle(
+                "student-menu-closed"
+            );
+
+            updateMenuLabel();
+
+        };
+
+        sidebar.addEventListener("click",event => {
+
+            if (
+                event.target.closest("button,a") &&
+                window.innerWidth <= 1000
+            ) {
+
+                document.body.classList.add(
+                    "student-menu-closed"
+                );
+
+                updateMenuLabel();
+
+            }
+
+        });
+
+    }
+
+
+    // MOVE LEARNING HUB INTO MAIN DASHBOARD
+
+    dashboard.prepend(hub);
+
+
+    // CREATE SEPARATE SPEAKING PAGE
+
+    let speakingPage = document.getElementById(
+        "speakingPractice"
+    );
+
+    if (!speakingPage) {
+
+        speakingPage = document.createElement("section");
+
+        speakingPage.id = "speakingPractice";
+
+        speakingPage.className = "page";
+
+        speakingPage.innerHTML = `
+
+            <h2>🎙 Speaking & Interview Practice</h2>
+
+            <p class="muted">
+                Watch authentic interviews,
+                practise speaking and receive AI feedback.
+            </p>
+
+            <div id="studentSpeakingCards"
+                 class="student-section-cards">
+            </div>
+
+        `;
+
+        main.appendChild(speakingPage);
+
+    }
+
+
+    // ADD SPEAKING TO SIDEBAR
+
+    if (!document.getElementById("studentSpeakingNav")) {
+
+        const button = document.createElement("button");
+
+        button.id = "studentSpeakingNav";
+
+        button.textContent = "🎙 Speaking";
+
+        button.onclick = () => {
+
+            showPage("speakingPractice",button);
+
+        };
+
+        const vocabularyButton = [
+
+            ...sidebar.querySelectorAll("button")
+
+        ].find(button =>
+
+            button.textContent.trim().includes("Vocabulary")
+
+        );
+
+        if (vocabularyButton) {
+
+            vocabularyButton.after(button);
+
+        } else {
+
+            sidebar.querySelector("nav")?.appendChild(button);
+
+        }
+
+    }
+
+
+    // MAKE SEPARATE CONTENT AREAS
+
+    const sectionMap = {
+
+        "Vocabulary Learning Hub": "vocabulary",
+
+        "Speaking & Interview Analysis": "speakingPractice",
+
+        "AI Speaking Coach": "speakingPractice",
+
+        "Listening Lab": "listening",
+
+        "Reading Centre": "reading",
+
+        "Writing Academy": "writing",
+
+        "Grammar Studio": "grammar"
+
+    };
+
+    const grid = hub.querySelector(".learning-hub-grid");
+
+    function organiseCards() {
+
+        if (hub.hidden || !grid) return;
+
+        [...grid.querySelectorAll(".learning-hub-card")]
+
+            .forEach(card => {
+
+                const title = card.querySelector("h3")
+                    ?.textContent.trim();
+
+                const pageId = sectionMap[title];
+
+                if (!pageId) return;
+
+                const page = document.getElementById(pageId);
+
+                if (!page) return;
+
+                let container = page.querySelector(
+                    ".student-section-cards"
+                );
+
+                if (!container) {
+
+                    container = document.createElement("div");
+
+                    container.className =
+                        "student-section-cards";
+
+                    page.prepend(container);
+
+                }
+
+                container.appendChild(card);
+
+                // DASHBOARD SHORTCUT
+
+                if (!grid.querySelector(
+                    `[data-hub-shortcut="${pageId}"]`
+                )) {
+
+                    const shortcut =
+                        document.createElement("article");
+
+                    shortcut.className = "learning-hub-card";
+
+                    shortcut.dataset.hubShortcut = pageId;
+
+                    const heading =
+                        document.createElement("h3");
+
+                    heading.textContent =
+                        pageId === "speakingPractice"
+                        ? "Speaking & AI Coach"
+                        : title;
+
+                    const open =
+                        document.createElement("button");
+
+                    open.className = "hub-button";
+
+                    open.textContent = "Open Section →";
+
+                    open.onclick = () => {
+
+                        const navButton = pageId ===
+                            "speakingPractice"
+
+                            ? document.getElementById(
+                                "studentSpeakingNav"
+                            )
+
+                            : [...sidebar.querySelectorAll(
+                                "button"
+                            )].find(button =>
+
+                                button.getAttribute("onclick")
+                                    ?.includes("'" + pageId + "'")
+
+                            );
+
+                        showPage(pageId,navButton);
+
+                    };
+
+                    shortcut.append(heading,open);
+
+                    grid.appendChild(shortcut);
+
+                }
+
+            });
+
+    }
+
+    const observer = new MutationObserver(() => {
+
+        organiseCards();
+
+    });
+
+    observer.observe(hub,{
+
+        childList: true,
+
+        subtree: true,
+
+        attributes: true,
+
+        attributeFilter: ["hidden"]
+
+    });
+
+    organiseCards();
+
+    // Hide relocated cards whenever account access is hidden.
+
+    function syncHubAccess() {
+
+        document.querySelectorAll(".student-section-cards")
+            .forEach(container => {
+
+                container.hidden = hub.hidden;
+
+            });
+
+    }
+
+    const accessObserver = new MutationObserver(
+        syncHubAccess
+    );
+
+    accessObserver.observe(hub,{
+
+        attributes: true,
+
+        attributeFilter: ["hidden"]
+
+    });
+
+    syncHubAccess();
+
+})();
+
+</script>
+
 </body>
 </html>
