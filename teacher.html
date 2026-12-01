@@ -4,16 +4,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teacher Admin Panel</title>
+<title>Teacher Admin Panel | Student Personal Space</title>
 
 <style>
 *{box-sizing:border-box}
+
+:root{
+--navy:#202b4b;
+--purple:#7052d5;
+--background:#f3f5fc;
+--text:#19233e;
+}
+
 body{
 margin:0;
 font-family:'Segoe UI',Arial,sans-serif;
-background:#f3f5fc;
-color:#202b4b;
+background:var(--background);
+color:var(--text);
 }
+
 .sidebar{
 position:fixed;
 width:250px;
@@ -23,13 +32,16 @@ color:white;
 padding:22px 15px;
 overflow:auto;
 }
+
 .logo{
-font-size:23px;
-font-weight:bold;
+font-size:24px;
+font-weight:700;
 padding:10px;
 margin-bottom:25px;
 }
+
 .sidebar button{
+display:block;
 width:100%;
 text-align:left;
 background:none;
@@ -39,45 +51,59 @@ padding:15px;
 border-radius:10px;
 font-size:15px;
 cursor:pointer;
-margin-bottom:5px;
+margin-bottom:6px;
 }
+
 .sidebar button:hover,
 .sidebar button.active{
 background:#7569c4;
 }
+
 .main{
 margin-left:250px;
 padding:30px;
 }
+
 h1,h2,h3{margin-top:0}
-.muted{color:#788198;line-height:1.6}
+
+.muted{
+color:#788198;
+line-height:1.6;
+}
+
 .stats{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:20px;
+gap:18px;
 margin:25px 0;
 }
+
 .stat{
 padding:25px;
 border-radius:18px;
 }
+
 .stat strong{
 display:block;
-font-size:35px;
+font-size:36px;
 margin-top:10px;
 }
+
 .card{
 background:white;
 border:1px solid #e4e7f1;
 border-radius:18px;
 padding:25px;
-margin-bottom:20px;
+margin-bottom:22px;
+box-shadow:0 4px 20px #1c285008;
 }
+
 .grid{
 display:grid;
-grid-template-columns:repeat(2,1fr);
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:20px;
 }
+
 .action{
 padding:25px;
 border-radius:18px;
@@ -87,96 +113,233 @@ text-align:left;
 color:#202b4b;
 font:inherit;
 }
-.action:hover{filter:brightness(.97)}
+
 .action span{
 display:block;
 font-size:32px;
 margin-bottom:12px;
 }
-.action strong{font-size:19px}
+
+.action strong{
+font-size:19px;
+}
+
 label{
 display:block;
 font-weight:600;
-margin:12px 0 6px;
+margin:15px 0 7px;
 }
+
 input,textarea,select{
 width:100%;
 padding:13px;
 border:1px solid #dce0ec;
 border-radius:9px;
 font:inherit;
+background:white;
 }
-.primary,.secondary,.danger{
+
+textarea{
+resize:vertical;
+}
+
+input:focus,textarea:focus,select:focus{
+outline:2px solid #b3a3ef;
+}
+
+.primary,.secondary,.danger,.green{
 border:0;
 border-radius:9px;
-padding:13px 20px;
+padding:12px 18px;
 font-weight:600;
 cursor:pointer;
-margin-top:15px;
+margin:12px 7px 0 0;
 }
+
 .primary{
 background:linear-gradient(120deg,#6352cf,#8546d9);
 color:white;
 }
+
 .secondary{
 background:#eee9ff;
 color:#6342bf;
 }
+
+.green{
+background:#d8f5e5;
+color:#177a45;
+}
+
 .danger{
 background:#fce4e4;
 color:#b42332;
 }
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
 .page{display:none}
+
 .page.active{display:block}
+
 .record{
-padding:18px;
-margin:12px 0;
-background:#f5f6fc;
-border-radius:12px;
+padding:20px;
+margin:15px 0;
+background:#f7f7fc;
+border:1px solid #e4e7f1;
+border-radius:14px;
 overflow-wrap:anywhere;
 }
+
 .record p{
 white-space:pre-wrap;
 }
+
+.student-card{
+display:flex;
+gap:18px;
+align-items:flex-start;
+flex-wrap:wrap;
+}
+
+.avatar{
+width:65px;
+height:65px;
+background:#e7e0ff;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:27px;
+}
+
+.student-info{
+flex:1;
+min-width:200px;
+}
+
+.badge{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+font-weight:700;
+}
+
+.pending{
+background:#fff1cd;
+color:#946000;
+}
+
+.active-status{
+background:#dcf7e6;
+color:#17834c;
+}
+
+.suspended{
+background:#fce1e4;
+color:#a42535;
+}
+
 .question{
 background:#f4f2ff;
 padding:20px;
 border-radius:12px;
 margin:15px 0;
 }
+
 .notice{
-background:#fff3d7;
+background:#e0f5ea;
+color:#176e43;
 padding:15px;
 border-radius:10px;
 margin-bottom:20px;
-font-size:14px;
 }
-@media(max-width:900px){
+
+#message{
+display:none;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+white-space:pre-wrap;
+}
+
+.success{
+background:#dff5e7;
+color:#176e43;
+}
+
+.error{
+background:#ffebeb;
+color:#b42332;
+}
+
+#loading{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:30px;
+text-align:center;
+}
+
+#app[hidden]{
+display:none!important;
+}
+
+.toolbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+}
+
+@media(max-width:1000px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .grid{grid-template-columns:1fr}
 }
+
 @media(max-width:650px){
 .sidebar{
 position:relative;
 width:100%;
 height:auto;
 }
+
 .sidebar nav{
 display:flex;
 overflow:auto;
 }
+
 .sidebar button{min-width:150px}
-.main{margin:0;padding:15px}
+
+.main{
+margin:0;
+padding:15px;
+}
 }
 </style>
 </head>
 
 <body>
 
+<div id="loading">
+<div>
+<h2>Student Personal Space</h2>
+<p>Checking teacher access...</p>
+</div>
+</div>
+
+<div id="app" hidden>
+
 <aside class="sidebar">
 
 <div class="logo">
-🎓 Student Personal Space
+🎓 Student<br>Personal Space
 <p style="font-size:13px;font-weight:normal">
 Teacher Administration
 </p>
@@ -184,51 +347,52 @@ Teacher Administration
 
 <nav id="menu"></nav>
 
-<button onclick="location.href='student.html'">
-👁 Preview Student Portal
-</button>
-
-<button onclick="location.href='index.html'">
-🚪 Exit
+<button id="logout">
+🚪 Sign Out
 </button>
 
 </aside>
 
 <main class="main">
 
+<div class="toolbar">
+<div>
 <h1>Welcome, Teacher! 👋</h1>
+<p class="muted" id="teacherEmail"></p>
+</div>
 
-<p class="muted">
-Manage your students, lessons and learning resources.
-</p>
+<button class="secondary" id="refreshButton">
+↻ Refresh Data
+</button>
+</div>
 
 <div class="notice">
-Demo mode: Use fictional information only.
-Changes are temporary and are not yet shared
-with the Student Portal.
+● Connected to Firebase
 </div>
+
+<div id="message" role="status"></div>
 
 <section id="dashboard" class="page active">
 
 <div class="stats">
 
 <div class="stat" style="background:#e6e0ff">
-👥 Students
+👥 Total Students
 <strong id="studentCount">0</strong>
 </div>
 
-<div class="stat" style="background:#dcecff">
-📖 Lessons
-<strong id="lessonCount">0</strong>
+<div class="stat" style="background:#fff0ce">
+⏳ Pending Approval
+<strong id="pendingCount">0</strong>
 </div>
 
 <div class="stat" style="background:#d9f4e7">
-📝 Tests
-<strong id="testCount">0</strong>
+✅ Active Students
+<strong id="activeCount">0</strong>
 </div>
 
-<div class="stat" style="background:#ffebcb">
-📚 Resources
+<div class="stat" style="background:#dcecff">
+📚 Library Resources
 <strong id="libraryCount">0</strong>
 </div>
 
@@ -241,54 +405,79 @@ with the Student Portal.
 <div class="grid">
 
 <button class="action"
-style="background:#e8e1ff"
-onclick="showPage('students')">
-<span>👤</span>
-<strong>Add Student</strong>
-<p>Create a student profile.</p>
+data-open="students"
+style="background:#e8e1ff">
+<span>👥</span>
+<strong>Manage Students</strong>
+<p>Approve and manage registered students.</p>
 </button>
 
 <button class="action"
-style="background:#dcecff"
-onclick="showPage('lessons')">
+data-open="lessons"
+style="background:#dcecff">
 <span>📖</span>
 <strong>Create New Lesson</strong>
-<p>Add learning materials and explanations.</p>
+<p>Publish personalised learning materials.</p>
 </button>
 
 <button class="action"
-style="background:#d9f4e7"
-onclick="showPage('tests')">
+data-open="tests"
+style="background:#d9f4e7">
 <span>📝</span>
 <strong>Create Practice Test</strong>
-<p>Create automatically marked quizzes.</p>
+<p>Build multiple-choice practice tests.</p>
 </button>
 
 <button class="action"
-style="background:#ffebcb"
-onclick="showPage('library')">
+data-open="library"
+style="background:#ffebcb">
 <span>📚</span>
-<strong>Manage Digital Library</strong>
-<p>Add books, PDFs and useful resources.</p>
+<strong>Digital Library</strong>
+<p>Add books and learning resources.</p>
 </button>
 
 <button class="action"
-style="background:#fce0ed"
-onclick="showPage('listening')">
+data-open="listening"
+style="background:#fce0ed">
 <span>🎧</span>
-<strong>Add Listening Activity</strong>
-<p>Add audio and comprehension tasks.</p>
+<strong>Listening Lab</strong>
+<p>Add listening activities.</p>
 </button>
 
 <button class="action"
-style="background:#d8f2f5"
-onclick="showPage('homework')">
+data-open="homework"
+style="background:#d8f2f5">
 <span>📋</span>
 <strong>Assign Homework</strong>
-<p>Create personalised assignments.</p>
+<p>Create individual assignments.</p>
 </button>
 
 </div>
+</div>
+</section>
+
+<section id="students" class="page">
+
+<div class="card">
+
+<h2>👥 Manage Students</h2>
+
+<p class="muted">
+Students register through the main website.
+Approve their accounts here.
+</p>
+
+<label>Filter Students</label>
+
+<select id="studentFilter">
+<option value="all">All Students</option>
+<option value="pending">Pending Approval</option>
+<option value="active">Active Students</option>
+<option value="suspended">Suspended Students</option>
+</select>
+
+<div id="studentList"></div>
+
 </div>
 
 </section>
@@ -303,11 +492,19 @@ onclick="showPage('homework')">
 
 <form id="testForm">
 
+<label>Assign to Student</label>
+
+<select name="student"
+class="studentSelect" required>
+</select>
+
 <label>Test Title</label>
+
 <input name="title" required
-placeholder="e.g. Present Perfect Test">
+placeholder="e.g. Present Perfect Practice Test">
 
 <label>English Level</label>
+
 <select name="level">
 <option>A1</option>
 <option>A2</option>
@@ -317,6 +514,7 @@ placeholder="e.g. Present Perfect Test">
 </select>
 
 <label>Skill</label>
+
 <select name="skill">
 <option>Grammar</option>
 <option>Vocabulary</option>
@@ -325,27 +523,34 @@ placeholder="e.g. Present Perfect Test">
 </select>
 
 <label>Instructions</label>
+
 <textarea name="instructions" rows="3"
 placeholder="Choose the correct answer."></textarea>
 
 <div id="questions"></div>
 
-<button type="button" class="secondary"
-onclick="addQuestion()">
+<button type="button"
+id="addQuestionButton"
+class="secondary">
 + Add Question
 </button>
 
 <button class="primary" type="submit">
-Save Test
+Publish Test
 </button>
 
 </form>
-
 </div>
 
 <div class="card">
-<h2>Created Tests</h2>
-<div id="testsList"></div>
+<h2>Published Tests</h2>
+
+<label>View Student's Tests</label>
+
+<select id="testListStudent"
+class="studentSelect"></select>
+
+<div id="testList"></div>
 </div>
 
 </section>
@@ -353,13 +558,21 @@ Save Test
 <section id="results" class="page">
 
 <div class="card">
-<h2>📊 Student Results</h2>
-<p class="muted">
-Student results will appear here after the
-database and authentication are connected.
-</p>
-</div>
 
+<h2>📊 Student Results</h2>
+
+<label>Select Student</label>
+
+<select id="resultsStudent"
+class="studentSelect"></select>
+
+<button class="primary" id="loadResults">
+Load Results
+</button>
+
+<div id="resultsList"></div>
+
+</div>
 </section>
 
 <footer class="muted" style="font-size:13px">
@@ -367,120 +580,203 @@ Student Personal Space © 2026 · Teacher Portal
 </footer>
 
 </main>
+</div>
 
-<script>
+<script type="module">
 
-const navigation=[
-['dashboard','🏠 Dashboard'],
-['students','👥 Manage Students'],
-['lessons','📖 Manage Lessons'],
-['tests','📝 Test Builder'],
-['results','📊 Student Results'],
-['library','📚 Digital Library'],
-['listening','🎧 Listening Lab'],
-['homework','📋 Homework'],
-['feedback','💬 Teacher Feedback']
+import {auth,db} from "./firebase-config.js";
+
+import {
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+collection,
+doc,
+getDoc,
+getDocs,
+addDoc,
+updateDoc,
+deleteDoc,
+serverTimestamp,
+writeBatch
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const TEACHER_UID =
+"KeJvbOCSSMf3XuzNh2gs4uNnGUR2";
+
+const $ = id => document.getElementById(id);
+
+let students = [];
+
+const levels = [
+"Not assessed","A1","A2","B1","B2","C1","C2"
 ];
 
-const data={
-students:[],
-lessons:[],
-tests:[],
-library:[],
-listening:[],
-homework:[],
-feedback:[]
-};
+const navigation = [
 
-const levels=['A1','A2','B1','B2','C1'];
+["dashboard","🏠 Dashboard"],
+["students","👥 Manage Students"],
+["lessons","📖 Manage Lessons"],
+["tests","📝 Test Builder"],
+["results","📊 Student Results"],
+["library","📚 Digital Library"],
+["listening","🎧 Listening Lab"],
+["homework","📋 Homework"],
+["feedback","💬 Teacher Feedback"]
 
-const configs={
+];
 
-students:{
-title:'Manage Students',
-button:'Save Student',
-fields:[
-['name','Student Name','text'],
-['email','Email Address','email'],
-['level','English Level',levels],
-['goal','Learning Goals','textarea']
-]},
+const configs = {
 
 lessons:{
-title:'Manage Lessons',
-button:'Save Lesson',
+title:"Manage Lessons",
+button:"Publish Lesson",
+personal:true,
 fields:[
-['title','Lesson Title','text'],
-['level','English Level',levels],
-['date','Lesson Date','date'],
-['objective','Learning Objectives','textarea'],
-['content','Lesson Content','textarea'],
-['examples','Examples and Exercises','textarea'],
-['link','Additional Resource Link','url']
-]},
+["title","Lesson Title","text"],
+["level","English Level",levels],
+["skill","Skill",[
+"Grammar","Vocabulary","Reading",
+"Writing","Listening","Speaking","EAP","IELTS"
+]],
+["date","Lesson Date","date"],
+["objective","Learning Objectives","textarea"],
+["content","Lesson Explanation","textarea"],
+["examples","Examples and Exercises","textarea"],
+["link","Additional Resource URL","url"]
+]
+},
 
 library:{
-title:'Digital Library',
-button:'Add Resource',
+title:"Digital Library",
+button:"Publish Resource",
+personal:false,
 fields:[
-['title','Book or Resource Title','text'],
-['author','Author or Publisher','text'],
-['category','Category',[
-'Grammar','Vocabulary','Reading',
-'IELTS','EAP','Fiction',
-'Non-fiction','Reference'
+["title","Book or Resource Title","text"],
+["author","Author or Publisher","text"],
+["category","Category",[
+"Grammar","Vocabulary","Reading",
+"IELTS","EAP","Fiction",
+"Non-fiction","Reference"
 ]],
-['level','English Level',levels],
-['description','Description','textarea'],
-['link','Book, PDF or Resource URL','url']
-]},
+["level","English Level",levels],
+["description","Description","textarea"],
+["link","Book, PDF or Resource URL","url"]
+]
+},
 
 listening:{
-title:'Listening Lab',
-button:'Save Listening Activity',
+title:"Listening Lab",
+button:"Publish Listening Activity",
+personal:true,
 fields:[
-['title','Activity Title','text'],
-['level','English Level',levels],
-['link','Audio or Video URL','url'],
-['instructions','Listening Instructions','textarea'],
-['transcript','Transcript','textarea'],
-['task','Comprehension Tasks','textarea']
-]},
+["title","Activity Title","text"],
+["level","English Level",levels],
+["link","Audio or Video URL","url"],
+["instructions","Listening Instructions","textarea"],
+["transcript","Transcript","textarea"],
+["task","Comprehension Tasks","textarea"]
+]
+},
 
 homework:{
-title:'Assign Homework',
-button:'Save Homework',
+title:"Assign Homework",
+button:"Publish Homework",
+personal:true,
 fields:[
-['title','Homework Title','text'],
-['student','Assign to Student','text'],
-['deadline','Deadline','date'],
-['instructions','Instructions','textarea'],
-['link','Resource Link','url']
-]},
+["title","Homework Title","text"],
+["deadline","Deadline","date"],
+["instructions","Instructions","textarea"],
+["link","Resource URL","url"]
+]
+},
 
 feedback:{
-title:'Teacher Feedback',
-button:'Save Feedback',
+title:"Teacher Feedback",
+button:"Publish Feedback",
+personal:true,
 fields:[
-['student','Student Name','text'],
-['strengths','Strengths','textarea'],
-['improvement','Areas for Improvement','textarea'],
-['nextsteps','Next Steps','textarea']
-]}
+["title","Feedback Title","text"],
+["strengths","Strengths","textarea"],
+["improvement","Areas for Improvement","textarea"],
+["nextsteps","Next Steps","textarea"]
+]
+}
 
 };
+
+function element(tag,text,className){
+
+const el=document.createElement(tag);
+
+if(text!==undefined)el.textContent=text;
+
+if(className)el.className=className;
+
+return el;
+
+}
+
+function button(text,style,action){
+
+const el=element("button",text,style);
+
+el.type="button";
+
+el.onclick=async()=>{
+
+el.disabled=true;
+
+try{
+
+await action();
+
+}catch(error){
+
+notify(error.message || "Operation failed.",false);
+
+}finally{
+
+el.disabled=false;
+
+}
+
+};
+
+return el;
+
+}
+
+function notify(text,success=true){
+
+$("message").textContent=text;
+
+$("message").className=success?"success":"error";
+
+$("message").style.display="block";
+
+$("message").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+
+}
 
 function showPage(id){
 
-document.querySelectorAll('.page').forEach(
-p=>p.classList.remove('active')
+document.querySelectorAll(".page").forEach(
+p=>p.classList.remove("active")
 );
 
-document.getElementById(id).classList.add('active');
+$(id).classList.add("active");
 
-document.querySelectorAll('#menu button').forEach(
-b=>b.classList.toggle('active',b.dataset.page===id)
+document.querySelectorAll("#menu button").forEach(
+b=>b.classList.toggle("active",b.dataset.page===id)
 );
+
+$("message").style.display="none";
 
 window.scrollTo(0,0);
 
@@ -488,198 +784,620 @@ window.scrollTo(0,0);
 
 navigation.forEach(([id,label])=>{
 
-const button=document.createElement('button');
-button.textContent=label;
-button.dataset.page=id;
-button.onclick=()=>showPage(id);
+const b=element("button",label);
 
-if(id==='dashboard'){
-button.classList.add('active');
-}
+b.dataset.page=id;
 
-document.getElementById('menu').appendChild(button);
+b.onclick=()=>showPage(id);
+
+if(id==="dashboard")b.classList.add("active");
+
+$("menu").appendChild(b);
 
 });
 
-Object.entries(configs).forEach(([id,config])=>{
+document.querySelectorAll("[data-open]").forEach(
+b=>b.onclick=()=>showPage(b.dataset.open)
+);
 
-const section=document.createElement('section');
-section.id=id;
-section.className='page';
+function fillStudentSelectors(){
 
-const card=document.createElement('div');
-card.className='card';
+document.querySelectorAll(".studentSelect").forEach(select=>{
 
-const heading=document.createElement('h2');
-heading.textContent=config.title;
-card.appendChild(heading);
+const previous=select.value;
 
-const form=document.createElement('form');
+select.replaceChildren();
 
-config.fields.forEach(([name,label,type],i)=>{
+const placeholder=element("option","Select a student");
 
-const lab=document.createElement('label');
-lab.textContent=label;
+placeholder.value="";
 
-const fieldId=id+'-'+name;
-lab.htmlFor=fieldId;
+select.appendChild(placeholder);
 
-form.appendChild(lab);
+students.filter(s=>s.status==="active").forEach(s=>{
+
+const option=element(
+"option",
+(s.name || s.email || "Student")+" ("+(s.level || "Not assessed")+")"
+);
+
+option.value=s.uid;
+
+select.appendChild(option);
+
+});
+
+if([...select.options].some(o=>o.value===previous)){
+
+select.value=previous;
+
+}
+
+});
+
+}
+
+async function loadStudents(){
+
+const snapshot=await getDocs(collection(db,"users"));
+
+students=snapshot.docs.map(d=>({
+...d.data(),
+uid:d.id
+})).filter(s=>s.role==="student");
+
+$("studentCount").textContent=students.length;
+
+$("pendingCount").textContent=
+students.filter(s=>s.status==="pending").length;
+
+$("activeCount").textContent=
+students.filter(s=>s.status==="active").length;
+
+fillStudentSelectors();
+
+renderStudents();
+
+}
+
+function renderStudents(){
+
+const list=$("studentList");
+
+list.replaceChildren();
+
+const filter=$("studentFilter").value;
+
+const visible=students.filter(
+s=>filter==="all" || s.status===filter
+);
+
+if(!visible.length){
+
+list.appendChild(
+element("p","No students found.","muted")
+);
+
+return;
+
+}
+
+visible.forEach(student=>{
+
+const card=element("div",undefined,"record student-card");
+
+const avatar=element("div","👤","avatar");
+
+const info=element("div",undefined,"student-info");
+
+info.appendChild(
+element("h3",student.name || "Student")
+);
+
+info.appendChild(
+element("p",student.email || "")
+);
+
+const badge=element(
+"span",
+student.status || "pending",
+"badge "+(
+student.status==="active"
+?"active-status"
+:student.status==="suspended"
+?"suspended"
+:"pending"
+)
+);
+
+info.appendChild(badge);
+
+info.appendChild(
+element("p","Learning goal: "+(student.goal || "Not set"))
+);
+
+info.appendChild(
+element("p","Weekly target: "+(student.weeklyTarget || "Not set"))
+);
+
+info.appendChild(element("label","English Level"));
+
+const levelSelect=document.createElement("select");
+
+levels.forEach(level=>{
+
+const option=element("option",level);
+
+option.value=level;
+
+levelSelect.appendChild(option);
+
+});
+
+levelSelect.value=student.level || "Not assessed";
+
+info.appendChild(levelSelect);
+
+info.appendChild(
+button("Save Level","secondary",async()=>{
+
+await updateDoc(doc(db,"users",student.uid),{
+
+level:levelSelect.value,
+updatedAt:serverTimestamp()
+
+});
+
+notify("Student level updated.");
+
+await loadStudents();
+
+})
+);
+
+if(student.status!=="active"){
+
+info.appendChild(
+button("Approve Student","green",async()=>{
+
+await updateDoc(doc(db,"users",student.uid),{
+
+status:"active",
+level:levelSelect.value,
+updatedAt:serverTimestamp()
+
+});
+
+notify("Student account approved.");
+
+await loadStudents();
+
+})
+);
+
+}else{
+
+info.appendChild(
+button("Suspend Account","danger",async()=>{
+
+if(!confirm("Suspend this student's access?"))return;
+
+await updateDoc(doc(db,"users",student.uid),{
+
+status:"suspended",
+updatedAt:serverTimestamp()
+
+});
+
+notify("Student account suspended.");
+
+await loadStudents();
+
+})
+);
+
+info.appendChild(
+button("Assign Lesson","primary",()=>{
+
+showPage("lessons");
+
+$("lessonsStudent").value=student.uid;
+
+})
+);
+
+info.appendChild(
+button("Assign Test","secondary",()=>{
+
+showPage("tests");
+
+$("testForm").elements.student.value=student.uid;
+
+})
+);
+
+info.appendChild(
+button("View Results","secondary",async()=>{
+
+showPage("results");
+
+$("resultsStudent").value=student.uid;
+
+await loadResults();
+
+})
+);
+
+}
+
+card.append(avatar,info);
+
+list.appendChild(card);
+
+});
+
+}
+
+$("studentFilter").onchange=renderStudents;
+
+function makeField(name,label,type,id){
+
+const wrapper=element("div");
+
+const lab=element("label",label);
+
+lab.htmlFor=id;
 
 let field;
 
 if(Array.isArray(type)){
 
-field=document.createElement('select');
+field=document.createElement("select");
 
 type.forEach(value=>{
 
-const option=document.createElement('option');
+const option=element("option",value);
+
 option.value=value;
-option.textContent=value;
+
 field.appendChild(option);
 
 });
 
-}else if(type==='textarea'){
+}else if(type==="textarea"){
 
-field=document.createElement('textarea');
+field=document.createElement("textarea");
+
 field.rows=5;
 
 }else{
 
-field=document.createElement('input');
+field=document.createElement("input");
+
 field.type=type;
 
 }
 
+field.id=id;
+
 field.name=name;
-field.id=fieldId;
 
-if(i===0)field.required=true;
+wrapper.append(lab,field);
 
-form.appendChild(field);
+return {wrapper,field};
+
+}
+
+function resourceCollection(id,uid){
+
+return configs[id].personal
+?collection(db,"users",uid,id)
+:collection(db,id);
+
+}
+
+function validateLink(link){
+
+if(!link)return;
+
+const parsed=new URL(link);
+
+if(!["https:","http:"].includes(parsed.protocol)){
+
+throw new Error("Please use a valid HTTP or HTTPS link.");
+
+}
+
+}
+
+Object.entries(configs).forEach(([id,config])=>{
+
+const section=element("section",undefined,"page");
+
+section.id=id;
+
+const card=element("div",undefined,"card");
+
+card.appendChild(element("h2",config.title));
+
+const form=document.createElement("form");
+
+let selector=null;
+
+let editing=null;
+
+if(config.personal){
+
+form.appendChild(element("label","Assign to Student"));
+
+selector=document.createElement("select");
+
+selector.id=id+"Student";
+
+selector.className="studentSelect";
+
+selector.required=true;
+
+form.appendChild(selector);
+
+}
+
+config.fields.forEach(([name,label,type])=>{
+
+const {wrapper,field}=makeField(
+name,label,type,id+"-"+name
+);
+
+if(name==="title")field.required=true;
+
+form.appendChild(wrapper);
 
 });
 
-const save=document.createElement('button');
-save.type='submit';
-save.className='primary';
-save.textContent=config.button;
+const save=element("button",config.button,"primary");
+
+save.type="submit";
+
 form.appendChild(save);
 
-form.onsubmit=e=>{
+const cancel=button("Cancel Edit","secondary",()=>{
+
+editing=null;
+
+form.reset();
+
+save.textContent=config.button;
+
+cancel.hidden=true;
+
+});
+
+cancel.hidden=true;
+
+form.appendChild(cancel);
+
+card.appendChild(form);
+
+section.appendChild(card);
+
+const savedCard=element("div",undefined,"card");
+
+savedCard.appendChild(
+element("h2","Published Materials")
+);
+
+const list=element("div");
+
+savedCard.appendChild(list);
+
+section.appendChild(savedCard);
+
+$("dynamicPages").appendChild(section);
+
+async function loadRecords(){
+
+list.replaceChildren();
+
+const uid=selector?.value;
+
+if(config.personal && !uid){
+
+list.textContent="Select a student to view materials.";
+
+return;
+
+}
+
+const snapshot=await getDocs(
+resourceCollection(id,uid)
+);
+
+if(id==="library"){
+
+$("libraryCount").textContent=snapshot.size;
+
+}
+
+if(snapshot.empty){
+
+list.textContent="No materials published yet.";
+
+return;
+
+}
+
+snapshot.forEach(record=>{
+
+const data=record.data();
+
+const box=element("div",undefined,"record");
+
+box.appendChild(element("h3",data.title || "Resource"));
+
+config.fields.forEach(([name,label])=>{
+
+if(name!=="title" && data[name]){
+
+box.appendChild(
+element("p",label+": "+data[name])
+);
+
+}
+
+});
+
+box.appendChild(
+button("Edit","secondary",()=>{
+
+editing=record.ref;
+
+config.fields.forEach(([name])=>{
+
+form.elements[name].value=data[name] ?? "";
+
+});
+
+save.textContent="Save Changes";
+
+cancel.hidden=false;
+
+window.scrollTo(0,0);
+
+})
+);
+
+box.appendChild(
+button("Delete","danger",async()=>{
+
+if(!confirm("Delete this material?"))return;
+
+await deleteDoc(record.ref);
+
+notify("Material deleted.");
+
+await loadRecords();
+
+})
+);
+
+list.appendChild(box);
+
+});
+
+}
+
+if(selector){
+
+selector.onchange=()=>{
+
+editing=null;
+
+config.fields.forEach(([name])=>{
+
+form.elements[name].value=
+form.elements[name].tagName==="SELECT"
+?form.elements[name].options[0].value
+:"";
+
+});
+
+save.textContent=config.button;
+
+cancel.hidden=true;
+
+loadRecords().catch(e=>notify(e.message,false));
+
+};
+
+}
+
+form.onsubmit=async e=>{
 
 e.preventDefault();
 
-const record=Object.fromEntries(
-new FormData(form).entries()
+save.disabled=true;
+
+try{
+
+const uid=selector?.value;
+
+if(config.personal && !uid){
+
+throw new Error("Please select a student.");
+
+}
+
+const data={};
+
+config.fields.forEach(([name])=>{
+
+data[name]=form.elements[name].value.trim();
+
+});
+
+validateLink(data.link);
+
+data.updatedAt=serverTimestamp();
+
+if(editing){
+
+await updateDoc(editing,data);
+
+}else{
+
+data.createdAt=serverTimestamp();
+
+await addDoc(resourceCollection(id,uid),data);
+
+}
+
+editing=null;
+
+form.reset();
+
+if(selector)selector.value=uid;
+
+save.textContent=config.button;
+
+cancel.hidden=true;
+
+notify("Material saved successfully.");
+
+await loadRecords();
+
+}catch(error){
+
+notify(error.message,false);
+
+}finally{
+
+save.disabled=false;
+
+}
+
+};
+
+const refresh=button(
+"Refresh Materials","secondary",loadRecords
 );
 
-data[id].push(record);
-form.reset();
-renderRecords(id);
-updateCounts();
+savedCard.insertBefore(refresh,list);
 
-};
+if(id==="library"){
 
-card.appendChild(form);
-section.appendChild(card);
+window.refreshLibrary=loadRecords;
 
-const listCard=document.createElement('div');
-listCard.className='card';
-
-const listTitle=document.createElement('h2');
-listTitle.textContent='Saved Records';
-
-const list=document.createElement('div');
-list.id=id+'List';
-
-listCard.append(listTitle,list);
-section.appendChild(listCard);
-
-document.getElementById('dynamicPages')
-.appendChild(section);
+}
 
 });
-
-function renderRecords(id){
-
-const list=document.getElementById(id+'List');
-list.replaceChildren();
-
-if(!data[id].length){
-list.textContent='No records yet.';
-return;
-}
-
-data[id].forEach((record,index)=>{
-
-const item=document.createElement('div');
-item.className='record';
-
-Object.entries(record).forEach(([key,value])=>{
-
-if(!value)return;
-
-const p=document.createElement('p');
-
-p.textContent=key==='questions'
-? 'Questions: '+value.length
-: key.charAt(0).toUpperCase()+
-key.slice(1)+': '+value;
-
-item.appendChild(p);
-
-});
-
-const remove=document.createElement('button');
-remove.className='danger';
-remove.textContent='Delete';
-
-remove.onclick=()=>{
-
-if(confirm('Delete this record?')){
-
-data[id].splice(index,1);
-renderRecords(id);
-updateCounts();
-
-}
-
-};
-
-item.appendChild(remove);
-list.appendChild(item);
-
-});
-
-}
-
-function updateCounts(){
-
-document.getElementById('studentCount')
-.textContent=data.students.length;
-
-document.getElementById('lessonCount')
-.textContent=data.lessons.length;
-
-document.getElementById('testCount')
-.textContent=data.tests.length;
-
-document.getElementById('libraryCount')
-.textContent=data.library.length;
-
-}
 
 function addQuestion(){
 
-const box=document.createElement('div');
-box.className='question';
+const box=element("div",undefined,"question");
 
 box.innerHTML=`
 
-<h3>Test Question</h3>
+<h3>Multiple Choice Question</h3>
 
 <label>Question</label>
 <textarea class="questionText" required></textarea>
@@ -706,74 +1424,460 @@ box.innerHTML=`
 </select>
 
 <label>Answer Explanation</label>
-<textarea class="explanation" rows="2"></textarea>
 
-<button type="button" class="danger">
-Remove Question
-</button>
+<textarea class="explanation" rows="2"></textarea>
 
 `;
 
-box.querySelector('.danger').onclick=()=>box.remove();
+box.appendChild(
+button("Remove Question","danger",()=>box.remove())
+);
 
-document.getElementById('questions').appendChild(box);
+$("questions").appendChild(box);
 
 }
 
-document.getElementById('testForm').onsubmit=e=>{
+$("addQuestionButton").onclick=()=>{
+
+if($("questions").children.length>=100){
+
+notify("Maximum 100 questions per test.",false);
+
+return;
+
+}
+
+addQuestion();
+
+};
+
+addQuestion();
+
+$("testForm").onsubmit=async e=>{
 
 e.preventDefault();
 
-const questions=[...document.querySelectorAll('.question')]
-.map(box=>({
+const form=e.target;
 
-question:box.querySelector('.questionText').value,
+const save=form.querySelector("[type=submit]");
+
+save.disabled=true;
+
+try{
+
+const uid=form.elements.student.value;
+
+if(!uid)throw new Error("Select a student.");
+
+const questions=[...$("questions").children].map(box=>({
+
+question:box.querySelector(".questionText").value.trim(),
 
 options:[
-box.querySelector('.optionA').value,
-box.querySelector('.optionB').value,
-box.querySelector('.optionC').value,
-box.querySelector('.optionD').value
+box.querySelector(".optionA").value.trim(),
+box.querySelector(".optionB").value.trim(),
+box.querySelector(".optionC").value.trim(),
+box.querySelector(".optionD").value.trim()
 ],
 
 correct:Number(
-box.querySelector('.correctAnswer').value
+box.querySelector(".correctAnswer").value
 ),
 
-explanation:box.querySelector('.explanation').value
+explanation:box.querySelector(".explanation").value.trim()
 
 }));
 
 if(!questions.length){
 
-alert('Please add at least one question.');
+throw new Error("Add at least one question.");
+
+}
+
+const testRef=doc(
+collection(db,"users",uid,"tests")
+);
+
+const keyRef=doc(db,"answerKeys",testRef.id);
+
+const batch=writeBatch(db);
+
+batch.set(testRef,{
+
+title:form.elements.title.value.trim(),
+
+level:form.elements.level.value,
+
+skill:form.elements.skill.value,
+
+instructions:form.elements.instructions.value,
+
+questions:questions.map(q=>({
+
+question:q.question,
+options:q.options
+
+})),
+
+createdAt:serverTimestamp()
+
+});
+
+batch.set(keyRef,{
+
+studentUid:uid,
+
+answers:questions.map(q=>q.correct),
+
+explanations:questions.map(q=>q.explanation)
+
+});
+
+await batch.commit();
+
+form.reset();
+
+form.elements.student.value=uid;
+
+$("questions").replaceChildren();
+
+addQuestion();
+
+$("testListStudent").value=uid;
+
+notify("Test published successfully.");
+
+await loadTests();
+
+}catch(error){
+
+notify(error.message,false);
+
+}finally{
+
+save.disabled=false;
+
+}
+
+};
+
+async function loadTests(){
+
+const uid=$("testListStudent").value;
+
+const list=$("testList");
+
+list.replaceChildren();
+
+if(!uid){
+
+list.textContent="Select a student.";
+
 return;
 
 }
 
-const record=Object.fromEntries(
-new FormData(e.target).entries()
+const snapshot=await getDocs(
+collection(db,"users",uid,"tests")
 );
 
-record.questions=questions;
+if(snapshot.empty){
 
-data.tests.push(record);
+list.textContent="No tests published yet.";
 
-e.target.reset();
+return;
 
-document.getElementById('questions')
-.replaceChildren();
+}
 
-addQuestion();
-renderRecords('tests');
-updateCounts();
+snapshot.forEach(record=>{
+
+const data=record.data();
+
+const card=element("div",undefined,"record");
+
+card.appendChild(element("h3",data.title));
+
+card.appendChild(element(
+"p",
+(data.level || "")+" · "+(data.skill || "")
+));
+
+card.appendChild(element(
+"p",
+(data.questions?.length || 0)+" questions"
+));
+
+card.appendChild(
+button("Delete Test","danger",async()=>{
+
+if(!confirm("Delete this test?"))return;
+
+const batch=writeBatch(db);
+
+batch.delete(record.ref);
+
+batch.delete(doc(db,"answerKeys",record.id));
+
+await batch.commit();
+
+await loadTests();
+
+notify("Test deleted.");
+
+})
+);
+
+list.appendChild(card);
+
+});
+
+}
+
+$("testListStudent").onchange=()=>{
+
+loadTests().catch(e=>notify(e.message,false));
 
 };
 
-Object.keys(data).forEach(renderRecords);
+async function loadResults(){
 
-addQuestion();
-updateCounts();
+const uid=$("resultsStudent").value;
+
+const list=$("resultsList");
+
+list.replaceChildren();
+
+if(!uid){
+
+list.textContent="Select a student first.";
+
+return;
+
+}
+
+const snapshot=await getDocs(
+collection(db,"users",uid,"submissions")
+);
+
+if(snapshot.empty){
+
+list.textContent="No test submissions yet.";
+
+return;
+
+}
+
+for(const submission of snapshot.docs){
+
+const data=submission.data();
+
+const card=element("div",undefined,"record");
+
+let title=data.testId;
+
+const test=await getDoc(
+doc(db,"users",uid,"tests",data.testId)
+);
+
+if(test.exists())title=test.data().title;
+
+card.appendChild(element("h3",title));
+
+const date=data.submittedAt?.toDate();
+
+card.appendChild(
+element("p",date?date.toLocaleString():"")
+);
+
+const resultRef=doc(
+db,"users",uid,"results",submission.id
+);
+
+const result=await getDoc(resultRef);
+
+if(result.exists()){
+
+const r=result.data();
+
+card.appendChild(element(
+"h3",
+"Score: "+r.score+"/"+r.total+" ("+r.percentage+"%)"
+));
+
+}else{
+
+card.appendChild(
+element("p","Awaiting grading.")
+);
+
+card.appendChild(
+button("Grade Submission","primary",async()=>{
+
+const key=await getDoc(
+doc(db,"answerKeys",data.testId)
+);
+
+if(!key.exists()){
+
+throw new Error("Answer key not found.");
+
+}
+
+const keyData=key.data();
+
+if(keyData.studentUid!==uid){
+
+throw new Error("Invalid answer key.");
+
+}
+
+const correct=keyData.answers;
+
+if(!Array.isArray(correct) || !correct.length){
+
+throw new Error("Invalid answer key.");
+
+}
+
+const answers=data.answers;
+
+if(
+!Array.isArray(answers) ||
+answers.length!==correct.length ||
+!answers.every(a=>Number.isInteger(a)&&a>=0&&a<=3)
+){
+
+throw new Error("Invalid submission.");
+
+}
+
+const score=correct.reduce(
+(sum,value,i)=>sum+(answers[i]===value?1:0),0
+);
+
+const percentage=Math.round(
+score/correct.length*100
+);
+
+const batch=writeBatch(db);
+
+batch.set(resultRef,{
+
+testId:data.testId,
+title:title,
+skill:test.exists()?test.data().skill:"General",
+score:score,
+total:correct.length,
+percentage:percentage,
+gradedAt:serverTimestamp()
+
+});
+
+await batch.commit();
+
+notify("Result saved: "+percentage+"%");
+
+await loadResults();
+
+})
+);
+
+}
+
+list.appendChild(card);
+
+}
+
+}
+
+$("loadResults").onclick=()=>{
+
+loadResults().catch(e=>notify(e.message,false));
+
+};
+
+$("logout").onclick=async()=>{
+
+await signOut(auth);
+
+location.replace("index.html");
+
+};
+
+async function refreshAll(){
+
+await loadStudents();
+
+await window.refreshLibrary();
+
+}
+
+$("refreshButton").onclick=async()=>{
+
+try{
+
+await refreshAll();
+
+notify("Data refreshed.");
+
+}catch(error){
+
+notify(error.message,false);
+
+}
+
+};
+
+onAuthStateChanged(auth,async user=>{
+
+if(!user || user.uid!==TEACHER_UID){
+
+$("app").hidden=true;
+
+location.replace("index.html");
+
+return;
+
+}
+
+try{
+
+const snapshot=await getDoc(
+doc(db,"users",user.uid)
+);
+
+if(
+!snapshot.exists() ||
+snapshot.data().role!=="teacher" ||
+snapshot.data().status!=="active"
+){
+
+await signOut(auth);
+
+location.replace("index.html");
+
+return;
+
+}
+
+$("teacherEmail").textContent=user.email;
+
+await refreshAll();
+
+$("loading").style.display="none";
+
+$("app").hidden=false;
+
+}catch(error){
+
+$("app").hidden=true;
+
+$("loading").textContent=
+"Unable to load teacher access: "+error.message;
+
+}
+
+});
 
 </script>
 
