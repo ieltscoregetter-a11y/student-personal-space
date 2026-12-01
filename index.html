@@ -922,5 +922,58 @@ submitButton.textContent = "Sign In";
 
 </script>
 
+<style>
+.teacher-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    margin-top: 30px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.teacher-profile img {
+    width: 95px;
+    height: 95px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.teacher-profile h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: white;
+}
+
+.teacher-profile p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #e2e5ff;
+}
+</style>
+
+<script>
+const teacherProfile = document.createElement("div");
+
+teacherProfile.className = "teacher-profile";
+
+teacherProfile.innerHTML = `
+    <img src="./teacher.jpg"
+         alt="Teacher Elnur Nazaraliyev">
+
+    <div>
+        <h3>Teacher: Elnur Nazaraliyev</h3>
+        <p>English Language Teacher</p>
+        <p>IELTS & English for Academic Purposes</p>
+    </div>
+`;
+
+document.querySelector(".left-panel")
+    .appendChild(teacherProfile);
+</script>
 </body>
 </html>
