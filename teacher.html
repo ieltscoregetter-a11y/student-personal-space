@@ -1881,5 +1881,75 @@ $("loading").textContent=
 
 </script>
 
+<style>
+.teacher-header-profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 15px;
+}
+
+.teacher-header-profile img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 25%;
+    border: 4px solid white;
+    box-shadow: 0 5px 20px #202b4b22;
+}
+
+.teacher-header-profile h1 {
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.teacher-header-profile p {
+    margin: 5px 0;
+    color: #788198;
+}
+
+.teacher-label {
+    color: #7052d5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+@media(max-width:650px) {
+    .teacher-header-profile {
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+<script>
+const teacherHeader =
+    document.querySelector(".main > .toolbar > div");
+
+teacherHeader.innerHTML = `
+<div class="teacher-header-profile">
+
+    <img src="./teacher.jpg"
+         alt="Elnur Nazaraliyev">
+
+    <div>
+        <div class="teacher-label">
+            TEACHER ADMINISTRATION
+        </div>
+
+        <h1>Teacher: Elnur Nazaraliyev</h1>
+
+        <p>English Language Teacher</p>
+
+        <p>IELTS & English for Academic Purposes</p>
+
+        <p id="teacherEmail"></p>
+    </div>
+
+</div>
+`;
+</script>
+
 </body>
 </html>
