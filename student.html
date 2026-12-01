@@ -1636,5 +1636,56 @@ onAuthStateChanged(auth, async user => {
 
 </script>
 
+<script>
+
+document.querySelectorAll(".learning-hub-card")
+    .forEach(card => {
+
+        const title = card.querySelector("h3");
+
+        if (
+            title &&
+            title.textContent.trim() ===
+            "Speaking & Interview Analysis"
+        ) {
+
+            const status =
+                card.querySelector(".hub-status");
+
+            if (status) {
+
+                status.textContent = "AVAILABLE";
+
+                status.classList.remove(
+                    "hub-coming-soon"
+                );
+
+            }
+
+            const oldButton =
+                card.querySelector(".hub-button");
+
+            if (oldButton) {
+
+                const newButton =
+                    document.createElement("a");
+
+                newButton.href = "./speaking.html";
+
+                newButton.className = "hub-button";
+
+                newButton.textContent =
+                    "Start Learning →";
+
+                oldButton.replaceWith(newButton);
+
+            }
+
+        }
+
+    });
+
+</script>
+
 </body>
 </html>
