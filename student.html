@@ -1201,5 +1201,440 @@ Start Listening
 
 </script>
 
+<style>
+
+.learning-hub-section {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.learning-hub-banner {
+    background: linear-gradient(
+        120deg,
+        #17263f,
+        #7052d5
+    );
+    color: white;
+    padding: 35px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+}
+
+.learning-hub-banner h2 {
+    font-size: 30px;
+    margin: 0 0 12px;
+    color: white;
+}
+
+.learning-hub-banner p {
+    color: #e2e5fa;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.learning-hub-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+}
+
+.learning-hub-card {
+    background: white;
+    border: 1px solid #e2e6f0;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #17263f08;
+    transition: transform .2s, box-shadow .2s;
+    color: #24334c;
+}
+
+.learning-hub-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #17263f15;
+}
+
+.hub-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.learning-hub-card h3 {
+    color: #17263f;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.learning-hub-card p {
+    color: #68758b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hub-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #dcf5e7;
+    color: #16744a;
+}
+
+.hub-coming-soon {
+    background: #edf0f5;
+    color: #788397;
+}
+
+.hub-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px;
+    padding: 14px;
+    background: #7052d5;
+    border: 0;
+    border-radius: 11px;
+    color: white !important;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hub-button:hover {
+    background: #583eb6;
+}
+
+.hub-disabled {
+    background: #e8ecf3;
+    color: #8490a2 !important;
+    cursor: default;
+}
+
+#studentLearningHub[hidden] {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+
+    .learning-hub-section {
+        padding: 15px;
+    }
+
+    .learning-hub-banner {
+        padding: 25px;
+    }
+
+    .learning-hub-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+<section id="studentLearningHub"
+         class="learning-hub-section"
+         hidden>
+
+    <div class="learning-hub-banner">
+
+        <h2>🎓 Your Learning Hub</h2>
+
+        <p>
+            Welcome to your personalised English
+            learning space.
+            Choose a learning area and start practising.
+        </p>
+
+        <p>
+            Öyrənmək istədiyiniz bölməni seçin
+            və məşğələyə başlayın.
+        </p>
+
+    </div>
+
+    <div class="learning-hub-grid">
+
+        <!-- VOCABULARY -->
+
+        <article class="learning-hub-card">
+
+            <div class="hub-icon"
+                 style="background:#eee9ff">
+                📚
+            </div>
+
+            <span class="hub-status">
+                AVAILABLE
+            </span>
+
+            <h3>Vocabulary Learning Hub</h3>
+
+            <p>
+                Learn new words through illustrated
+                flashcards, real-life contexts,
+                interactive quizzes and translation.
+            </p>
+
+            <p>
+                Söz ehtiyatınızı şəkilli kartlar,
+                kontekstlər və tərcümə tapşırıqları
+                vasitəsilə inkişaf etdirin.
+            </p>
+
+            <p>
+                <strong>Current Unit:</strong>
+                Air Travel
+            </p>
+
+            <a href="./vocabulary.html"
+               class="hub-button">
+
+                Start Learning →
+
+            </a>
+
+        </article>
+
+        <!-- SPEAKING -->
+
+        <article class="learning-hub-card">
+
+            <div class="hub-icon"
+                 style="background:#dcecff">
+                🎙️
+            </div>
+
+            <span class="hub-status hub-coming-soon">
+                COMING SOON
+            </span>
+
+            <h3>Speaking & Interview Analysis</h3>
+
+            <p>
+                Learn natural English through authentic
+                interviews, YouTube videos, idioms,
+                expressions and shadowing practice.
+            </p>
+
+            <p>
+                Real müsahibələr vasitəsilə təbii
+                ingilis dilini öyrənin və danışıq
+                bacarıqlarınızı inkişaf etdirin.
+            </p>
+
+            <span class="hub-button hub-disabled">
+                Coming Soon
+            </span>
+
+        </article>
+
+        <!-- LISTENING -->
+
+        <article class="learning-hub-card">
+
+            <div class="hub-icon"
+                 style="background:#d9f4e7">
+                🎧
+            </div>
+
+            <span class="hub-status hub-coming-soon">
+                COMING SOON
+            </span>
+
+            <h3>Listening Lab</h3>
+
+            <p>
+                Develop listening comprehension
+                through authentic audio, conversations
+                and interactive exercises.
+            </p>
+
+            <p>
+                Dinləyib-anlama bacarıqlarınızı
+                inkişaf etdirin.
+            </p>
+
+            <span class="hub-button hub-disabled">
+                Coming Soon
+            </span>
+
+        </article>
+
+        <!-- READING -->
+
+        <article class="learning-hub-card">
+
+            <div class="hub-icon"
+                 style="background:#fff0ce">
+                📖
+            </div>
+
+            <span class="hub-status hub-coming-soon">
+                COMING SOON
+            </span>
+
+            <h3>Reading Centre</h3>
+
+            <p>
+                Improve reading comprehension,
+                inference and academic vocabulary.
+            </p>
+
+            <p>
+                Oxuyub-anlama və mətni təhlil
+                etmək bacarıqlarınızı inkişaf etdirin.
+            </p>
+
+            <span class="hub-button hub-disabled">
+                Coming Soon
+            </span>
+
+        </article>
+
+        <!-- WRITING -->
+
+        <article class="learning-hub-card">
+
+            <div class="hub-icon"
+                 style="background:#ffe6dc">
+                ✍️
+            </div>
+
+            <span class="hub-status hub-coming-soon">
+                COMING SOON
+            </span>
+
+            <h3>Writing Academy</h3>
+
+            <p>
+                Practise academic writing,
+                IELTS essays, reports and
+                sentence construction.
+            </p>
+
+            <p>
+                Akademik yazı və fikirlərinizi
+                yazılı şəkildə ifadə etmək
+                bacarıqlarınızı təkmilləşdirin.
+            </p>
+
+            <span class="hub-button hub-disabled">
+                Coming Soon
+            </span>
+
+        </article>
+
+        <!-- GRAMMAR -->
+
+        <article class="learning-hub-card">
+
+            <div class="hub-icon"
+                 style="background:#e6e0ff">
+                📝
+            </div>
+
+            <span class="hub-status hub-coming-soon">
+                COMING SOON
+            </span>
+
+            <h3>Grammar Studio</h3>
+
+            <p>
+                Understand English grammar through
+                clear explanations, examples and quizzes.
+            </p>
+
+            <p>
+                Qrammatik qaydaları aydın izahlar,
+                nümunələr və testlər vasitəsilə öyrənin.
+            </p>
+
+            <span class="hub-button hub-disabled">
+                Coming Soon
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+<script type="module">
+
+import { auth, db }
+from "./firebase-config.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const learningHub =
+    document.getElementById("studentLearningHub");
+
+onAuthStateChanged(auth, async user => {
+
+    learningHub.hidden = true;
+
+    if (!user) return;
+
+    try {
+
+        await user.reload();
+
+        const snapshot = await getDoc(
+            doc(db, "users", user.uid)
+        );
+
+        if (!snapshot.exists()) return;
+
+        const profile = snapshot.data();
+
+        const approvedStudent =
+            profile.role === "student" &&
+            profile.status === "active" &&
+            user.emailVerified;
+
+        const activeTeacher =
+            profile.role === "teacher" &&
+            profile.status === "active";
+
+        if (auth.currentUser?.uid !== user.uid) {
+            return;
+        }
+
+        if (approvedStudent || activeTeacher) {
+
+            learningHub.hidden = false;
+
+        }
+
+    } catch(error) {
+
+        console.error(
+            "Learning Hub access error:",
+            error
+        );
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
