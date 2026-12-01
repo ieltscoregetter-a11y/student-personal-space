@@ -1952,5 +1952,116 @@ teacherHeader.innerHTML = `
 </script>
 <script type="module" src="./ai-generator.js"></script>
 <script type="module" src="./library-manager.js"></script>
+
+<script>
+
+function addTeacherLearningMenus() {
+
+    if (document.getElementById("teacherVocabularyLink")) {
+        return;
+    }
+
+    const buttons = document.querySelectorAll(
+        "button, a"
+    );
+
+    const signOutButton = [...buttons].find(
+        button => button.textContent.includes("Sign Out")
+    );
+
+    if (!signOutButton) return;
+
+    const menuContainer = document.createElement("div");
+
+    menuContainer.style.cssText = `
+        margin: 10px 0;
+        padding: 8px 0;
+        border-top: 1px solid #ffffff25;
+    `;
+
+    menuContainer.innerHTML = `
+
+        <div style="
+            font-size: 10px;
+            color: #bfc5df;
+            letter-spacing: 1.5px;
+            padding: 12px 16px;
+            font-weight: bold;
+        ">
+            LEARNING HUBS
+        </div>
+
+        <a id="teacherVocabularyLink"
+           href="./vocabulary.html"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="
+               display: block;
+               color: white;
+               padding: 17px 16px;
+               text-decoration: none;
+               font-size: 14px;
+               border-radius: 10px;
+           ">
+
+            📚 Vocabulary Hub
+
+        </a>
+
+        <a id="teacherSpeakingLink"
+           href="./speaking.html"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="
+               display: block;
+               color: white;
+               padding: 17px 16px;
+               text-decoration: none;
+               font-size: 14px;
+               border-radius: 10px;
+           ">
+
+            🎙️ Speaking & Interviews
+
+        </a>
+
+    `;
+
+    signOutButton.before(menuContainer);
+
+    menuContainer.querySelectorAll("a")
+        .forEach(link => {
+
+            link.onmouseenter = () => {
+
+                link.style.background = "#ffffff20";
+
+            };
+
+            link.onmouseleave = () => {
+
+                link.style.background = "transparent";
+
+            };
+
+        });
+
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        addTeacherLearningMenus
+    );
+
+} else {
+
+    addTeacherLearningMenus();
+
+}
+
+</script>
+
 </body>
 </html>
