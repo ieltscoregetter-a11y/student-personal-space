@@ -1842,3 +1842,136 @@ if (lessonContent) {
     attachTranscript();
 
 }
+
+// =====================================================
+// ENABLE TRANSCRIPTS FOR ADDITIONAL EPISODES
+// =====================================================
+
+speakingEpisodes.forEach(episode => {
+
+    if (typeof episode.transcript === "string") {
+
+        defaultTranscripts[episode.id] =
+            episode.transcript;
+
+    }
+
+});
+
+const originalInitialAnnotations =
+    initialAnnotations;
+
+initialAnnotations = function(episode, text) {
+
+    if (episode.id !== "episode-02") {
+
+        return originalInitialAnnotations(
+            episode,
+            text
+        );
+
+    }
+
+    const expressions = [
+
+        ["been born into", "grammar", "Be born into"],
+
+        ["fantasize about", "vocabulary", "Fantasize about"],
+
+        ["grow up", "phrasal", "Grow up"],
+
+        ["kind of", "natural", "Kind of"],
+
+        ["elements of", "vocabulary", "Elements of"],
+
+        ["roughly", "vocabulary", "Roughly"],
+
+        ["wrangle crocodiles", "vocabulary", "Wrangle"],
+
+        ["did want to", "grammar", "I did want to"],
+
+        ["make a good policeman", "natural", "Make a good"],
+
+        ["That'd be the idea", "natural", "That'd be the idea"],
+
+        ["There's a bit more to it than that", "idiom", "There's more to it than that"],
+
+        ["look good in", "natural", "Look good in"],
+
+        ["uniform", "vocabulary", "Uniform"],
+
+        ["catwalk", "vocabulary", "Catwalk"],
+
+        ["went through a phase", "idiom", "Go through a phase"],
+
+        ["came up with", "phrasal", "Come up with"],
+
+        ["didn't go very well", "natural", "It didn't go very well"],
+
+        ["uncool", "vocabulary", "Uncool"],
+
+        ["I never got that good", "natural", "I never got that good"],
+
+        ["Oh, I see", "natural", "Oh, I see"]
+
+    ];
+
+    return expressions.flatMap(item => {
+
+        const start = text.toLowerCase()
+            .indexOf(item[0].toLowerCase());
+
+        if (start < 0) {
+
+            return [];
+
+        }
+
+        const card = episode.flashcards.find(
+
+            entry =>
+
+                entry.word.toLowerCase() ===
+
+                item[2].toLowerCase()
+
+        );
+
+        if (!card) {
+
+            return [];
+
+        }
+
+        return [{
+
+            id: "episode-02-note-" + start,
+
+            start: start,
+
+            end: start + item[0].length,
+
+            phrase: text.slice(
+                start,
+                start + item[0].length
+            ),
+
+            category: item[1],
+
+            explanation:
+
+                card.meaningAZ +
+
+                "\n\nUsage: " +
+
+                card.collocation,
+
+            example: card.example,
+
+            exampleAZ: card.exampleAZ
+
+        }];
+
+    });
+
+};
