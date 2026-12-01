@@ -7,370 +7,881 @@
 <title>Student Personal Space | Dashboard</title>
 
 <style>
+
 *{box-sizing:border-box}
 
 :root{
---navy:#202b4b;
---purple:#7052d5;
---background:#f3f5fc;
---text:#19233e;
+    --navy:#202b4b;
+    --purple:#7052d5;
+    --background:#f3f5fc;
+    --text:#19233e;
+    --sidebar-width:250px;
 }
 
 body{
-margin:0;
-font-family:'Segoe UI',Arial,sans-serif;
-background:var(--background);
-color:var(--text);
+    margin:0;
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+[hidden]{
+    display:none!important;
 }
 
 .sidebar{
-width:250px;
-position:fixed;
-top:0;
-bottom:0;
-background:linear-gradient(160deg,#17213e,#343267);
-color:white;
-padding:25px 16px;
-overflow-y:auto;
+    width:var(--sidebar-width);
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:0;
+    z-index:100;
+    background:linear-gradient(160deg,#17213e,#343267);
+    color:white;
+    padding:25px 16px;
+    overflow-y:auto;
+    transition:transform .25s ease;
 }
 
 .logo{
-font-size:22px;
-font-weight:700;
-padding:10px;
-margin-bottom:30px;
+    font-size:22px;
+    font-weight:700;
+    padding:10px;
+    margin-bottom:30px;
 }
 
 .sidebar button{
-display:block;
-width:100%;
-background:none;
-color:#e6e8fa;
-border:none;
-text-align:left;
-font-size:15px;
-padding:15px;
-margin-bottom:5px;
-border-radius:10px;
-cursor:pointer;
+    display:block;
+    width:100%;
+    background:none;
+    color:#e6e8fa;
+    border:none;
+    text-align:left;
+    font-size:15px;
+    padding:15px;
+    margin-bottom:5px;
+    border-radius:10px;
+    cursor:pointer;
 }
 
 .sidebar button:hover,
 .sidebar button.active{
-background:#7569c4;
-color:white;
+    background:#7569c4;
+    color:white;
 }
 
 .main{
-margin-left:250px;
-padding:30px;
+    margin-left:var(--sidebar-width);
+    padding:30px;
+    min-width:0;
+    transition:margin-left .25s ease;
+}
+
+body.student-menu-closed .sidebar{
+    transform:translateX(-100%);
+}
+
+body.student-menu-closed .main{
+    margin-left:0;
+}
+
+#studentMenuToggle{
+    position:sticky;
+    top:10px;
+    z-index:101;
+    border:none;
+    border-radius:10px;
+    padding:12px 18px;
+    background:#202b4b;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-bottom:20px;
 }
 
 .header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:25px;
-gap:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    gap:15px;
 }
 
-h1,h2,h3{margin-top:0}
+h1,h2,h3{
+    margin-top:0;
+}
 
 .muted{
-color:#737e96;
-line-height:1.6;
+    color:#737e96;
+    line-height:1.6;
 }
 
 .grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:20px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
 }
 
 .card{
-background:white;
-padding:25px;
-border-radius:20px;
-box-shadow:0 4px 20px #1c285009;
-border:1px solid #e4e7f1;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 20px #1c285009;
+    border:1px solid #e4e7f1;
+    min-width:0;
 }
 
 .profile{
-display:flex;
-align-items:center;
-gap:20px;
+    display:flex;
+    align-items:center;
+    gap:20px;
 }
 
 .avatar{
-width:115px;
-height:130px;
-object-fit:cover;
-border-radius:18px;
-background:#e7e2fa;
+    width:115px;
+    height:130px;
+    object-fit:cover;
+    border-radius:18px;
+    background:#e7e2fa;
 }
 
 .tag{
-display:inline-block;
-background:#e6dfff;
-color:#6342c7;
-padding:7px 14px;
-border-radius:20px;
-font-size:13px;
-font-weight:600;
+    display:inline-block;
+    background:#e6dfff;
+    color:#6342c7;
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
 }
 
 .primary{
-background:linear-gradient(120deg,#6253d1,#884ddd);
-color:white;
-border:none;
-border-radius:10px;
-padding:12px 20px;
-font-weight:600;
-cursor:pointer;
+    background:linear-gradient(120deg,#6253d1,#884ddd);
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px 20px;
+    font-weight:600;
+    cursor:pointer;
 }
 
 .secondary{
-background:#eeebfc;
-color:#6248c4;
-border:none;
-border-radius:10px;
-padding:11px 18px;
-cursor:pointer;
-font-weight:600;
+    background:#eeebfc;
+    color:#6248c4;
+    border:none;
+    border-radius:10px;
+    padding:11px 18px;
+    cursor:pointer;
+    font-weight:600;
 }
 
-button:hover{filter:brightness(.96)}
+button:hover{
+    filter:brightness(.96);
+}
 
 .test-card{
-background:linear-gradient(135deg,#ece5ff,#dcf3fc);
+    background:linear-gradient(135deg,#ece5ff,#dcf3fc);
 }
 
 .score{
-font-size:36px;
-font-weight:bold;
-color:#5437b6;
-margin:15px 0;
+    font-size:36px;
+    font-weight:bold;
+    color:#5437b6;
+    margin:15px 0;
 }
 
-.progress-row{margin:19px 0}
+.progress-row{
+    margin:19px 0;
+}
 
 .progress-label{
-display:flex;
-justify-content:space-between;
-margin-bottom:8px;
-font-size:14px;
-font-weight:600;
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:600;
 }
 
 .track{
-height:10px;
-background:#e7e9f2;
-border-radius:20px;
-overflow:hidden;
+    height:10px;
+    background:#e7e9f2;
+    border-radius:20px;
+    overflow:hidden;
 }
 
 .fill{
-height:100%;
-border-radius:20px;
-transition:width .4s;
+    height:100%;
+    border-radius:20px;
+    transition:width .4s;
 }
 
-.dictionary{background:#e9f8f5}
-.listening{background:#eeebfd}
-.tasks{background:#fff9e9}
+.dictionary{
+    background:#e9f8f5;
+}
+
+.listening{
+    background:#eeebfd;
+}
+
+.tasks{
+    background:#fff9e9;
+}
 
 input,textarea,select{
-width:100%;
-padding:12px;
-border:1px solid #dce0eb;
-border-radius:9px;
-font:inherit;
-margin:8px 0 15px;
+    width:100%;
+    padding:12px;
+    border:1px solid #dce0eb;
+    border-radius:9px;
+    font:inherit;
+    margin:8px 0 15px;
 }
 
 input[type=checkbox],
 input[type=radio]{
-width:auto;
-margin:8px;
+    width:auto;
+    margin:8px;
 }
 
-label{font-weight:600}
+label{
+    font-weight:600;
+}
 
-.page{display:none}
-.page.active{display:block}
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
 
 .resource-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:20px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
 }
 
 .resource{
-background:white;
-border:1px solid #e4e7f0;
-border-radius:18px;
-padding:22px;
+    background:white;
+    border:1px solid #e4e7f0;
+    border-radius:18px;
+    padding:22px;
 }
 
 .book-cover{
-height:140px;
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:55px;
-margin-bottom:20px;
+    height:140px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    margin-bottom:20px;
 }
 
 a.primary,a.secondary{
-display:inline-block;
-text-decoration:none;
+    display:inline-block;
+    text-decoration:none;
 }
 
 .question{
-padding:20px;
-margin-bottom:15px;
-background:#f7f7fc;
-border-radius:12px;
+    padding:20px;
+    margin-bottom:15px;
+    background:#f7f7fc;
+    border-radius:12px;
 }
 
 .option{
-display:block;
-padding:7px;
-font-weight:400;
+    display:block;
+    padding:7px;
+    font-weight:400;
 }
 
 .result{
-padding:20px;
-background:#e9e4ff;
-border-radius:12px;
-margin-top:20px;
+    padding:20px;
+    background:#e9e4ff;
+    border-radius:12px;
+    margin-top:20px;
 }
 
 .note{
-font-size:13px;
-color:#737e96;
+    font-size:13px;
+    color:#737e96;
 }
 
 dialog{
-border:0;
-border-radius:20px;
-padding:30px;
-width:min(450px,92vw);
-box-shadow:0 20px 60px #0003;
+    border:0;
+    border-radius:20px;
+    padding:30px;
+    width:min(450px,92vw);
+    box-shadow:0 20px 60px #0003;
 }
 
 dialog::backdrop{
-background:#17213e88;
+    background:#17213e88;
 }
 
+/* LEARNING HUB */
+
+.learning-hub-section{
+    max-width:none;
+    width:100%;
+    margin:0 0 25px;
+    padding:0;
+}
+
+.learning-hub-banner{
+    background:linear-gradient(120deg,#17263f,#7052d5);
+    color:white;
+    padding:35px;
+    border-radius:22px;
+    margin-bottom:25px;
+}
+
+.learning-hub-banner h2{
+    font-size:30px;
+    margin:0 0 12px;
+    color:white;
+}
+
+.learning-hub-banner p{
+    color:#e2e5fa;
+    line-height:1.8;
+    margin:0;
+}
+
+.learning-hub-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,260px),1fr));
+    gap:20px;
+}
+
+.learning-hub-card{
+    background:white;
+    border:1px solid #e2e6f0;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 5px 20px #17263f08;
+    transition:transform .2s,box-shadow .2s;
+    color:#24334c;
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+.learning-hub-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px #17263f15;
+}
+
+.hub-icon{
+    width:65px;
+    height:65px;
+    border-radius:17px;
+    display:grid;
+    place-items:center;
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.learning-hub-card h3{
+    color:#17263f;
+    font-size:21px;
+    margin:12px 0;
+}
+
+.learning-hub-card p{
+    color:#68758b;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.hub-status{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    background:#dcf5e7;
+    color:#16744a;
+}
+
+.hub-coming-soon{
+    background:#edf0f5;
+    color:#788397;
+}
+
+.hub-button{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    margin-top:20px;
+    padding:14px;
+    background:#7052d5;
+    border:0;
+    border-radius:11px;
+    color:white!important;
+    text-decoration:none;
+    text-align:center;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hub-button:hover{
+    background:#583eb6;
+}
+
+.hub-disabled{
+    background:#e8ecf3;
+    color:#8490a2!important;
+    cursor:default;
+}
+
+#studentLearningHub[hidden]{
+    display:none!important;
+}
+
+/* SEPARATE LEARNING SECTIONS */
+
+body:not([data-learning-page="dashboard"])
+#studentLearningHub .learning-hub-banner{
+    display:none;
+}
+
+body:not([data-learning-page="dashboard"])
+#studentLearningHub .learning-hub-card{
+    display:none;
+}
+
+body[data-learning-page="vocabulary"]
+#studentLearningHub [data-learning-area="vocabulary"],
+
+body[data-learning-page="speakingPractice"]
+#studentLearningHub [data-learning-area="speakingPractice"],
+
+body[data-learning-page="listening"]
+#studentLearningHub [data-learning-area="listening"],
+
+body[data-learning-page="reading"]
+#studentLearningHub [data-learning-area="reading"],
+
+body[data-learning-page="writing"]
+#studentLearningHub [data-learning-area="writing"],
+
+body[data-learning-page="grammar"]
+#studentLearningHub [data-learning-area="grammar"]{
+    display:block;
+}
+
+body:not([data-learning-page="dashboard"])
+:not(.unused-selector-placeholder){
+    box-sizing:border-box;
+}
+
+body:not([data-learning-page="dashboard"]):not([data-learning-page="vocabulary"]):not([data-learning-page="speakingPractice"]):not([data-learning-page="listening"]):not([data-learning-page="reading"]):not([data-learning-page="writing"]):not([data-learning-page="grammar"])
+#studentLearningHub{
+    display:none;
+}
+
+/* RESPONSIVE DESIGN */
+
 @media(max-width:950px){
-.grid{grid-template-columns:1fr}
-.resource-grid{grid-template-columns:1fr 1fr}
-.sidebar{width:190px}
-.main{margin-left:190px;padding:20px}
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .resource-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .main{
+        padding:20px;
+    }
+
 }
 
 @media(max-width:650px){
-.sidebar{position:relative;width:100%}
-.sidebar nav{display:flex;overflow-x:auto}
-.sidebar button{min-width:140px}
-.logo{margin-bottom:10px}
-.main{margin-left:0;padding:15px}
-.resource-grid{grid-template-columns:1fr}
-.profile{flex-wrap:wrap}
-.header{flex-wrap:wrap}
+
+    .sidebar{
+        position:fixed;
+        width:250px;
+        padding-top:75px;
+    }
+
+    .main{
+        margin-left:0;
+        padding:15px;
+    }
+
+    .resource-grid,
+    .learning-hub-grid{
+        grid-template-columns:1fr;
+    }
+
+    .profile{
+        flex-wrap:wrap;
+    }
+
+    .header{
+        flex-wrap:wrap;
+    }
+
+    .learning-hub-banner{
+        padding:25px;
+    }
+
+    .learning-hub-banner h2{
+        font-size:24px;
+    }
+
 }
+
 </style>
 </head>
 
-<body>
+<body data-learning-page="dashboard">
 
 <aside class="sidebar">
 
 <div class="logo">
-🎓 Student<br>Personal Space
+    🎓 Student<br>
+    Personal Space
 </div>
 
 <nav>
 
 <button class="active" onclick="showPage('dashboard',this)">
-🏠 Dashboard
+    🏠 Dashboard
 </button>
 
 <button onclick="showPage('profile',this)">
-👤 My Profile
+    👤 My Profile
 </button>
 
 <button onclick="showPage('lessons',this)">
-📖 Today's Lesson
+    📖 Today's Lesson
 </button>
 
 <button onclick="showPage('tests',this)">
-📝 Practice Tests
+    📝 Practice Tests
 </button>
 
 <button onclick="showPage('progress',this)">
-📊 My Progress
+    📊 My Progress
 </button>
 
 <button onclick="showPage('library',this)">
-📚 Digital Library
+    📚 Digital Library
 </button>
 
 <button onclick="showPage('listening',this)">
-🎧 Listening Lab
+    🎧 Listening Lab
 </button>
 
 <button onclick="showPage('reading',this)">
-📕 Reading
+    📕 Reading
 </button>
 
 <button onclick="showPage('writing',this)">
-✍️ Writing & Speaking
+    ✍️ Writing Academy
 </button>
 
 <button onclick="showPage('vocabulary',this)">
-🔤 Vocabulary
+    🔤 Vocabulary
+</button>
+
+<button onclick="showPage('speakingPractice',this)">
+    🎙 Speaking
 </button>
 
 <button onclick="showPage('grammar',this)">
-🧩 Grammar
+    🧩 Grammar
 </button>
 
 <button onclick="showPage('dictionary',this)">
-📘 Dictionary
+    📘 Dictionary
 </button>
 
 <button onclick="showPage('homework',this)">
-📋 Homework
+    📋 Homework
 </button>
 
 <button onclick="showPage('feedback',this)">
-💬 Teacher Feedback
+    💬 Teacher Feedback
 </button>
 
-<button onclick="location.href='index.html'">
-🚪 Exit Demo
+<button id="studentSignOut">
+    🚪 Sign Out
 </button>
 
 </nav>
+
 </aside>
 
 <main class="main">
 
+<button id="studentMenuToggle"
+        aria-expanded="true">
+    ☰ Hide Menu
+</button>
+
 <header class="header">
 
 <div>
-<h1 id="welcome">Welcome back, Student! 👋</h1>
+
+<h1 id="welcome">
+    Welcome back, Student! 👋
+</h1>
+
 <div class="muted">
-Your learning. Your space. Your future.
-</div>
+    Your learning. Your space. Your future.
 </div>
 
-<span class="tag">Demo Workspace</span>
+</div>
+
+<span class="tag" id="workspaceStatus">
+    Student Workspace
+</span>
 
 </header>
+
+
+<!-- LEARNING HUB -->
+
+<section id="studentLearningHub"
+         class="learning-hub-section"
+         hidden>
+
+<div class="learning-hub-banner">
+
+<h2>🎓 Your Learning Hub</h2>
+
+<p>
+    Welcome to your personalised English learning space.
+    Choose a learning area and start practising.
+</p>
+
+<p>
+    Öyrənmək istədiyiniz bölməni seçin
+    və məşğələyə başlayın.
+</p>
+
+</div>
+
+<div class="learning-hub-grid">
+
+<!-- VOCABULARY -->
+
+<article class="learning-hub-card"
+         data-learning-area="vocabulary">
+
+<div class="hub-icon" style="background:#eee9ff">
+    📚
+</div>
+
+<span class="hub-status">
+    AVAILABLE
+</span>
+
+<h3>Vocabulary Learning Hub</h3>
+
+<p>
+    Learn new words through illustrated
+    flashcards, real-life contexts,
+    interactive quizzes and translation.
+</p>
+
+<p>
+    Söz ehtiyatınızı şəkilli kartlar,
+    kontekstlər və tərcümə tapşırıqları
+    vasitəsilə inkişaf etdirin.
+</p>
+
+<p>
+    <strong>Current Unit:</strong>
+    Air Travel
+</p>
+
+<a href="./vocabulary.html" class="hub-button">
+    Start Learning →
+</a>
+
+</article>
+
+
+<!-- SPEAKING -->
+
+<article class="learning-hub-card"
+         data-learning-area="speakingPractice">
+
+<div class="hub-icon" style="background:#dcecff">
+    🎙️
+</div>
+
+<span class="hub-status">
+    AVAILABLE
+</span>
+
+<h3>Speaking & Interview Analysis</h3>
+
+<p>
+    Learn natural English through authentic
+    interviews, YouTube videos, idioms,
+    expressions and shadowing practice.
+</p>
+
+<p>
+    Real müsahibələr vasitəsilə təbii
+    ingilis dilini öyrənin və danışıq
+    bacarıqlarınızı inkişaf etdirin.
+</p>
+
+<a href="./speaking.html"
+   class="hub-button">
+    Start Learning →
+</a>
+
+</article>
+
+
+<!-- LISTENING -->
+
+<article class="learning-hub-card"
+         data-learning-area="listening">
+
+<div class="hub-icon" style="background:#d9f4e7">
+    🎧
+</div>
+
+<span class="hub-status">
+    AVAILABLE
+</span>
+
+<h3>Listening Lab</h3>
+
+<p>
+    Develop listening comprehension
+    through authentic audio, conversations
+    and interactive exercises.
+</p>
+
+<p>
+    Dinləyib-anlama bacarıqlarınızı
+    inkişaf etdirin.
+</p>
+
+<button class="hub-button"
+        onclick="go('listening')">
+    Explore Listening →
+</button>
+
+</article>
+
+
+<!-- READING -->
+
+<article class="learning-hub-card"
+         data-learning-area="reading">
+
+<div class="hub-icon" style="background:#fff0ce">
+    📖
+</div>
+
+<span class="hub-status">
+    AVAILABLE
+</span>
+
+<h3>Reading Centre</h3>
+
+<p>
+    Improve reading comprehension,
+    inference and academic vocabulary.
+</p>
+
+<p>
+    Oxuyub-anlama və mətni təhlil
+    etmək bacarıqlarınızı inkişaf etdirin.
+</p>
+
+<button class="hub-button"
+        onclick="go('reading')">
+    Explore Reading →
+</button>
+
+</article>
+
+
+<!-- WRITING -->
+
+<article class="learning-hub-card"
+         data-learning-area="writing">
+
+<div class="hub-icon" style="background:#ffe6dc">
+    ✍️
+</div>
+
+<span class="hub-status">
+    PRACTICE
+</span>
+
+<h3>Writing Academy</h3>
+
+<p>
+    Practise academic writing,
+    IELTS essays, reports and
+    sentence construction.
+</p>
+
+<p>
+    Akademik yazı və fikirlərinizi
+    yazılı şəkildə ifadə etmək
+    bacarıqlarınızı təkmilləşdirin.
+</p>
+
+<button class="hub-button"
+        onclick="go('writing')">
+    Explore Writing →
+</button>
+
+</article>
+
+
+<!-- GRAMMAR -->
+
+<article class="learning-hub-card"
+         data-learning-area="grammar">
+
+<div class="hub-icon" style="background:#e6e0ff">
+    📝
+</div>
+
+<span class="hub-status">
+    AVAILABLE
+</span>
+
+<h3>Grammar Studio</h3>
+
+<p>
+    Understand English grammar through
+    clear explanations, examples and quizzes.
+</p>
+
+<p>
+    Qrammatik qaydaları aydın izahlar,
+    nümunələr və testlər vasitəsilə öyrənin.
+</p>
+
+<button class="hub-button"
+        onclick="go('grammar')">
+    Explore Grammar →
+</button>
+
+</article>
+
+</div>
+
+</section>
 
 
 <!-- DASHBOARD -->
@@ -381,100 +892,159 @@ Your learning. Your space. Your future.
 
 <div class="card profile">
 
-<img class="avatar student-photo" alt="Profile photo">
+<img class="avatar student-photo"
+     alt="Profile photo">
 
 <div>
-<h2 class="student-name">Demo Student</h2>
-<span class="tag">Level: Not assessed</span>
-<p class="student-goal">Goal: Improve my English</p>
-<p class="student-target">Weekly target: 5 hours</p>
-<button class="secondary" onclick="openProfile()">
-Edit Profile
+
+<h2 class="student-name">
+    Student
+</h2>
+
+<span class="tag">
+    Level: Not assessed
+</span>
+
+<p class="student-goal">
+    Goal: Improve my English
+</p>
+
+<p class="student-target">
+    Weekly target: 5 hours
+</p>
+
+<button class="secondary"
+        onclick="openProfile()">
+    Edit Profile
 </button>
+
 </div>
 
 </div>
+
 
 <div class="card test-card">
+
 <h2>📝 Latest Test Result</h2>
-<div class="score latest-score">Not taken</div>
-<p class="latest-feedback">
-Complete a practice test to see your result.
-</p>
-<button class="primary" onclick="go('tests')">
-Start Practice Test
-</button>
+
+<div class="score latest-score">
+    Not taken
 </div>
 
-<div class="card">
-<h2>📊 Progress Tracker</h2>
-<p class="muted">Your performance by skill.</p>
-<div id="dashboardProgress"></div>
-<button class="secondary" onclick="go('progress')">
-View Detailed Progress
+<p class="latest-feedback">
+    Complete a practice test to see your result.
+</p>
+
+<button class="primary" onclick="go('tests')">
+    Start Practice Test
 </button>
+
 </div>
+
+
+<div class="card">
+
+<h2>📊 Progress Tracker</h2>
+
+<p class="muted">
+    Your performance by skill.
+</p>
+
+<div id="dashboardProgress"></div>
+
+<button class="secondary"
+        onclick="go('progress')">
+    View Detailed Progress
+</button>
+
+</div>
+
 
 <div>
 
 <div class="card dictionary">
+
 <h2>📘 Quick Dictionary</h2>
-<p>Look up meanings, pronunciation and examples.</p>
 
-<input id="quickWord" placeholder="Enter an English word">
+<p>
+    Look up meanings, pronunciation and examples.
+</p>
 
-<button class="primary" onclick="searchWord('quickWord')">
-Search Cambridge Dictionary
+<input id="quickWord"
+       placeholder="Enter an English word">
+
+<button class="primary"
+        onclick="searchWord('quickWord')">
+    Search Cambridge Dictionary
 </button>
+
 </div>
 
 <br>
 
 <div class="card listening">
+
 <h2>🎧 Listening Lab</h2>
-<p>Improve your listening and comprehension skills.</p>
 
-<button class="primary" onclick="go('listening')">
-Explore Listening Activities
+<p>
+    Improve your listening and comprehension skills.
+</p>
+
+<button class="primary"
+        onclick="go('listening')">
+    Explore Listening Activities
 </button>
+
 </div>
 
 </div>
+
 
 <div class="card tasks">
+
 <h2>🎯 Today's Tasks</h2>
 
 <label class="option">
-<input type="checkbox"> Complete a practice test
+<input type="checkbox">
+Complete a practice test
 </label>
 
 <label class="option">
-<input type="checkbox"> Learn 10 new words
+<input type="checkbox">
+Learn 10 new words
 </label>
 
 <label class="option">
-<input type="checkbox"> Complete a listening activity
+<input type="checkbox">
+Complete a listening activity
 </label>
 
 <label class="option">
-<input type="checkbox"> Read an English text
+<input type="checkbox">
+Read an English text
 </label>
 
 </div>
 
+
 <div class="card">
+
 <h2>📚 Digital Library</h2>
+
 <p class="muted">
-Explore books, grammar resources, reading materials
-and examination preparation resources.
+    Explore books, grammar resources,
+    reading materials and examination
+    preparation resources.
 </p>
 
 <button class="primary" onclick="go('library')">
-Explore Library
+    Explore Library
 </button>
+
 </div>
 
 </div>
+
 </section>
 
 
@@ -488,19 +1058,31 @@ Explore Library
 
 <div class="profile">
 
-<img class="avatar student-photo" alt="Profile photo">
+<img class="avatar student-photo"
+     alt="Profile photo">
 
 <div>
-<h2 class="student-name">Demo Student</h2>
-<p class="student-goal">Goal: Improve my English</p>
-<p class="student-target">Weekly target: 5 hours</p>
+
+<h2 class="student-name">
+    Student
+</h2>
+
+<p class="student-goal">
+    Goal: Improve my English
+</p>
+
+<p class="student-target">
+    Weekly target: 5 hours
+</p>
 
 <button class="primary" onclick="openProfile()">
-Edit My Profile
+    Edit My Profile
 </button>
+
 </div>
 
 </div>
+
 </div>
 
 </section>
@@ -511,21 +1093,33 @@ Edit My Profile
 <section id="lessons" class="page">
 
 <div class="card">
+
 <h2>📖 Today's Lesson</h2>
-<p class="muted">Sample lesson</p>
+
+<p class="muted">
+    Sample lesson
+</p>
 
 <h3>Present Simple</h3>
 
-<p>We use the Present Simple for habits, routines
-and general facts.</p>
+<p>
+    We use the Present Simple for habits,
+    routines and general facts.
+</p>
 
-<p><strong>Example:</strong> She studies English every day.</p>
+<p>
+    <strong>Example:</strong>
+    She studies English every day.
+</p>
 
-<p><strong>Learning objective:</strong>
-Use the Present Simple correctly in everyday situations.</p>
+<p>
+    <strong>Learning objective:</strong>
+    Use the Present Simple correctly
+    in everyday situations.
+</p>
 
 <button class="primary" onclick="go('tests')">
-Practise
+    Practise
 </button>
 
 </div>
@@ -542,7 +1136,7 @@ Practise
 <h2>English Practice Test</h2>
 
 <p class="muted">
-Grammar and Vocabulary · 10 questions
+    Grammar and Vocabulary · 10 questions
 </p>
 
 <form id="testForm">
@@ -550,11 +1144,13 @@ Grammar and Vocabulary · 10 questions
 <div id="questions"></div>
 
 <button class="primary" type="submit">
-Submit Test
+    Submit Test
 </button>
 
-<button class="secondary" type="button" onclick="resetTest()">
-Try Again
+<button class="secondary"
+        type="button"
+        onclick="resetTest()">
+    Try Again
 </button>
 
 </form>
@@ -562,6 +1158,7 @@ Try Again
 <div id="testResult"></div>
 
 </div>
+
 </section>
 
 
@@ -570,20 +1167,27 @@ Try Again
 <section id="progress" class="page">
 
 <div class="card">
+
 <h2>My Learning Progress</h2>
 
 <div id="detailedProgress"></div>
 
 <p class="note">
-Scores appear after completing assessed activities.
+    Scores appear after completing assessed activities.
 </p>
+
 </div>
 
 <br>
 
 <div class="card">
+
 <h2>Test History</h2>
-<div id="history">No tests completed yet.</div>
+
+<div id="history">
+    No tests completed yet.
+</div>
+
 </div>
 
 </section>
@@ -594,65 +1198,146 @@ Scores appear after completing assessed activities.
 <section id="library" class="page">
 
 <h2>📚 Digital Library</h2>
-<p class="muted">Your English learning resource collection.</p>
+
+<p class="muted">
+    Your English learning resource collection.
+</p>
 
 <div class="resource-grid">
 
 <div class="resource">
-<div class="book-cover" style="background:#dceaff">📘</div>
+
+<div class="book-cover" style="background:#dceaff">
+    📘
+</div>
+
 <h3>Grammar Resources</h3>
-<p>Grammar explanations and practice activities.</p>
+
+<p>
+    Grammar explanations and practice activities.
+</p>
+
 <a class="primary"
-href="https://learnenglish.britishcouncil.org/grammar"
-target="_blank" rel="noopener">Explore</a>
+   href="https://learnenglish.britishcouncil.org/grammar"
+   target="_blank"
+   rel="noopener">
+    Explore
+</a>
+
 </div>
 
+
 <div class="resource">
-<div class="book-cover" style="background:#e7dcff">📖</div>
+
+<div class="book-cover" style="background:#e7dcff">
+    📖
+</div>
+
 <h3>Reading Resources</h3>
-<p>English reading activities organised by level.</p>
+
+<p>
+    English reading activities organised by level.
+</p>
+
 <a class="primary"
-href="https://learnenglish.britishcouncil.org/skills/reading"
-target="_blank" rel="noopener">Explore</a>
+   href="https://learnenglish.britishcouncil.org/skills/reading"
+   target="_blank"
+   rel="noopener">
+    Explore
+</a>
+
 </div>
 
+
 <div class="resource">
-<div class="book-cover" style="background:#d9f4e7">📚</div>
+
+<div class="book-cover" style="background:#d9f4e7">
+    📚
+</div>
+
 <h3>English Books</h3>
-<p>Free public-domain English literature.</p>
+
+<p>
+    Free public-domain English literature.
+</p>
+
 <a class="primary"
-href="https://www.gutenberg.org/"
-target="_blank" rel="noopener">Browse Books</a>
+   href="https://www.gutenberg.org/"
+   target="_blank"
+   rel="noopener">
+    Browse Books
+</a>
+
 </div>
 
+
 <div class="resource">
-<div class="book-cover" style="background:#ffe9cc">🎓</div>
+
+<div class="book-cover" style="background:#ffe9cc">
+    🎓
+</div>
+
 <h3>IELTS Preparation</h3>
-<p>Official IELTS preparation resources.</p>
+
+<p>
+    Official IELTS preparation resources.
+</p>
+
 <a class="primary"
-href="https://ielts.org/"
-target="_blank" rel="noopener">Explore</a>
+   href="https://ielts.org/"
+   target="_blank"
+   rel="noopener">
+    Explore
+</a>
+
 </div>
 
+
 <div class="resource">
-<div class="book-cover" style="background:#fce0ed">🔤</div>
+
+<div class="book-cover" style="background:#fce0ed">
+    🔤
+</div>
+
 <h3>Vocabulary Resources</h3>
-<p>Build your English vocabulary.</p>
+
+<p>
+    Build your English vocabulary.
+</p>
+
 <a class="primary"
-href="https://learnenglish.britishcouncil.org/vocabulary"
-target="_blank" rel="noopener">Explore</a>
+   href="https://learnenglish.britishcouncil.org/vocabulary"
+   target="_blank"
+   rel="noopener">
+    Explore
+</a>
+
 </div>
+
 
 <div class="resource">
-<div class="book-cover" style="background:#d8f2f5">🎧</div>
+
+<div class="book-cover" style="background:#d8f2f5">
+    🎧
+</div>
+
 <h3>Audio Library</h3>
-<p>Listening materials and audio lessons.</p>
+
+<p>
+    Listening materials and audio lessons.
+</p>
+
 <a class="primary"
-href="https://www.bbc.co.uk/learningenglish/"
-target="_blank" rel="noopener">Explore</a>
+   href="https://www.bbc.co.uk/learningenglish/"
+   target="_blank"
+   rel="noopener">
+    Explore
+</a>
+
 </div>
 
 </div>
+
 </section>
 
 
@@ -662,7 +1347,9 @@ target="_blank" rel="noopener">Explore</a>
 
 <h2>🎧 Listening Lab</h2>
 
-<div class="resource-grid" id="listeningResources"></div>
+<div class="resource-grid"
+     id="listeningResources">
+</div>
 
 </section>
 
@@ -672,14 +1359,20 @@ target="_blank" rel="noopener">Explore</a>
 <section id="reading" class="page">
 
 <div class="card">
+
 <h2>Reading Practice</h2>
-<p>Choose a reading activity for your English level.</p>
+
+<p>
+    Choose a reading activity for your English level.
+</p>
 
 <a class="primary"
-href="https://learnenglish.britishcouncil.org/skills/reading"
-target="_blank" rel="noopener">
-Start Reading
+   href="https://learnenglish.britishcouncil.org/skills/reading"
+   target="_blank"
+   rel="noopener">
+    Start Reading
 </a>
+
 </div>
 
 </section>
@@ -690,18 +1383,24 @@ Start Reading
 <section id="writing" class="page">
 
 <div class="card">
-<h2>Writing & Speaking</h2>
+
+<h2>Writing Academy</h2>
+
 <h3>Introduce Yourself</h3>
 
-<p>Write a short paragraph about your daily routine,
-interests and future goals.</p>
+<p>
+    Write a short paragraph about your daily
+    routine, interests and future goals.
+</p>
 
 <textarea rows="9"
-placeholder="Write your practice answer here..."></textarea>
+          placeholder="Write your practice answer here...">
+</textarea>
 
 <p class="note">
-Demo only. Answers are not submitted or saved.
+    Practice only. Answers are not submitted or saved.
 </p>
+
 </div>
 
 </section>
@@ -712,16 +1411,49 @@ Demo only. Answers are not submitted or saved.
 <section id="vocabulary" class="page">
 
 <div class="card">
+
 <h2>Vocabulary Bank</h2>
 
 <div id="wordList"></div>
 
-<input id="newWord" placeholder="Enter a new word">
-<input id="newMeaning" placeholder="Enter its meaning">
+<input id="newWord"
+       placeholder="Enter a new word">
+
+<input id="newMeaning"
+       placeholder="Enter its meaning">
 
 <button class="primary" onclick="addWord()">
-Add Word
+    Add Word
 </button>
+
+<p class="note">
+    Personal practice words are kept
+    until the page is refreshed.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- SPEAKING -->
+
+<section id="speakingPractice" class="page">
+
+<div class="card">
+
+<h2>🎙 Speaking & Interview Practice</h2>
+
+<p class="muted">
+    Watch authentic interviews, explore natural
+    English expressions, practise speaking
+    and receive AI feedback.
+</p>
+
+<p>
+    Select Speaking & Interview Analysis
+    or AI Speaking Coach above.
+</p>
 
 </div>
 
@@ -733,6 +1465,7 @@ Add Word
 <section id="grammar" class="page">
 
 <div class="card">
+
 <h2>Grammar Hub</h2>
 
 <p>Present Simple & Present Continuous</p>
@@ -743,8 +1476,9 @@ Add Word
 <p>Modal Verbs</p>
 
 <button class="primary" onclick="go('tests')">
-Practise Grammar
+    Practise Grammar
 </button>
+
 </div>
 
 </section>
@@ -758,16 +1492,19 @@ Practise Grammar
 
 <h2>English Dictionary</h2>
 
-<input id="dictionaryWord" placeholder="Search for a word">
+<input id="dictionaryWord"
+       placeholder="Search for a word">
 
-<button class="primary" onclick="searchWord('dictionaryWord')">
-Cambridge Dictionary
+<button class="primary"
+        onclick="searchWord('dictionaryWord')">
+    Cambridge Dictionary
 </button>
 
 <a class="secondary"
-href="https://www.oxfordlearnersdictionaries.com/"
-target="_blank" rel="noopener">
-Oxford Learner's Dictionaries
+   href="https://www.oxfordlearnersdictionaries.com/"
+   target="_blank"
+   rel="noopener">
+    Oxford Learner's Dictionaries
 </a>
 
 </div>
@@ -780,8 +1517,13 @@ Oxford Learner's Dictionaries
 <section id="homework" class="page">
 
 <div class="card">
+
 <h2>Homework</h2>
-<p class="muted">No assigned homework yet.</p>
+
+<p class="muted">
+    Assigned homework integration is coming soon.
+</p>
+
 </div>
 
 </section>
@@ -792,20 +1534,28 @@ Oxford Learner's Dictionaries
 <section id="feedback" class="page">
 
 <div class="card">
+
 <h2>Teacher Feedback</h2>
-<p class="muted">No teacher feedback yet.</p>
+
+<p class="muted">
+    Teacher feedback integration is coming soon.
+</p>
+
 </div>
 
 </section>
 
+
 <footer class="note" style="margin-top:30px">
-Student Personal Space © 2026 · Demo version
+
+    Student Personal Space © 2026
+
 </footer>
 
 </main>
 
 
-<!-- EDIT PROFILE WINDOW -->
+<!-- PROFILE DIALOG -->
 
 <dialog id="profileDialog">
 
@@ -814,29 +1564,44 @@ Student Personal Space © 2026 · Demo version
 <h2>Edit My Profile</h2>
 
 <label>Display Name</label>
-<input id="editName" required maxlength="60">
+
+<input id="editName"
+       required
+       maxlength="60">
 
 <label>Learning Goal</label>
-<textarea id="editGoal" rows="3" maxlength="300"></textarea>
+
+<textarea id="editGoal"
+          rows="3"
+          maxlength="300">
+</textarea>
 
 <label>Weekly Study Target (hours)</label>
-<input id="editTarget" type="number" min="1" max="50">
+
+<input id="editTarget"
+       type="number"
+       min="1"
+       max="50">
 
 <label>Change Profile Photo</label>
-<input id="editPhoto" type="file" accept="image/*">
+
+<input id="editPhoto"
+       type="file"
+       accept="image/*">
 
 <p class="note">
-Use fictional information in this demo.
-Changes last until the page is refreshed.
+    Profile practice changes are kept
+    until the page is refreshed.
 </p>
 
 <button class="primary" type="submit">
-Save Changes
+    Save Changes
 </button>
 
-<button class="secondary" type="button"
-onclick="document.getElementById('profileDialog').close()">
-Cancel
+<button class="secondary"
+        type="button"
+        onclick="document.getElementById('profileDialog').close()">
+    Cancel
 </button>
 
 </form>
@@ -846,204 +1611,345 @@ Cancel
 
 <script>
 
+/* STUDENT PROFILE */
+
 const student = {
-name:'Demo Student',
-goal:'Improve my English',
-target:5
+    name:'Student',
+    goal:'Improve my English',
+    target:5
 };
 
 const defaultPhoto =
-'data:image/svg+xml;charset=utf-8,' +
-encodeURIComponent(
-'<svg xmlns="http://www.w3.org/2000/svg" width="150" height="170"><rect width="150" height="170" fill="#e7e2fa"/><circle cx="75" cy="55" r="30" fill="#9281c6"/><rect x="25" y="95" width="100" height="85" rx="45" fill="#9281c6"/></svg>'
-);
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="170"><rect width="150" height="170" fill="#e7e2fa"/><circle cx="75" cy="55" r="30" fill="#9281c6"/><rect x="25" y="95" width="100" height="85" rx="45" fill="#9281c6"/></svg>'
+    );
 
-document.querySelectorAll('.student-photo').forEach(
-img=>img.src=defaultPhoto
-);
+document.querySelectorAll('.student-photo')
+    .forEach(img=>img.src=defaultPhoto);
+
+
+/* SIDEBAR */
+
+const sidebar =
+    document.querySelector('.sidebar');
+
+const menuToggle =
+    document.getElementById('studentMenuToggle');
+
+function updateMenu(){
+
+    const closed =
+        document.body.classList.contains(
+            'student-menu-closed'
+        );
+
+    menuToggle.textContent = closed
+        ? '☰ Show Menu'
+        : '☰ Hide Menu';
+
+    menuToggle.setAttribute(
+        'aria-expanded',
+        String(!closed)
+    );
+
+    sidebar.inert = closed;
+
+}
+
+if(window.innerWidth <= 950){
+
+    document.body.classList.add(
+        'student-menu-closed'
+    );
+
+}
+
+updateMenu();
+
+menuToggle.addEventListener('click',()=>{
+
+    document.body.classList.toggle(
+        'student-menu-closed'
+    );
+
+    updateMenu();
+
+});
+
+
+/* STABLE PAGE NAVIGATION */
 
 function showPage(id,button){
 
-document.querySelectorAll('.page').forEach(
-p=>p.classList.remove('active')
-);
+    const page =
+        document.getElementById(id);
 
-document.getElementById(id).classList.add('active');
+    if(!page) return;
 
-document.querySelectorAll('.sidebar button').forEach(
-b=>b.classList.remove('active')
-);
+    document.querySelectorAll('.page')
+        .forEach(p=>p.classList.remove('active'));
 
-if(button)button.classList.add('active');
+    page.classList.add('active');
 
-window.scrollTo(0,0);
+    document.body.dataset.learningPage=id;
+
+    document.querySelectorAll('.sidebar button')
+        .forEach(b=>b.classList.remove('active'));
+
+    if(button){
+
+        button.classList.add('active');
+
+    }
+
+    if(window.innerWidth<=950){
+
+        document.body.classList.add(
+            'student-menu-closed'
+        );
+
+        updateMenu();
+
+    }
+
+    window.scrollTo(0,0);
+
 }
 
 function go(id){
 
-const button=[...document.querySelectorAll('.sidebar button')]
-.find(b=>b.getAttribute('onclick')?.startsWith("showPage('"+id+"'"));
+    const button = [
 
-showPage(id,button);
+        ...document.querySelectorAll('.sidebar button')
+
+    ].find(b=>
+
+        b.getAttribute('onclick')
+            ?.startsWith("showPage('"+id+"'")
+
+    );
+
+    showPage(id,button);
 
 }
+
+
+/* EDIT PROFILE */
 
 function openProfile(){
 
-document.getElementById('editName').value=student.name;
-document.getElementById('editGoal').value=student.goal;
-document.getElementById('editTarget').value=student.target;
-document.getElementById('editPhoto').value='';
+    document.getElementById('editName').value =
+        student.name;
 
-document.getElementById('profileDialog').showModal();
+    document.getElementById('editGoal').value =
+        student.goal;
 
-}
+    document.getElementById('editTarget').value =
+        student.target;
 
-document.getElementById('profileForm').onsubmit=function(e){
+    document.getElementById('editPhoto').value='';
 
-e.preventDefault();
-
-student.name=document.getElementById('editName').value;
-student.goal=document.getElementById('editGoal').value;
-student.target=document.getElementById('editTarget').value;
-
-document.querySelectorAll('.student-name').forEach(
-el=>el.textContent=student.name
-);
-
-document.querySelectorAll('.student-goal').forEach(
-el=>el.textContent='Goal: '+student.goal
-);
-
-document.querySelectorAll('.student-target').forEach(
-el=>el.textContent='Weekly target: '+student.target+' hours'
-);
-
-document.getElementById('welcome').textContent=
-'Welcome back, '+student.name+'! 👋';
-
-const photo=document.getElementById('editPhoto').files[0];
-
-if(photo && photo.type.startsWith('image/')){
-
-const reader=new FileReader();
-
-reader.onload=function(){
-
-document.querySelectorAll('.student-photo').forEach(
-img=>img.src=reader.result
-);
-
-};
-
-reader.readAsDataURL(photo);
+    document.getElementById('profileDialog')
+        .showModal();
 
 }
 
-document.getElementById('profileDialog').close();
+function renderProfile(){
 
-};
+    document.querySelectorAll('.student-name')
+        .forEach(el=>el.textContent=student.name);
 
+    document.querySelectorAll('.student-goal')
+        .forEach(el=>
+
+            el.textContent='Goal: '+student.goal
+
+        );
+
+    document.querySelectorAll('.student-target')
+        .forEach(el=>
+
+            el.textContent=
+                'Weekly target: '+student.target+' hours'
+
+        );
+
+    document.getElementById('welcome').textContent =
+        'Welcome back, '+student.name+'! 👋';
+
+}
+
+document.getElementById('profileForm')
+    .onsubmit=function(e){
+
+        e.preventDefault();
+
+        student.name =
+            document.getElementById('editName').value;
+
+        student.goal =
+            document.getElementById('editGoal').value;
+
+        student.target =
+            document.getElementById('editTarget').value;
+
+        renderProfile();
+
+        const photo =
+            document.getElementById('editPhoto').files[0];
+
+        if(photo && photo.type.startsWith('image/')){
+
+            const reader=new FileReader();
+
+            reader.onload=function(){
+
+                document.querySelectorAll('.student-photo')
+                    .forEach(img=>img.src=reader.result);
+
+            };
+
+            reader.readAsDataURL(photo);
+
+        }
+
+        document.getElementById('profileDialog').close();
+
+    };
+
+
+/* PRACTICE TEST */
 
 const questions=[
 
-['She ___ English every day.',
-['study','studies','studying'],1,'Grammar'],
+    ['She ___ English every day.',
+    ['study','studies','studying'],1,'Grammar'],
 
-['I have lived here ___ 2020.',
-['for','since','during'],1,'Grammar'],
+    ['I have lived here ___ 2020.',
+    ['for','since','during'],1,'Grammar'],
 
-['The book ___ yesterday.',
-['published','was published','is publishing'],1,'Grammar'],
+    ['The book ___ yesterday.',
+    ['published','was published','is publishing'],1,'Grammar'],
 
-['If I have time, I ___ you.',
-['helped','would help','will help'],2,'Grammar'],
+    ['If I have time, I ___ you.',
+    ['helped','would help','will help'],2,'Grammar'],
 
-['They ___ watching television now.',
-['are','is','be'],0,'Grammar'],
+    ['They ___ watching television now.',
+    ['are','is','be'],0,'Grammar'],
 
-['Which word means essential?',
-['Optional','Necessary','Useless'],1,'Vocabulary'],
+    ['Which word means essential?',
+    ['Optional','Necessary','Useless'],1,'Vocabulary'],
 
-['Which word means improve?',
-['Make better','Make worse','Remove'],0,'Vocabulary'],
+    ['Which word means improve?',
+    ['Make better','Make worse','Remove'],0,'Vocabulary'],
 
-['She is interested ___ science.',
-['on','at','in'],2,'Grammar'],
+    ['She is interested ___ science.',
+    ['on','at','in'],2,'Grammar'],
 
-['Which word is the opposite of increase?',
-['Develop','Decrease','Continue'],1,'Vocabulary'],
+    ['Which word is the opposite of increase?',
+    ['Develop','Decrease','Continue'],1,'Vocabulary'],
 
-['Which word means accurate?',
-['Correct','Difficult','Unusual'],0,'Vocabulary']
+    ['Which word means accurate?',
+    ['Correct','Difficult','Unusual'],0,'Vocabulary']
 
 ];
 
 function renderQuestions(){
 
-document.getElementById('questions').innerHTML=
-questions.map((q,i)=>`
+    document.getElementById('questions').innerHTML =
 
-<div class="question">
+        questions.map((q,i)=>`
 
-<strong>${i+1}. ${q[0]}</strong>
+            <div class="question">
 
-${q[1].map((a,j)=>`
+                <strong>${i+1}. ${q[0]}</strong>
 
-<label class="option">
-<input type="radio" name="q${i}" value="${j}" required>
-${a}
-</label>
+                ${q[1].map((a,j)=>`
 
-`).join('')}
+                    <label class="option">
 
-</div>
+                    <input type="radio"
+                           name="q${i}"
+                           value="${j}"
+                           required>
 
-`).join('');
+                    ${a}
+
+                    </label>
+
+                `).join('')}
+
+            </div>
+
+        `).join('');
 
 }
 
 renderQuestions();
 
+
+/* PROGRESS */
+
 const skills={
-Reading:null,
-Writing:null,
-Listening:null,
-Speaking:null,
-Vocabulary:null,
-Grammar:null
+
+    Reading:null,
+    Writing:null,
+    Listening:null,
+    Speaking:null,
+    Vocabulary:null,
+    Grammar:null
+
 };
 
 const colors=[
-'#477cf5','#8955dc','#32b46b',
-'#ff9d32','#e75b9e','#25aebe'
+
+    '#477cf5',
+    '#8955dc',
+    '#32b46b',
+    '#ff9d32',
+    '#e75b9e',
+    '#25aebe'
+
 ];
 
 function renderProgress(){
 
-const html=Object.entries(skills).map(([name,value],i)=>`
+    const html=Object.entries(skills)
+        .map(([name,value],i)=>`
 
-<div class="progress-row">
+            <div class="progress-row">
 
-<div class="progress-label">
-<span>${name}</span>
-<span>${value===null?'Not assessed':value+'%'}</span>
-</div>
+                <div class="progress-label">
 
-<div class="track">
+                    <span>${name}</span>
 
-<div class="fill"
-style="width:${value||0}%;background:${colors[i]}">
-</div>
+                    <span>
+                    ${value===null
+                        ?'Not assessed'
+                        :value+'%'}
+                    </span>
 
-</div>
+                </div>
 
-</div>
+                <div class="track">
 
-`).join('');
+                    <div class="fill"
+                         style="width:${value||0}%;
+                         background:${colors[i]}">
+                    </div>
 
-document.getElementById('dashboardProgress').innerHTML=html;
-document.getElementById('detailedProgress').innerHTML=html;
+                </div>
+
+            </div>
+
+        `).join('');
+
+    document.getElementById('dashboardProgress')
+        .innerHTML=html;
+
+    document.getElementById('detailedProgress')
+        .innerHTML=html;
 
 }
 
@@ -1051,1115 +1957,491 @@ renderProgress();
 
 let attempts=[];
 
-document.getElementById('testForm').onsubmit=function(e){
+document.getElementById('testForm')
+    .onsubmit=function(e){
 
-e.preventDefault();
+        e.preventDefault();
 
-const data=new FormData(this);
+        const data=new FormData(this);
 
-let score=0;
-let grammar=0;
-let vocabulary=0;
+        let score=0;
 
-const results=questions.map((q,i)=>{
+        let grammar=0;
 
-const answer=Number(data.get('q'+i));
-const correct=answer===q[2];
+        let vocabulary=0;
 
-if(correct){
+        const results=questions.map((q,i)=>{
 
-score++;
+            const answer=Number(data.get('q'+i));
 
-if(q[3]==='Grammar')grammar++;
-else vocabulary++;
+            const correct=answer===q[2];
 
-}
+            if(correct){
 
-return `<p>${correct?'✅':'❌'} Question ${i+1}:
-Correct answer: ${q[1][q[2]]}</p>`;
+                score++;
 
-});
+                if(q[3]==='Grammar'){
 
-skills.Grammar=Math.round(grammar/6*100);
-skills.Vocabulary=Math.round(vocabulary/4*100);
+                    grammar++;
 
-renderProgress();
+                }else{
 
-const feedback=score>=8
-?'Strong performance. Continue practising.'
-:score>=5
-?'Good effort. Review your incorrect answers.'
-:'Review the grammar and vocabulary materials.';
+                    vocabulary++;
 
-document.getElementById('testResult').innerHTML=`
+                }
 
-<div class="result">
-<h2>Test Result: ${score}/10</h2>
-<h3>${score*10}%</h3>
-<p>${feedback}</p>
-${results.join('')}
-</div>
+            }
 
-`;
+            return `
 
-document.querySelectorAll('.latest-score').forEach(
-el=>el.textContent=score+'/10'
-);
+                <p>
+                    ${correct?'✅':'❌'}
+                    Question ${i+1}:
+                    Correct answer: ${q[1][q[2]]}
+                </p>
 
-document.querySelectorAll('.latest-feedback').forEach(
-el=>el.textContent=feedback
-);
+            `;
 
-attempts.unshift({
-date:new Date().toLocaleString(),
-score:score
-});
+        });
 
-document.getElementById('history').innerHTML=
-attempts.map(a=>
-`<p>English Practice Test · ${a.date} · ${a.score}/10</p>`
-).join('');
+        skills.Grammar=Math.round(grammar/6*100);
 
-this.querySelectorAll('input,button[type=submit]').forEach(
-el=>el.disabled=true
-);
+        skills.Vocabulary=Math.round(vocabulary/4*100);
 
-document.getElementById('testResult').scrollIntoView({
-behavior:'smooth'
-});
+        renderProgress();
 
-};
+        const feedback=score>=8
+
+            ?'Strong performance. Continue practising.'
+
+            :score>=5
+
+            ?'Good effort. Review your incorrect answers.'
+
+            :'Review the grammar and vocabulary materials.';
+
+        document.getElementById('testResult')
+            .innerHTML=`
+
+                <div class="result">
+
+                    <h2>Test Result: ${score}/10</h2>
+
+                    <h3>${score*10}%</h3>
+
+                    <p>${feedback}</p>
+
+                    ${results.join('')}
+
+                </div>
+
+            `;
+
+        document.querySelectorAll('.latest-score')
+            .forEach(el=>el.textContent=score+'/10');
+
+        document.querySelectorAll('.latest-feedback')
+            .forEach(el=>el.textContent=feedback);
+
+        attempts.unshift({
+
+            date:new Date().toLocaleString(),
+
+            score:score
+
+        });
+
+        document.getElementById('history')
+            .innerHTML=attempts.map(a=>
+
+                `<p>
+                    English Practice Test ·
+                    ${a.date} · ${a.score}/10
+                </p>`
+
+            ).join('');
+
+        this.querySelectorAll('input,button[type=submit]')
+            .forEach(el=>el.disabled=true);
+
+        document.getElementById('testResult')
+            .scrollIntoView({
+
+                behavior:'smooth'
+
+            });
+
+    };
+
 
 function resetTest(){
 
-renderQuestions();
+    renderQuestions();
 
-document.getElementById('testResult').innerHTML='';
+    document.getElementById('testResult')
+        .innerHTML='';
 
-document.querySelector('#testForm button[type=submit]')
-.disabled=false;
+    document.querySelector(
+        '#testForm button[type=submit]'
+    ).disabled=false;
 
 }
+
+
+/* DICTIONARY */
 
 function searchWord(id){
 
-const word=document.getElementById(id).value.trim();
+    const word=
+        document.getElementById(id).value.trim();
 
-if(word){
+    if(word){
 
-window.open(
-'https://dictionary.cambridge.org/dictionary/english/'+
-encodeURIComponent(word),
-'_blank',
-'noopener'
-);
+        window.open(
+
+            'https://dictionary.cambridge.org/dictionary/english/'+
+            encodeURIComponent(word),
+
+            '_blank',
+
+            'noopener'
+
+        );
+
+    }
 
 }
 
-}
+
+/* VOCABULARY BANK */
 
 function addWord(){
 
-const word=document.getElementById('newWord');
-const meaning=document.getElementById('newMeaning');
+    const word=document.getElementById('newWord');
 
-if(!word.value.trim()||!meaning.value.trim())return;
+    const meaning=document.getElementById('newMeaning');
 
-const item=document.createElement('p');
+    if(!word.value.trim()||!meaning.value.trim()){
 
-item.textContent=word.value+' — '+meaning.value;
+        return;
 
-document.getElementById('wordList').appendChild(item);
-
-word.value='';
-meaning.value='';
-
-}
-
-document.getElementById('listeningResources').innerHTML=
-['A1','A2','B1','B2','C1'].map(level=>`
-
-<div class="resource">
-
-<div class="book-cover" style="background:#e6dfff">
-🎧
-</div>
-
-<h3>${level} Listening</h3>
-
-<p>Audio lessons and comprehension activities.</p>
-
-<a class="primary"
-href="https://learnenglish.britishcouncil.org/skills/listening/${level.toLowerCase()}-listening"
-target="_blank" rel="noopener">
-Start Listening
-</a>
-
-</div>
-
-`).join('');
-
-</script>
-
-<style>
-
-.learning-hub-section {
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 25px;
-    font-family: Inter, Arial, sans-serif;
-}
-
-.learning-hub-banner {
-    background: linear-gradient(
-        120deg,
-        #17263f,
-        #7052d5
-    );
-    color: white;
-    padding: 35px;
-    border-radius: 22px;
-    margin-bottom: 25px;
-}
-
-.learning-hub-banner h2 {
-    font-size: 30px;
-    margin: 0 0 12px;
-    color: white;
-}
-
-.learning-hub-banner p {
-    color: #e2e5fa;
-    line-height: 1.8;
-    margin: 0;
-}
-
-.learning-hub-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(250px,1fr));
-    gap: 20px;
-}
-
-.learning-hub-card {
-    background: white;
-    border: 1px solid #e2e6f0;
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 5px 20px #17263f08;
-    transition: transform .2s, box-shadow .2s;
-    color: #24334c;
-}
-
-.learning-hub-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px #17263f15;
-}
-
-.hub-icon {
-    width: 65px;
-    height: 65px;
-    border-radius: 17px;
-    display: grid;
-    place-items: center;
-    font-size: 32px;
-    margin-bottom: 18px;
-}
-
-.learning-hub-card h3 {
-    color: #17263f;
-    font-size: 21px;
-    margin: 12px 0;
-}
-
-.learning-hub-card p {
-    color: #68758b;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.hub-status {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    background: #dcf5e7;
-    color: #16744a;
-}
-
-.hub-coming-soon {
-    background: #edf0f5;
-    color: #788397;
-}
-
-.hub-button {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 20px;
-    padding: 14px;
-    background: #7052d5;
-    border: 0;
-    border-radius: 11px;
-    color: white !important;
-    text-decoration: none;
-    text-align: center;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.hub-button:hover {
-    background: #583eb6;
-}
-
-.hub-disabled {
-    background: #e8ecf3;
-    color: #8490a2 !important;
-    cursor: default;
-}
-
-#studentLearningHub[hidden] {
-    display: none !important;
-}
-
-@media(max-width:600px) {
-
-    .learning-hub-section {
-        padding: 15px;
     }
 
-    .learning-hub-banner {
-        padding: 25px;
-    }
+    const item=document.createElement('p');
 
-    .learning-hub-grid {
-        grid-template-columns: 1fr;
-    }
+    item.textContent=
+        word.value+' — '+meaning.value;
+
+    document.getElementById('wordList')
+        .appendChild(item);
+
+    word.value='';
+
+    meaning.value='';
 
 }
 
-</style>
 
-<section id="studentLearningHub"
-         class="learning-hub-section"
-         hidden>
+/* LISTENING RESOURCES */
 
-    <div class="learning-hub-banner">
+document.getElementById('listeningResources')
+    .innerHTML=
 
-        <h2>🎓 Your Learning Hub</h2>
+    ['A1','A2','B1','B2','C1'].map(level=>`
 
-        <p>
-            Welcome to your personalised English
-            learning space.
-            Choose a learning area and start practising.
-        </p>
+        <div class="resource">
 
-        <p>
-            Öyrənmək istədiyiniz bölməni seçin
-            və məşğələyə başlayın.
-        </p>
-
-    </div>
-
-    <div class="learning-hub-grid">
-
-        <!-- VOCABULARY -->
-
-        <article class="learning-hub-card">
-
-            <div class="hub-icon"
-                 style="background:#eee9ff">
-                📚
-            </div>
-
-            <span class="hub-status">
-                AVAILABLE
-            </span>
-
-            <h3>Vocabulary Learning Hub</h3>
-
-            <p>
-                Learn new words through illustrated
-                flashcards, real-life contexts,
-                interactive quizzes and translation.
-            </p>
-
-            <p>
-                Söz ehtiyatınızı şəkilli kartlar,
-                kontekstlər və tərcümə tapşırıqları
-                vasitəsilə inkişaf etdirin.
-            </p>
-
-            <p>
-                <strong>Current Unit:</strong>
-                Air Travel
-            </p>
-
-            <a href="./vocabulary.html"
-               class="hub-button">
-
-                Start Learning →
-
-            </a>
-
-        </article>
-
-        <!-- SPEAKING -->
-
-        <article class="learning-hub-card">
-
-            <div class="hub-icon"
-                 style="background:#dcecff">
-                🎙️
-            </div>
-
-            <span class="hub-status hub-coming-soon">
-                COMING SOON
-            </span>
-
-            <h3>Speaking & Interview Analysis</h3>
-
-            <p>
-                Learn natural English through authentic
-                interviews, YouTube videos, idioms,
-                expressions and shadowing practice.
-            </p>
-
-            <p>
-                Real müsahibələr vasitəsilə təbii
-                ingilis dilini öyrənin və danışıq
-                bacarıqlarınızı inkişaf etdirin.
-            </p>
-
-            <span class="hub-button hub-disabled">
-                Coming Soon
-            </span>
-
-        </article>
-
-        <!-- LISTENING -->
-
-        <article class="learning-hub-card">
-
-            <div class="hub-icon"
-                 style="background:#d9f4e7">
+            <div class="book-cover"
+                 style="background:#e6dfff">
                 🎧
             </div>
 
-            <span class="hub-status hub-coming-soon">
-                COMING SOON
-            </span>
-
-            <h3>Listening Lab</h3>
+            <h3>${level} Listening</h3>
 
             <p>
-                Develop listening comprehension
-                through authentic audio, conversations
-                and interactive exercises.
+                Audio lessons and comprehension
+                activities.
             </p>
 
-            <p>
-                Dinləyib-anlama bacarıqlarınızı
-                inkişaf etdirin.
-            </p>
+            <a class="primary"
+               href="https://learnenglish.britishcouncil.org/skills/listening/${level.toLowerCase()}-listening"
+               target="_blank"
+               rel="noopener">
 
-            <span class="hub-button hub-disabled">
-                Coming Soon
-            </span>
+                Start Listening
 
-        </article>
+            </a>
 
-        <!-- READING -->
+        </div>
 
-        <article class="learning-hub-card">
+    `).join('');
 
-            <div class="hub-icon"
-                 style="background:#fff0ce">
-                📖
-            </div>
 
-            <span class="hub-status hub-coming-soon">
-                COMING SOON
-            </span>
+/* CLASSIFY AI SPEAKING COACH */
 
-            <h3>Reading Centre</h3>
+/*
+   No cards are moved or duplicated.
+   The original navigation remains independent.
+*/
 
-            <p>
-                Improve reading comprehension,
-                inference and academic vocabulary.
-            </p>
+const hubGrid=document.querySelector(
+    '#studentLearningHub .learning-hub-grid'
+);
 
-            <p>
-                Oxuyub-anlama və mətni təhlil
-                etmək bacarıqlarınızı inkişaf etdirin.
-            </p>
+function classifyLearningCards(){
 
-            <span class="hub-button hub-disabled">
-                Coming Soon
-            </span>
+    if(!hubGrid) return;
 
-        </article>
+    const areas={
 
-        <!-- WRITING -->
+        'Vocabulary Learning Hub':'vocabulary',
 
-        <article class="learning-hub-card">
+        'Speaking & Interview Analysis':'speakingPractice',
 
-            <div class="hub-icon"
-                 style="background:#ffe6dc">
-                ✍️
-            </div>
+        'AI Speaking Coach':'speakingPractice',
 
-            <span class="hub-status hub-coming-soon">
-                COMING SOON
-            </span>
+        'Listening Lab':'listening',
 
-            <h3>Writing Academy</h3>
+        'Reading Centre':'reading',
 
-            <p>
-                Practise academic writing,
-                IELTS essays, reports and
-                sentence construction.
-            </p>
+        'Writing Academy':'writing',
 
-            <p>
-                Akademik yazı və fikirlərinizi
-                yazılı şəkildə ifadə etmək
-                bacarıqlarınızı təkmilləşdirin.
-            </p>
+        'Grammar Studio':'grammar'
 
-            <span class="hub-button hub-disabled">
-                Coming Soon
-            </span>
+    };
 
-        </article>
+    hubGrid.querySelectorAll('.learning-hub-card')
+        .forEach(card=>{
 
-        <!-- GRAMMAR -->
+            const title=card.querySelector('h3')
+                ?.textContent.trim();
 
-        <article class="learning-hub-card">
+            const area=
 
-            <div class="hub-icon"
-                 style="background:#e6e0ff">
-                📝
-            </div>
+                card.id==='aiSpeakingCoachButton'
 
-            <span class="hub-status hub-coming-soon">
-                COMING SOON
-            </span>
+                ?'speakingPractice'
 
-            <h3>Grammar Studio</h3>
+                :areas[title];
 
-            <p>
-                Understand English grammar through
-                clear explanations, examples and quizzes.
-            </p>
+            if(area && card.dataset.learningArea!==area){
 
-            <p>
-                Qrammatik qaydaları aydın izahlar,
-                nümunələr və testlər vasitəsilə öyrənin.
-            </p>
-
-            <span class="hub-button hub-disabled">
-                Coming Soon
-            </span>
-
-        </article>
-
-    </div>
-
-</section>
-
-<script type="module">
-
-import { auth, db }
-from "./firebase-config.js";
-
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-    doc,
-    getDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const learningHub =
-    document.getElementById("studentLearningHub");
-
-onAuthStateChanged(auth, async user => {
-
-    learningHub.hidden = true;
-
-    if (!user) return;
-
-    try {
-
-        await user.reload();
-
-        const snapshot = await getDoc(
-            doc(db, "users", user.uid)
-        );
-
-        if (!snapshot.exists()) return;
-
-        const profile = snapshot.data();
-
-        const approvedStudent =
-            profile.role === "student" &&
-            profile.status === "active" &&
-            user.emailVerified;
-
-        const activeTeacher =
-            profile.role === "teacher" &&
-            profile.status === "active";
-
-        if (auth.currentUser?.uid !== user.uid) {
-            return;
-        }
-
-        if (approvedStudent || activeTeacher) {
-
-            learningHub.hidden = false;
-
-        }
-
-    } catch(error) {
-
-        console.error(
-            "Learning Hub access error:",
-            error
-        );
-
-    }
-
-});
-
-</script>
-
-<script>
-
-document.querySelectorAll(".learning-hub-card")
-    .forEach(card => {
-
-        const title = card.querySelector("h3");
-
-        if (
-            title &&
-            title.textContent.trim() ===
-            "Speaking & Interview Analysis"
-        ) {
-
-            const status =
-                card.querySelector(".hub-status");
-
-            if (status) {
-
-                status.textContent = "AVAILABLE";
-
-                status.classList.remove(
-                    "hub-coming-soon"
-                );
-
-            }
-
-            const oldButton =
-                card.querySelector(".hub-button");
-
-            if (oldButton) {
-
-                const newButton =
-                    document.createElement("a");
-
-                newButton.href = "./speaking.html";
-
-                newButton.className = "hub-button";
-
-                newButton.textContent =
-                    "Start Learning →";
-
-                oldButton.replaceWith(newButton);
-
-            }
-
-        }
-
-    });
-
-</script>
-<script type="module" src="./speaking-coach.js"></script>
-
-<style>
-
-:root {
-    --student-sidebar-width: 250px;
-}
-
-body {
-    overflow-x: hidden;
-}
-
-.sidebar {
-    width: var(--student-sidebar-width);
-    z-index: 100;
-    transition: transform .25s ease;
-}
-
-.main {
-    margin-left: var(--student-sidebar-width);
-    min-width: 0;
-    padding: 30px;
-    transition: margin-left .25s ease;
-}
-
-body.student-menu-closed .sidebar {
-    transform: translateX(-100%);
-}
-
-body.student-menu-closed .main {
-    margin-left: 0;
-}
-
-#studentMenuToggle {
-    position: sticky;
-    top: 10px;
-    z-index: 90;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #202b4b;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    margin-bottom: 20px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#studentLearningHub {
-    max-width: 100%;
-    width: 100%;
-    padding: 0;
-    margin: 25px 0;
-}
-
-.learning-hub-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(min(100%,280px),1fr));
-    gap: 20px;
-}
-
-.learning-hub-card {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    display: flex;
-    flex-direction: column;
-}
-
-.learning-hub-card .hub-button {
-    margin-top: auto;
-}
-
-.student-section-cards {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(min(100%,280px),1fr));
-    gap: 20px;
-    margin: 20px 0;
-}
-
-#studentLearningHub[hidden] {
-    display: none !important;
-}
-
-@media(max-width:1000px) {
-
-    .sidebar {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 250px;
-        overflow-y: auto;
-    }
-
-    .sidebar nav {
-        display: block;
-    }
-
-    .sidebar button {
-        width: 100%;
-    }
-
-    .main {
-        margin-left: 0;
-        padding: 20px;
-    }
-
-    body:not(.student-menu-closed) .main {
-        margin-left: 250px;
-    }
-
-}
-
-@media(max-width:650px) {
-
-    body:not(.student-menu-closed) .main {
-        margin-left: 0;
-    }
-
-    .main {
-        padding: 15px;
-    }
-
-    .learning-hub-grid,
-    .student-section-cards {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-</style>
-
-<script>
-
-(function fixStudentDashboard() {
-
-    const main = document.querySelector(".main");
-
-    const sidebar = document.querySelector(".sidebar");
-
-    const hub = document.getElementById(
-        "studentLearningHub"
-    );
-
-    const dashboard = document.getElementById(
-        "dashboard"
-    );
-
-    if (!main || !sidebar || !hub || !dashboard) {
-        return;
-    }
-
-
-    // COLLAPSIBLE SIDEBAR
-
-    if (!document.getElementById("studentMenuToggle")) {
-
-        const toggle = document.createElement("button");
-
-        toggle.id = "studentMenuToggle";
-
-        toggle.textContent = "☰ Hide Menu";
-
-        toggle.setAttribute("aria-expanded","true");
-
-        main.prepend(toggle);
-
-        function updateMenuLabel() {
-
-            const closed = document.body.classList.contains(
-                "student-menu-closed"
-            );
-
-            toggle.textContent = closed
-                ? "☰ Show Menu"
-                : "☰ Hide Menu";
-
-            toggle.setAttribute(
-                "aria-expanded",
-                String(!closed)
-            );
-
-        }
-
-        if (window.innerWidth <= 1000) {
-
-            document.body.classList.add(
-                "student-menu-closed"
-            );
-
-        }
-
-        updateMenuLabel();
-
-        toggle.onclick = () => {
-
-            document.body.classList.toggle(
-                "student-menu-closed"
-            );
-
-            updateMenuLabel();
-
-        };
-
-        sidebar.addEventListener("click",event => {
-
-            if (
-                event.target.closest("button,a") &&
-                window.innerWidth <= 1000
-            ) {
-
-                document.body.classList.add(
-                    "student-menu-closed"
-                );
-
-                updateMenuLabel();
+                card.dataset.learningArea=area;
 
             }
 
         });
 
+}
+
+classifyLearningCards();
+
+if(hubGrid){
+
+    const cardObserver=new MutationObserver(()=>{
+
+        classifyLearningCards();
+
+    });
+
+    cardObserver.observe(hubGrid,{
+
+        childList:true,
+
+        subtree:true
+
+    });
+
+}
+
+</script>
+
+
+<!-- FIREBASE CONNECTION -->
+
+<script type="module">
+
+import {auth,db}
+from "./firebase-config.js";
+
+import {
+
+    onAuthStateChanged,
+
+    signOut
+
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+
+    doc,
+
+    getDoc
+
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const learningHub=
+    document.getElementById("studentLearningHub");
+
+const workspaceStatus=
+    document.getElementById("workspaceStatus");
+
+let authVersion=0;
+
+onAuthStateChanged(auth,async user=>{
+
+    const version=++authVersion;
+
+    learningHub.hidden=true;
+
+    workspaceStatus.textContent="Checking account...";
+
+    if(!user){
+
+        location.replace("./index.html");
+
+        return;
+
     }
 
+    try{
 
-    // MOVE LEARNING HUB INTO MAIN DASHBOARD
+        await user.reload();
 
-    dashboard.prepend(hub);
+        const snapshot=await getDoc(
 
-
-    // CREATE SEPARATE SPEAKING PAGE
-
-    let speakingPage = document.getElementById(
-        "speakingPractice"
-    );
-
-    if (!speakingPage) {
-
-        speakingPage = document.createElement("section");
-
-        speakingPage.id = "speakingPractice";
-
-        speakingPage.className = "page";
-
-        speakingPage.innerHTML = `
-
-            <h2>🎙 Speaking & Interview Practice</h2>
-
-            <p class="muted">
-                Watch authentic interviews,
-                practise speaking and receive AI feedback.
-            </p>
-
-            <div id="studentSpeakingCards"
-                 class="student-section-cards">
-            </div>
-
-        `;
-
-        main.appendChild(speakingPage);
-
-    }
-
-
-    // ADD SPEAKING TO SIDEBAR
-
-    if (!document.getElementById("studentSpeakingNav")) {
-
-        const button = document.createElement("button");
-
-        button.id = "studentSpeakingNav";
-
-        button.textContent = "🎙 Speaking";
-
-        button.onclick = () => {
-
-            showPage("speakingPractice",button);
-
-        };
-
-        const vocabularyButton = [
-
-            ...sidebar.querySelectorAll("button")
-
-        ].find(button =>
-
-            button.textContent.trim().includes("Vocabulary")
+            doc(db,"users",user.uid)
 
         );
 
-        if (vocabularyButton) {
+        if(
 
-            vocabularyButton.after(button);
+            version!==authVersion ||
 
-        } else {
+            auth.currentUser?.uid!==user.uid
 
-            sidebar.querySelector("nav")?.appendChild(button);
+        ){
+
+            return;
 
         }
 
-    }
+        if(!snapshot.exists()){
 
+            workspaceStatus.textContent=
+                "Profile unavailable";
 
-    // MAKE SEPARATE CONTENT AREAS
+            return;
 
-    const sectionMap = {
+        }
 
-        "Vocabulary Learning Hub": "vocabulary",
+        const profile=snapshot.data();
 
-        "Speaking & Interview Analysis": "speakingPractice",
+        const approvedStudent=
 
-        "AI Speaking Coach": "speakingPractice",
+            profile.role==="student" &&
 
-        "Listening Lab": "listening",
+            profile.status==="active" &&
 
-        "Reading Centre": "reading",
+            user.emailVerified;
 
-        "Writing Academy": "writing",
+        const activeTeacher=
 
-        "Grammar Studio": "grammar"
+            profile.role==="teacher" &&
 
-    };
+            profile.status==="active";
 
-    const grid = hub.querySelector(".learning-hub-grid");
+        if(!approvedStudent && !activeTeacher){
 
-    function organiseCards() {
+            workspaceStatus.textContent=
+                "Account approval required";
 
-        if (hub.hidden || !grid) return;
+            return;
 
-        [...grid.querySelectorAll(".learning-hub-card")]
+        }
 
-            .forEach(card => {
+        student.name=
 
-                const title = card.querySelector("h3")
-                    ?.textContent.trim();
+            profile.fullName ||
 
-                const pageId = sectionMap[title];
+            profile.name ||
 
-                if (!pageId) return;
+            profile.displayName ||
 
-                const page = document.getElementById(pageId);
+            user.displayName ||
 
-                if (!page) return;
+            user.email?.split("@")[0] ||
 
-                let container = page.querySelector(
-                    ".student-section-cards"
-                );
+            "Student";
 
-                if (!container) {
+        if(profile.goal){
 
-                    container = document.createElement("div");
+            student.goal=profile.goal;
 
-                    container.className =
-                        "student-section-cards";
+        }
 
-                    page.prepend(container);
+        if(profile.weeklyTarget){
 
-                }
+            student.target=profile.weeklyTarget;
 
-                container.appendChild(card);
+        }
 
-                // DASHBOARD SHORTCUT
+        renderProfile();
 
-                if (!grid.querySelector(
-                    `[data-hub-shortcut="${pageId}"]`
-                )) {
+        workspaceStatus.textContent=
 
-                    const shortcut =
-                        document.createElement("article");
+            activeTeacher
 
-                    shortcut.className = "learning-hub-card";
+            ?"Teacher Preview"
 
-                    shortcut.dataset.hubShortcut = pageId;
+            :"Active Student";
 
-                    const heading =
-                        document.createElement("h3");
+        learningHub.hidden=false;
 
-                    heading.textContent =
-                        pageId === "speakingPractice"
-                        ? "Speaking & AI Coach"
-                        : title;
+    }catch(error){
 
-                    const open =
-                        document.createElement("button");
+        console.error(
 
-                    open.className = "hub-button";
+            "Learning Hub access error:",
 
-                    open.textContent = "Open Section →";
+            error
 
-                    open.onclick = () => {
+        );
 
-                        const navButton = pageId ===
-                            "speakingPractice"
-
-                            ? document.getElementById(
-                                "studentSpeakingNav"
-                            )
-
-                            : [...sidebar.querySelectorAll(
-                                "button"
-                            )].find(button =>
-
-                                button.getAttribute("onclick")
-                                    ?.includes("'" + pageId + "'")
-
-                            );
-
-                        showPage(pageId,navButton);
-
-                    };
-
-                    shortcut.append(heading,open);
-
-                    grid.appendChild(shortcut);
-
-                }
-
-            });
+        workspaceStatus.textContent=
+            "Unable to load account";
 
     }
 
-    const observer = new MutationObserver(() => {
+});
 
-        organiseCards();
 
-    });
+document.getElementById("studentSignOut")
+    .addEventListener("click",async()=>{
 
-    observer.observe(hub,{
+        try{
 
-        childList: true,
+            await signOut(auth);
 
-        subtree: true,
+            location.replace("./index.html");
 
-        attributes: true,
+        }catch(error){
 
-        attributeFilter: ["hidden"]
+            console.error("Sign out error:",error);
 
-    });
+            alert("Unable to sign out. Please try again.");
 
-    organiseCards();
-
-    // Hide relocated cards whenever account access is hidden.
-
-    function syncHubAccess() {
-
-        document.querySelectorAll(".student-section-cards")
-            .forEach(container => {
-
-                container.hidden = hub.hidden;
-
-            });
-
-    }
-
-    const accessObserver = new MutationObserver(
-        syncHubAccess
-    );
-
-    accessObserver.observe(hub,{
-
-        attributes: true,
-
-        attributeFilter: ["hidden"]
+        }
 
     });
 
-    syncHubAccess();
+</script>
 
-})();
 
+<!-- AI SPEAKING COACH -->
+
+<script type="module"
+        src="./speaking-coach.js">
 </script>
 
 </body>
