@@ -1,0 +1,1017 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Abituriyent PDF Test Importer</title>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    background:#f0f4f8;
+    color:#203044;
+    font-family:Arial,sans-serif;
+}
+
+header {
+    background:linear-gradient(
+        120deg,#15483f,#20796c
+    );
+    padding:35px;
+    color:white;
+}
+
+header h1 {
+    margin:0 0 12px;
+}
+
+header a {
+    color:white;
+}
+
+main {
+    max-width:1250px;
+    margin:auto;
+    padding:25px;
+}
+
+.card {
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:20px;
+    border:1px solid #dce5eb;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+label {
+    display:block;
+    font-weight:bold;
+    margin:12px 0 6px;
+}
+
+input, textarea, select {
+    width:100%;
+    border:1px solid #ccd8e2;
+    padding:12px;
+    border-radius:9px;
+    font:inherit;
+}
+
+textarea {
+    resize:vertical;
+    line-height:1.6;
+}
+
+button {
+    background:#20796c;
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:14px 20px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:12px 5px 0 0;
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.secondary {
+    background:#e5efeb;
+    color:#205e51;
+}
+
+#preview {
+    max-width:100%;
+    border:1px solid #ddd;
+}
+
+#status {
+    background:#e6f2ed;
+    padding:15px;
+    border-radius:9px;
+    margin-top:15px;
+    white-space:pre-wrap;
+}
+
+progress {
+    width:100%;
+    height:15px;
+    margin-top:15px;
+}
+
+small {
+    color:#65748b;
+    line-height:1.7;
+}
+
+@media(max-width:750px) {
+
+    .grid {
+        grid-template-columns:1fr;
+    }
+
+    main {
+        padding:12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>Abituriyent PDF Test Importer</h1>
+
+    <p>PDF → OCR → Test Bank → Bulk Import</p>
+
+    <a href="./teacher.html">
+        ← Teacher Admin Panel
+    </a>
+
+</header>
+
+<main>
+
+<section class="card">
+
+    <h2>01. Select PDF</h2>
+
+    <label>Test toplusunu seç</label>
+
+    <input type="file"
+           id="pdfFile"
+           accept="application/pdf">
+
+    <div class="grid">
+
+        <div>
+
+            <label>Start PDF Page</label>
+
+            <input id="startPage"
+                   type="number"
+                   min="1"
+                   value="1">
+
+        </div>
+
+        <div>
+
+            <label>End PDF Page</label>
+
+            <input id="endPage"
+                   type="number"
+                   min="1"
+                   value="1">
+
+        </div>
+
+    </div>
+
+    <label>Page Layout</label>
+
+    <select id="layout">
+
+        <option value="single">
+            Single Column
+        </option>
+
+        <option value="double">
+            Two Columns
+        </option>
+
+    </select>
+
+    <button id="extractButton">
+        Extract Questions
+    </button>
+
+    <progress id="progress"
+              value="0"
+              max="100"></progress>
+
+    <div id="status">
+        PDF faylını seç.
+    </div>
+
+</section>
+
+
+<div class="grid">
+
+<section class="card">
+
+    <h2>02. Original Page</h2>
+
+    <canvas id="preview"></canvas>
+
+</section>
+
+<section class="card">
+
+    <h2>03. Extracted Text</h2>
+
+    <textarea id="rawText"
+              rows="25"
+              placeholder="Extracted PDF text..."></textarea>
+
+    <small>
+        Mətnin kitabdakı orijinal suallara
+        uyğunluğunu yoxla.
+        OCR səhvlərini burada düzəldə bilərsən.
+    </small>
+
+</section>
+
+</div>
+
+
+<section class="card">
+
+    <h2>04. Answer Key</h2>
+
+    <p>
+        Kitabdakı düzgün cavabları aşağıdakı
+        formatda daxil et:
+    </p>
+
+    <textarea id="answerKey"
+              rows="6"
+              placeholder="1-B, 2-D, 3-A, 4-E, 5-C"></textarea>
+
+    <small>
+        Düzgün cavablar göstərilməyibsə,
+        sistem onları təxmin etməyəcək.
+    </small>
+
+</section>
+
+
+<section class="card">
+
+    <h2>05. Convert to Bulk Import</h2>
+
+    <button id="convertButton">
+        Convert to JSON
+    </button>
+
+    <p id="questionCount"></p>
+
+    <pre id="warnings"
+         style="white-space:pre-wrap;color:#a23b23"></pre>
+
+    <textarea id="jsonOutput"
+              rows="20"
+              readonly></textarea>
+
+    <button id="copyButton">
+        Copy JSON
+    </button>
+
+    <button id="downloadButton"
+            class="secondary">
+
+        Download JSON
+
+    </button>
+
+</section>
+
+</main>
+
+
+<script type="module">
+
+import * as pdfjsLib from
+"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+
+
+const $ = id =>
+    document.getElementById(id);
+
+let pdf = null;
+
+let busy = false;
+
+function status(text) {
+
+    $("status").textContent = text;
+
+}
+
+
+// ==================================
+// LOAD PDF
+// ==================================
+
+$("pdfFile").onchange = async event => {
+
+    const file = event.target.files[0];
+
+    if (!file || busy) return;
+
+    try {
+
+        status("PDF açılır...");
+
+        if (pdf) {
+
+            await pdf.destroy();
+
+        }
+
+        const buffer =
+            await file.arrayBuffer();
+
+        pdf = await pdfjsLib.getDocument({
+
+            data: new Uint8Array(buffer),
+
+            isEvalSupported:false
+
+        }).promise;
+
+        $("startPage").max =
+            pdf.numPages;
+
+        $("endPage").max =
+            pdf.numPages;
+
+        status(
+
+            file.name +
+
+            "\nTotal PDF Pages: " +
+
+            pdf.numPages
+
+        );
+
+    } catch(error) {
+
+        pdf = null;
+
+        status(error.message);
+
+    }
+
+};
+
+
+// ==================================
+// RENDER PDF PAGE
+// ==================================
+
+async function renderPage(number) {
+
+    const page =
+        await pdf.getPage(number);
+
+    const viewport =
+        page.getViewport({
+
+            scale:2.5
+
+        });
+
+    const canvas = $("preview");
+
+    canvas.width = viewport.width;
+
+    canvas.height = viewport.height;
+
+    await page.render({
+
+        canvasContext:
+            canvas.getContext("2d"),
+
+        viewport
+
+    }).promise;
+
+    return canvas;
+
+}
+
+
+// ==================================
+// CROP PAGE COLUMN
+// ==================================
+
+function crop(canvas,x,width) {
+
+    const output =
+        document.createElement("canvas");
+
+    output.width = width;
+
+    output.height = canvas.height;
+
+    output.getContext("2d").drawImage(
+
+        canvas,
+
+        x,0,width,canvas.height,
+
+        0,0,width,canvas.height
+
+    );
+
+    return output;
+
+}
+
+
+// ==================================
+// OCR EXTRACTION
+// ==================================
+
+$("extractButton").onclick = async () => {
+
+    if (!pdf) {
+
+        status("Əvvəl PDF faylını seç.");
+
+        return;
+
+    }
+
+    if (busy) return;
+
+    const start =
+        Number($("startPage").value);
+
+    const end =
+        Number($("endPage").value);
+
+    if (
+
+        !Number.isInteger(start) ||
+
+        !Number.isInteger(end) ||
+
+        start < 1 ||
+
+        end < start ||
+
+        end > pdf.numPages
+
+    ) {
+
+        status("Səhifə nömrələrini yoxla.");
+
+        return;
+
+    }
+
+    if (end-start > 9) {
+
+        status(
+            "Bir dəfəyə maksimum 10 səhifə seç."
+        );
+
+        return;
+
+    }
+
+    busy = true;
+
+    $("extractButton").disabled = true;
+
+    $("pdfFile").disabled = true;
+
+    $("progress").value = 0;
+
+    $("rawText").value = "";
+
+    let worker;
+
+    try {
+
+        status("OCR hazırlanır...");
+
+        worker = await Tesseract.createWorker(
+
+            "eng",
+
+            1,
+
+            {
+
+                logger:message => {
+
+                    if (
+                        message.status ===
+                        "recognizing text"
+                    ) {
+
+                        status(
+
+                            "Recognizing text: " +
+
+                            Math.round(
+                                message.progress*100
+                            ) +
+
+                            "%"
+
+                        );
+
+                    }
+
+                }
+
+            }
+
+        );
+
+        const extracted = [];
+
+        for (
+
+            let number=start;
+
+            number<=end;
+
+            number++
+
+        ) {
+
+            const canvas =
+                await renderPage(number);
+
+            let text = "";
+
+            if (
+
+                $("layout").value === "double"
+
+            ) {
+
+                const half =
+                    Math.floor(canvas.width/2);
+
+                const left = await worker.recognize(
+
+                    crop(canvas,0,half)
+
+                );
+
+                const right = await worker.recognize(
+
+                    crop(
+
+                        canvas,
+
+                        half,
+
+                        canvas.width-half
+
+                    )
+
+                );
+
+                text =
+
+                    left.data.text +
+
+                    "\n" +
+
+                    right.data.text;
+
+            } else {
+
+                const result =
+                    await worker.recognize(canvas);
+
+                text = result.data.text;
+
+            }
+
+            extracted.push(text);
+
+            $("rawText").value =
+                extracted.join("\n\n");
+
+            $("progress").value =
+
+                (number-start+1) /
+
+                (end-start+1) * 100;
+
+        }
+
+        status(
+
+            "Extraction completed.\n" +
+
+            "Mətni orijinal səhifələrlə yoxla."
+
+        );
+
+    } catch(error) {
+
+        status(error.message);
+
+    } finally {
+
+        if(worker) {
+
+            await worker.terminate();
+
+        }
+
+        busy = false;
+
+        $("extractButton").disabled = false;
+
+        $("pdfFile").disabled = false;
+
+    }
+
+};
+
+
+// ==================================
+// PARSE ANSWER KEY
+// ==================================
+
+function parseAnswerKey(text) {
+
+    const answers = new Map();
+
+    const pattern =
+        /(\d+)\s*[-.:)]?\s*([A-E])\b/gi;
+
+    for (const match of text.matchAll(pattern)) {
+
+        const number = Number(match[1]);
+
+        const answer = match[2].toUpperCase();
+
+        if (
+
+            answers.has(number) &&
+
+            answers.get(number) !== answer
+
+        ) {
+
+            throw new Error(
+
+                "Conflicting answers: " + number
+
+            );
+
+        }
+
+        answers.set(number,answer);
+
+    }
+
+    return answers;
+
+}
+
+
+// ==================================
+// CONVERT OCR TEXT TO JSON
+// ==================================
+
+$("convertButton").onclick = () => {
+
+    $("jsonOutput").value = "";
+
+    $("warnings").textContent = "";
+
+    $("questionCount").textContent = "";
+
+    try {
+
+        const text =
+            $("rawText").value.trim();
+
+        const keys = parseAnswerKey(
+
+            $("answerKey").value
+
+        );
+
+        const pattern =
+
+            /(?:^|\n)\s*(\d{1,4})[.)]\s+([\s\S]*?)(?=\n\s*\d{1,4}[.)]\s+|$)/g;
+
+        const questions = [];
+
+        const warnings = [];
+
+        const seen = new Set();
+
+        for(const match of text.matchAll(pattern)) {
+
+            const number = Number(match[1]);
+
+            const body = match[2].trim();
+
+            if(seen.has(number)) {
+
+                warnings.push(
+
+                    "Duplicate question: " + number
+
+                );
+
+                continue;
+
+            }
+
+            seen.add(number);
+
+            const optionsPattern =
+
+                /(?:^|\s)([A-E])[.)]\s*([\s\S]*?)(?=\s+[A-E][.)]\s*|$)/g;
+
+            const found = [
+
+                ...body.matchAll(optionsPattern)
+
+            ];
+
+            if(
+
+                found.length !== 5 ||
+
+                found.map(item=>item[1]).join("")
+                    !== "ABCDE"
+
+            ) {
+
+                warnings.push(
+
+                    "Check answer options: " + number
+
+                );
+
+                continue;
+
+            }
+
+            const stem = body.slice(
+
+                0,
+
+                found[0].index
+
+            ).trim();
+
+            const options = found.map(
+
+                item=>item[2]
+
+                    .replace(/\s+/g," ")
+
+                    .trim()
+
+            );
+
+            const correct = keys.get(number);
+
+            if (
+
+                !stem ||
+
+                options.some(item=>!item) ||
+
+                new Set(options).size !== 5
+
+            ) {
+
+                warnings.push(
+
+                    "Check question: " + number
+
+                );
+
+                continue;
+
+            }
+
+            if (!correct) {
+
+                warnings.push(
+
+                    "Missing answer key: " + number
+
+                );
+
+                continue;
+
+            }
+
+            questions.push({
+
+                question:
+
+                    number + ". " + stem,
+
+                options,
+
+                correct,
+
+                explanation:""
+
+            });
+
+        }
+
+        if (!questions.length) {
+
+            warnings.push(
+
+                "No complete questions found."
+
+            );
+
+        }
+
+        if (questions.length > 100) {
+
+            warnings.push(
+
+                "Maximum 100 questions per import."
+
+            );
+
+        }
+
+        for (const number of keys.keys()) {
+
+            if (!seen.has(number)) {
+
+                warnings.push(
+
+                    "Question not detected: " + number
+
+                );
+
+            }
+
+        }
+
+        $("questionCount").textContent =
+
+            questions.length +
+
+            " complete questions detected.";
+
+        $("warnings").textContent =
+
+            warnings.join("\n");
+
+        if (warnings.length) {
+
+            $("warnings").textContent +=
+
+                "\nFix warnings before exporting.";
+
+            return;
+
+        }
+
+        $("jsonOutput").value =
+
+            JSON.stringify(
+
+                questions,
+
+                null,
+
+                4
+
+            );
+
+    } catch(error) {
+
+        $("warnings").textContent =
+
+            error.message;
+
+    }
+
+};
+
+
+// ==================================
+// COPY JSON
+// ==================================
+
+$("copyButton").onclick = async () => {
+
+    const content =
+        $("jsonOutput").value;
+
+    if(!content) {
+
+        alert("No valid JSON to copy.");
+
+        return;
+
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(
+
+            content
+
+        );
+
+        alert("JSON copied successfully.");
+
+    } catch(error) {
+
+        alert(error.message);
+
+    }
+
+};
+
+
+// ==================================
+// DOWNLOAD JSON
+// ==================================
+
+$("downloadButton").onclick = () => {
+
+    const content =
+        $("jsonOutput").value;
+
+    if(!content) {
+
+        alert("No valid JSON.");
+
+        return;
+
+    }
+
+    const blob = new Blob(
+
+        [content],
+
+        {type:"application/json"}
+
+    );
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const link =
+        document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+        "abituriyent-questions.json";
+
+    link.click();
+
+    setTimeout(
+
+        ()=>URL.revokeObjectURL(url),
+
+        1000
+
+    );
+
+};
+
+</script>
+
+</body>
+</html>
