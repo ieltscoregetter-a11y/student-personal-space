@@ -2105,5 +2105,64 @@ if (document.readyState === "loading") {
 <script type="module" src="./abituriyent-test-builder.js"></script>
 Add Abituriyent Academy teacher management system
 <script type="module" src="./abituriyent-manager.js"></script>
+
+<script type="module">
+
+import { auth } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+onAuthStateChanged(auth,user=>{
+
+    document.getElementById(
+        "pdfImporterLink"
+    )?.remove();
+
+    if(
+
+        !user ||
+
+        user.uid !==
+        "KeJvbOCSSMf3XuzNh2gs4uNnGUR2"
+
+    ) return;
+
+    const link =
+        document.createElement("a");
+
+    link.id = "pdfImporterLink";
+
+    link.href =
+        "./abituriyent-pdf-importer.html";
+
+    link.textContent =
+        "📕 PDF Test Importer";
+
+    link.style.cssText = `
+        display:block;
+        background:#20796c;
+        color:white;
+        padding:14px;
+        border-radius:10px;
+        text-decoration:none;
+        margin:8px 0;
+        font-weight:600;
+    `;
+
+    const sidebar =
+        document.querySelector(".sidebar");
+
+    if(sidebar) {
+
+        sidebar.appendChild(link);
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
