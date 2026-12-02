@@ -802,3 +802,715 @@ export const vocabularyUnits = [
 }
 
 ];
+
+// =====================================================
+// LESSON 02 — AIR TRAVEL COLLOCATIONS
+// =====================================================
+
+const airTravelCollocations = [
+
+    [
+        "book a flight",
+        "Uçuş üçün bilet bron etmək",
+        "Reserve a place on a flight.",
+        "I usually book my flights several weeks in advance.",
+        "Adətən uçuş biletlərimi bir neçə həftə əvvəl bron edirəm.",
+        "Before Travelling"
+    ],
+
+    [
+        "catch a flight",
+        "Uçuşa vaxtında çatmaq",
+        "Arrive in time to travel on a flight.",
+        "We left the hotel early to catch our morning flight.",
+        "Səhər uçuşumuza çatmaq üçün oteldən tez çıxdıq.",
+        "Before Travelling"
+    ],
+
+    [
+        "miss a flight",
+        "Uçuşa gecikmək, təyyarəyə çata bilməmək",
+        "Fail to arrive in time for a flight.",
+        "We almost missed our flight because of heavy traffic.",
+        "Güclü tıxac səbəbindən az qala uçuşumuza gecikəcəkdik.",
+        "Before Travelling"
+    ],
+
+    [
+        "reschedule a flight",
+        "Uçuşun tarixini və ya saatını dəyişdirmək",
+        "Arrange a flight for a different time or date.",
+        "I had to reschedule my flight due to an unexpected meeting.",
+        "Gözlənilməz görüş səbəbindən uçuşumun vaxtını dəyişməli oldum.",
+        "Before Travelling"
+    ],
+
+    [
+        "cancel a reservation",
+        "Bronu ləğv etmək",
+        "End an existing booking.",
+        "The passenger decided to cancel his reservation.",
+        "Sərnişin bronunu ləğv etmək qərarına gəldi.",
+        "Before Travelling"
+    ],
+
+    [
+        "confirm a booking",
+        "Bronu təsdiqləmək",
+        "Verify that a reservation is valid.",
+        "Make sure you confirm your booking before travelling.",
+        "Səyahət etməzdən əvvəl bronunuzu təsdiqlədiyinizə əmin olun.",
+        "Before Travelling"
+    ],
+
+    [
+        "check in online",
+        "Onlayn qeydiyyatdan keçmək",
+        "Register for a flight using the internet.",
+        "Checking in online can save you time at the airport.",
+        "Onlayn qeydiyyatdan keçmək hava limanında vaxtınıza qənaət edə bilər.",
+        "At the Airport"
+    ],
+
+    [
+        "drop off your luggage",
+        "Baqajınızı təhvil vermək",
+        "Leave your luggage with airline staff before departure.",
+        "We dropped off our luggage before going through security.",
+        "Təhlükəsizlik yoxlanışından keçməzdən əvvəl baqajımızı təhvil verdik.",
+        "At the Airport"
+    ],
+
+    [
+        "exceed the baggage allowance",
+        "İcazə verilən baqaj normasını aşmaq",
+        "Carry more luggage than the airline permits.",
+        "You may have to pay extra if you exceed the baggage allowance.",
+        "İcazə verilən baqaj normasını aşsanız, əlavə ödəniş etməli ola bilərsiniz.",
+        "At the Airport"
+    ],
+
+    [
+        "pay for excess baggage",
+        "Artıq baqaja görə ödəniş etmək",
+        "Pay an additional charge for luggage above the limit.",
+        "I was disappointed when I had to pay for excess baggage.",
+        "Artıq baqaja görə ödəniş etməli olduğum üçün məyus oldum.",
+        "At the Airport"
+    ],
+
+    [
+        "go through security",
+        "Təhlükəsizlik yoxlanışından keçmək",
+        "Complete airport security procedures.",
+        "It took us nearly forty minutes to go through security.",
+        "Təhlükəsizlik yoxlanışından keçməyimiz təxminən qırx dəqiqə çəkdi.",
+        "At the Airport"
+    ],
+
+    [
+        "clear immigration",
+        "Pasport və miqrasiya nəzarətindən keçmək",
+        "Complete the immigration checks required to enter a country.",
+        "After clearing immigration, we went to baggage reclaim.",
+        "Miqrasiya nəzarətindən keçdikdən sonra baqajın verildiyi sahəyə getdik.",
+        "At the Airport"
+    ],
+
+    [
+        "check the departures board",
+        "Uçuşların məlumat lövhəsinə baxmaq",
+        "Look at the airport display for flight information.",
+        "We checked the departures board to find our gate.",
+        "Minik qapımızı tapmaq üçün uçuşların məlumat lövhəsinə baxdıq.",
+        "At the Airport"
+    ],
+
+    [
+        "proceed to the departure gate",
+        "Minik qapısına doğru getmək",
+        "Go to the gate from which a flight will depart.",
+        "Passengers are requested to proceed to the departure gate.",
+        "Sərnişinlərdən minik qapısına doğru getmələri xahiş olunur.",
+        "At the Airport"
+    ],
+
+    [
+        "make an announcement",
+        "Elan vermək",
+        "Communicate information publicly.",
+        "The airline made an announcement regarding the delay.",
+        "Aviaşirkət gecikmə ilə bağlı elan verdi.",
+        "At the Airport"
+    ],
+
+    [
+        "board the aircraft",
+        "Təyyarəyə minmək",
+        "Get onto the aircraft before departure.",
+        "Passengers with young children were invited to board the aircraft first.",
+        "Azyaşlı uşaqları olan sərnişinlər ilk olaraq təyyarəyə dəvət olundular.",
+        "Departure"
+    ],
+
+    [
+        "experience a flight delay",
+        "Uçuş gecikməsi ilə üzləşmək",
+        "Have a flight depart later than scheduled.",
+        "We experienced a significant flight delay due to adverse weather conditions.",
+        "Əlverişsiz hava şəraiti səbəbindən ciddi uçuş gecikməsi ilə üzləşdik.",
+        "Departure"
+    ],
+
+    [
+        "depart on schedule",
+        "Müəyyən edilmiş vaxtda yola düşmək",
+        "Leave at the planned time.",
+        "Despite the heavy rain, our flight departed on schedule.",
+        "Güclü yağışa baxmayaraq, uçuşumuz müəyyən edilmiş vaxtda yola düşdü.",
+        "Departure"
+    ],
+
+    [
+        "catch a connecting flight",
+        "Növbəti tranzit uçuşuna çatmaq",
+        "Arrive in time for the next flight in a journey.",
+        "We only had forty minutes to catch our connecting flight.",
+        "Növbəti tranzit uçuşumuza çatmaq üçün cəmi qırx dəqiqəmiz var idi.",
+        "Departure"
+    ],
+
+    [
+        "fasten your seat belt",
+        "Təhlükəsizlik kəmərinizi bağlamaq",
+        "Secure your seat belt.",
+        "The cabin crew reminded passengers to fasten their seat belts.",
+        "Kabin heyəti sərnişinlərə təhlükəsizlik kəmərlərini bağlamağı xatırlatdı.",
+        "On Board"
+    ],
+
+    [
+        "experience severe turbulence",
+        "Güclü turbulentliklə üzləşmək",
+        "Experience considerable aircraft movement caused by irregular airflow.",
+        "The aircraft experienced severe turbulence during the flight.",
+        "Təyyarə uçuş zamanı güclü turbulentliklə üzləşdi.",
+        "On Board"
+    ],
+
+    [
+        "remain seated",
+        "Oturduğunuz yerdə qalmaq",
+        "Continue sitting without standing up.",
+        "Passengers were instructed to remain seated until the aircraft stopped.",
+        "Sərnişinlərə təyyarə dayanana qədər oturduqları yerdə qalmaları bildirildi.",
+        "On Board"
+    ],
+
+    [
+        "request an aisle seat",
+        "Keçid kənarındakı oturacağı istəmək",
+        "Ask for a seat next to the aisle.",
+        "I always request an aisle seat on long-haul flights.",
+        "Uzun məsafəli uçuşlarda həmişə keçid kənarındakı oturacağı istəyirəm.",
+        "On Board"
+    ],
+
+    [
+        "make an emergency landing",
+        "Məcburi eniş etmək",
+        "Land unexpectedly because of an urgent situation.",
+        "The aircraft had to make an emergency landing due to a technical problem.",
+        "Texniki problem səbəbindən təyyarə məcburi eniş etməli oldu.",
+        "On Board"
+    ],
+
+    [
+        "land safely",
+        "Təhlükəsiz şəkildə yerə enmək",
+        "Complete a landing without harm.",
+        "Fortunately, the aircraft landed safely despite the difficult conditions.",
+        "Xoşbəxtlikdən, çətin şəraitə baxmayaraq təyyarə təhlükəsiz şəkildə yerə endi.",
+        "Arrival"
+    ],
+
+    [
+        "collect your luggage",
+        "Baqajınızı götürmək",
+        "Retrieve your luggage after arrival.",
+        "It took us almost an hour to collect our luggage.",
+        "Baqajımızı götürməyimiz təxminən bir saat çəkdi.",
+        "Arrival"
+    ],
+
+    [
+        "report missing luggage",
+        "İtmiş baqaj barədə məlumat vermək",
+        "Inform airline staff that your luggage has not arrived.",
+        "I had to report missing luggage at the airline service desk.",
+        "Aviaşirkətin xidmət masasında itmiş baqaj barədə məlumat verməli oldum.",
+        "Arrival"
+    ],
+
+    [
+        "claim compensation",
+        "Kompensasiya tələb etmək",
+        "Request payment for a loss or inconvenience.",
+        "The passengers contacted the airline to claim compensation.",
+        "Sərnişinlər kompensasiya tələb etmək üçün aviaşirkətlə əlaqə saxladılar.",
+        "Arrival"
+    ],
+
+    [
+        "request a refund",
+        "Ödənilmiş məbləğin geri qaytarılmasını tələb etmək",
+        "Ask for money paid to be returned.",
+        "I requested a refund after the airline cancelled my flight.",
+        "Aviaşirkət uçuşumu ləğv etdikdən sonra pulumun geri qaytarılmasını tələb etdim.",
+        "Arrival"
+    ],
+
+    [
+        "make alternative arrangements",
+        "Alternativ tədbirlər görmək, başqa plan qurmaq",
+        "Organise a different solution when the original plan fails.",
+        "We had to make alternative arrangements after our flight was cancelled.",
+        "Uçuşumuz ləğv edildikdən sonra alternativ planlar qurmalı olduq.",
+        "Arrival"
+    ]
+
+];
+
+
+vocabularyUnits.splice(1, 0, {
+
+    id: "lesson-02",
+
+    title: "Air Travel – Collocations",
+
+    titleAZ: "Hava nəqliyyatı – Söz birləşmələri",
+
+    level: "B1-B2+",
+
+    source: "Supplementary Collocation Practice – Air Travel",
+
+    pages: "Extension Lesson",
+
+    icon: "🧩",
+
+    objectives: [
+
+        "Use natural verb-noun collocations related to air travel.",
+
+        "Distinguish between commonly confused travel expressions.",
+
+        "Understand collocations in authentic situations.",
+
+        "Translate complex Azerbaijani sentences into natural English.",
+
+        "Develop confidence in discussing travel experiences."
+
+    ],
+
+    objectivesAZ: [
+
+        "Hava nəqliyyatına aid təbii feil-isim birləşmələrindən istifadə etmək.",
+
+        "Tez-tez qarışdırılan səyahət ifadələrini fərqləndirmək.",
+
+        "Söz birləşmələrini real situasiyalarda anlamaq.",
+
+        "Mürəkkəb Azərbaycan dili cümlələrini təbii ingilis dilinə tərcümə etmək.",
+
+        "Səyahət təcrübələri haqqında inamla danışmaq."
+
+    ],
+
+    flashcards: airTravelCollocations.map(item => ({
+
+        word: item[0],
+
+        pronunciation: "",
+
+        partOfSpeech: "Collocation",
+
+        meaningAZ: item[1],
+
+        definition: item[2],
+
+        example: item[3],
+
+        exampleAZ: item[4],
+
+        collocation: item[0],
+
+        group: item[5]
+
+    })),
+
+    contexts: [
+
+        {
+            title: "Context 01 – An Unexpected Business Trip",
+
+            text: "I had to book a flight at short notice because of an important business meeting. Although I managed to confirm my booking, I later realised that I needed to reschedule my flight. Fortunately, the airline allowed me to change the departure date without paying a significant additional fee.",
+
+            textAZ: "Vacib iş görüşü səbəbindən qısa müddət ərzində uçuş bileti bron etməli oldum. Bronumu təsdiqləyə bilsəm də, sonradan uçuşumun vaxtını dəyişməli olduğumu anladım. Xoşbəxtlikdən, aviaşirkət böyük əlavə ödəniş etmədən uçuş tarixini dəyişməyə icazə verdi.",
+
+            targetWords: [
+                "book a flight",
+                "confirm my booking",
+                "reschedule my flight"
+            ]
+        },
+
+        {
+            title: "Context 02 – Problems at the Airport",
+
+            text: "Although we had checked in online, we discovered that we had exceeded the baggage allowance. After paying for excess baggage, we went through security and checked the departures board. An announcement was made informing passengers that the flight would be delayed by two hours. We were worried that we might miss our connecting flight.",
+
+            textAZ: "Onlayn qeydiyyatdan keçməyimizə baxmayaraq, icazə verilən baqaj normasını aşdığımızı öyrəndik. Artıq baqaja görə ödəniş etdikdən sonra təhlükəsizlik yoxlanışından keçdik və uçuşların məlumat lövhəsinə baxdıq. Sərnişinlərə uçuşun iki saat gecikəcəyi barədə elan verildi. Növbəti tranzit uçuşumuza gecikə biləcəyimizdən narahat idik.",
+
+            targetWords: [
+                "checked in online",
+                "exceeded the baggage allowance",
+                "paying for excess baggage",
+                "went through security",
+                "miss our connecting flight"
+            ]
+        },
+
+        {
+            title: "Context 03 – A Challenging Flight",
+
+            text: "Shortly after take-off, the aircraft experienced severe turbulence. The cabin crew instructed passengers to remain seated and fasten their seat belts. Although some passengers became increasingly nervous, the aircraft eventually landed safely. The crew remained professional throughout the journey.",
+
+            textAZ: "Təyyarə havaya qalxdıqdan qısa müddət sonra güclü turbulentliklə üzləşdi. Kabin heyəti sərnişinlərə oturduqları yerdə qalmağı və təhlükəsizlik kəmərlərini bağlamağı tapşırdı. Bəzi sərnişinlərin getdikcə daha çox narahat olmasına baxmayaraq, təyyarə sonda təhlükəsiz şəkildə yerə endi. Heyət bütün səyahət boyunca peşəkarlığını qorudu.",
+
+            targetWords: [
+                "experienced severe turbulence",
+                "remain seated",
+                "fasten their seat belts",
+                "landed safely"
+            ]
+        },
+
+        {
+            title: "Context 04 – A Passenger Complaint",
+
+            text: "When I arrived at my destination, I discovered that my suitcase was missing. I immediately reported missing luggage at the airline service desk. Since the delay caused considerable inconvenience, I contacted customer service to discuss whether I could claim compensation. In the meantime, I had to make alternative arrangements.",
+
+            textAZ: "Gedəcəyim yerə çatdıqda çamadanımın itdiyini aşkar etdim. Dərhal aviaşirkətin xidmət masasında itmiş baqaj barədə məlumat verdim. Gecikmə ciddi narahatlıq yaratdığı üçün kompensasiya tələb edə biləcəyimi öyrənmək məqsədilə müştəri xidmətləri ilə əlaqə saxladım. Bu müddətdə alternativ tədbirlər görməli oldum.",
+
+            targetWords: [
+                "reported missing luggage",
+                "claim compensation",
+                "make alternative arrangements"
+            ]
+        }
+
+    ],
+
+    quiz: [
+
+        {
+            question: "We left home early to ___ our flight.",
+            options: ["hold", "catch", "reach to", "collect"],
+            answer: 1,
+            explanationAZ: "Catch a flight — uçuşa vaxtında çatmaq."
+        },
+
+        {
+            question: "If you ___ the baggage allowance, you may have to pay extra.",
+            options: ["pass", "cross", "exceed", "increase"],
+            answer: 2,
+            explanationAZ: "Exceed the baggage allowance — müəyyən edilmiş baqaj normasını aşmaq."
+        },
+
+        {
+            question: "I need to change my departure date. I should ___ my flight.",
+            options: ["reschedule", "replace", "renew", "repeat"],
+            answer: 0,
+            explanationAZ: "Reschedule a flight — uçuşun vaxtını və ya tarixini dəyişdirmək."
+        },
+
+        {
+            question: "Passengers are requested to ___ their seat belts.",
+            options: ["close", "join", "tie", "fasten"],
+            answer: 3,
+            explanationAZ: "Fasten a seat belt — təhlükəsizlik kəmərini bağlamaq."
+        },
+
+        {
+            question: "The aircraft experienced ___ turbulence.",
+            options: ["large", "severe", "wide", "thick"],
+            answer: 1,
+            explanationAZ: "Severe turbulence — güclü turbulentlik."
+        },
+
+        {
+            question: "The airline decided to ___ an announcement.",
+            options: ["do", "give to", "make", "perform"],
+            answer: 2,
+            explanationAZ: "Make an announcement — elan vermək."
+        },
+
+        {
+            question: "We had to ___ immigration before collecting our luggage.",
+            options: ["clear", "finish from", "remove", "make"],
+            answer: 0,
+            explanationAZ: "Clear immigration — miqrasiya nəzarətindən keçmək."
+        },
+
+        {
+            question: "Due to the technical problem, the aircraft had to ___ an emergency landing.",
+            options: ["take", "give", "do", "make"],
+            answer: 3,
+            explanationAZ: "Make an emergency landing — məcburi eniş etmək."
+        },
+
+        {
+            question: "Please ___ seated until the aircraft comes to a complete stop.",
+            options: ["continue to", "remain", "hold", "keep to"],
+            answer: 1,
+            explanationAZ: "Remain seated — oturduğunuz yerdə qalmaq."
+        },
+
+        {
+            question: "The airline cancelled my flight, so I decided to request a ___.",
+            options: ["returning", "repayment ticket", "refund", "replacement money"],
+            answer: 2,
+            explanationAZ: "Request a refund — pulun geri qaytarılmasını tələb etmək."
+        },
+
+        {
+            question: "We only had thirty minutes to catch our ___ flight.",
+            options: ["connecting", "connected", "joining", "continued"],
+            answer: 0,
+            explanationAZ: "Connecting flight — növbəti tranzit uçuşu."
+        },
+
+        {
+            question: "Passengers may be entitled to ___ compensation.",
+            options: ["take", "collect from", "hold", "claim"],
+            answer: 3,
+            explanationAZ: "Claim compensation — kompensasiya tələb etmək."
+        },
+
+        {
+            question: "I prefer to ___ an aisle seat when travelling long distances.",
+            options: ["demand for", "request", "ask to", "apply"],
+            answer: 1,
+            explanationAZ: "Request an aisle seat — keçid kənarındakı oturacağı istəmək."
+        },
+
+        {
+            question: "Fortunately, our flight departed ___ schedule.",
+            options: ["in", "at", "on", "with"],
+            answer: 2,
+            explanationAZ: "On schedule — planlaşdırılmış vaxtda."
+        },
+
+        {
+            question: "We had to make alternative ___ when the flight was cancelled.",
+            options: ["arrangements", "organisations", "situations", "preparations of"],
+            answer: 0,
+            explanationAZ: "Make alternative arrangements — alternativ tədbirlər görmək."
+        },
+
+        {
+            question: "The passenger went to the service desk to ___ missing luggage.",
+            options: ["announce", "describe about", "explain about", "report"],
+            answer: 3,
+            explanationAZ: "Report missing luggage — itmiş baqaj barədə məlumat vermək."
+        },
+
+        {
+            question: "I usually ___ a flight several weeks in advance.",
+            options: ["order", "book", "write", "apply"],
+            answer: 1,
+            explanationAZ: "Book a flight — uçuş bileti bron etmək."
+        },
+
+        {
+            question: "Passengers should proceed ___ the departure gate.",
+            options: ["at", "in", "to", "on"],
+            answer: 2,
+            explanationAZ: "Proceed to — müəyyən yerə doğru getmək."
+        },
+
+        {
+            question: "We almost ___ our flight because of heavy traffic.",
+            options: ["missed", "lost", "forgot", "failed"],
+            answer: 0,
+            explanationAZ: "Miss a flight — uçuşa gecikmək."
+        },
+
+        {
+            question: "Despite the adverse weather conditions, the aircraft landed ___.",
+            options: ["secure", "safety", "safe way", "safely"],
+            answer: 3,
+            explanationAZ: "Land safely — təhlükəsiz şəkildə yerə enmək."
+        }
+
+    ],
+
+    translations: [
+
+        {
+            az: "Biletlərin bahalaşmasının qarşısını almaq üçün uçuşumu bir neçə həftə əvvəl bron etdim.",
+            hint: "book a flight / in advance",
+            modelAnswer: "I booked my flight several weeks in advance to avoid higher ticket prices."
+        },
+
+        {
+            az: "Tıxacın bu qədər güclü olacağını bilsəydim, uçuşuma çatmaq üçün evdən daha tez çıxardım.",
+            hint: "third conditional / catch a flight",
+            modelAnswer: "If I had known the traffic would be so heavy, I would have left home earlier to catch my flight."
+        },
+
+        {
+            az: "Gözlənilməz iş görüşü səbəbindən uçuşumun tarixini dəyişməli oldum.",
+            hint: "reschedule a flight",
+            modelAnswer: "I had to reschedule my flight because of an unexpected business meeting."
+        },
+
+        {
+            az: "Hava limanına çatmazdan əvvəl bronunuzun təsdiqləndiyinə əmin olun.",
+            hint: "confirm a booking",
+            modelAnswer: "Make sure your booking has been confirmed before arriving at the airport."
+        },
+
+        {
+            az: "Onlayn qeydiyyatdan keçməyimizə baxmayaraq, baqajımızı təhvil vermək üçün növbədə gözləməli olduq.",
+            hint: "check in online / drop off luggage",
+            modelAnswer: "Although we had checked in online, we had to wait in a queue to drop off our luggage."
+        },
+
+        {
+            az: "Əgər icazə verilən baqaj normasını aşmasaydım, əlavə ödəniş etməli olmazdım.",
+            hint: "exceed the baggage allowance",
+            modelAnswer: "If I had not exceeded the baggage allowance, I would not have had to pay extra."
+        },
+
+        {
+            az: "Artıq baqaja görə tələb olunan məbləğin bu qədər yüksək olacağını gözləmirdim.",
+            hint: "pay for excess baggage",
+            modelAnswer: "I did not expect to have to pay so much for excess baggage."
+        },
+
+        {
+            az: "Təhlükəsizlik yoxlanışından keçdikdən sonra uçuşların məlumat lövhəsinə baxdıq.",
+            hint: "go through security / departures board",
+            modelAnswer: "After going through security, we checked the departures board."
+        },
+
+        {
+            az: "Sərnişinlərdən gecikmədən minik qapısına doğru getmələri xahiş olundu.",
+            hint: "passive voice / proceed to",
+            modelAnswer: "Passengers were requested to proceed to the departure gate without delay."
+        },
+
+        {
+            az: "Uçuşun qeyri-müəyyən müddətə təxirə salındığı barədə elan verildi.",
+            hint: "make an announcement / indefinitely",
+            modelAnswer: "An announcement was made that the flight had been postponed indefinitely."
+        },
+
+        {
+            az: "Bütün sərnişinlər təyyarəyə mindikdən sonra kabin heyəti təhlükəsizlik qaydalarını izah etməyə başladı.",
+            hint: "past perfect / board the aircraft",
+            modelAnswer: "After all the passengers had boarded the aircraft, the cabin crew began explaining the safety procedures."
+        },
+
+        {
+            az: "Əlverişsiz hava şəraitinə baxmayaraq, uçuşumuz planlaşdırılmış vaxtda yola düşdü.",
+            hint: "despite / depart on schedule",
+            modelAnswer: "Despite the adverse weather conditions, our flight departed on schedule."
+        },
+
+        {
+            az: "Əsas narahatlığım növbəti tranzit uçuşuma gecikmək ehtimalı idi.",
+            hint: "miss a connecting flight",
+            modelAnswer: "My main concern was that I might miss my connecting flight."
+        },
+
+        {
+            az: "Kabin heyəti sərnişinlərə təhlükəsizlik kəmərlərini bağlı saxlamalarını xatırlatdı.",
+            hint: "keep / seat belts fastened",
+            modelAnswer: "The cabin crew reminded passengers to keep their seat belts fastened."
+        },
+
+        {
+            az: "Təyyarə güclü turbulentliklə üzləşdikdə bəzi sərnişinlər təşvişə düşdülər.",
+            hint: "experience severe turbulence",
+            modelAnswer: "Some passengers became anxious when the aircraft experienced severe turbulence."
+        },
+
+        {
+            az: "Təyyarə tamamilə dayanana qədər sərnişinlərə oturduqları yerdə qalmaları tapşırıldı.",
+            hint: "remain seated / passive voice",
+            modelAnswer: "Passengers were instructed to remain seated until the aircraft came to a complete stop."
+        },
+
+        {
+            az: "Uzun məsafəli uçuşlarda daha rahat hərəkət edə bilmək üçün keçid kənarındakı oturacağı istəyirəm.",
+            hint: "request an aisle seat",
+            modelAnswer: "I request an aisle seat on long-haul flights so that I can move around more easily."
+        },
+
+        {
+            az: "Baqajımın gəlmədiyini öyrəndikdə dərhal itmiş baqaj barədə məlumat verdim.",
+            hint: "report missing luggage",
+            modelAnswer: "When I discovered that my suitcase had not arrived, I immediately reported my luggage as missing."
+        },
+
+        {
+            az: "Uçuşun ləğv edilməsi səbəbindən həm pulumun geri qaytarılmasını, həm də kompensasiya tələb etmək imkanını nəzərdən keçirdim.",
+            hint: "request a refund / claim compensation",
+            modelAnswer: "Following the cancellation of my flight, I considered requesting a refund and claiming compensation."
+        },
+
+        {
+            az: "Aviaşirkət bizə vaxtında alternativ uçuş təklif etsəydi, özümüz başqa plan qurmalı olmazdıq.",
+            hint: "third conditional / make alternative arrangements",
+            modelAnswer: "If the airline had offered us an alternative flight in time, we would not have had to make alternative arrangements ourselves."
+        }
+
+    ],
+
+    speaking: [
+
+        {
+            question: "Describe a situation in which a passenger might miss a connecting flight. Explain what the passenger and the airline should do.",
+
+            questionAZ: "Sərnişinin növbəti tranzit uçuşuna gecikə biləcəyi bir situasiyanı təsvir edin. Sərnişinin və aviaşirkətin nə etməli olduğunu izah edin."
+        },
+
+        {
+            question: "To what extent should airlines be held responsible for flight delays and cancellations?",
+
+            questionAZ: "Uçuşların gecikməsinə və ləğv edilməsinə görə aviaşirkətlər nə dərəcədə məsuliyyət daşımalıdır?"
+        },
+
+        {
+            question: "Imagine that your luggage has gone missing after an international flight. Explain how you would handle the situation professionally.",
+
+            questionAZ: "Təsəvvür edin ki, beynəlxalq uçuşdan sonra baqajınız itib. Vəziyyəti peşəkar şəkildə necə idarə edəcəyinizi izah edin."
+        },
+
+        {
+            question: "Some passengers prioritise affordability, while others value comfort and reliability. Which factors should influence the decision to book a flight?",
+
+            questionAZ: "Bəzi sərnişinlər münasib qiymətə, digərləri isə rahatlığa və etibarlılığa üstünlük verirlər. Uçuş bileti bron edərkən hansı amillər nəzərə alınmalıdır?"
+        },
+
+        {
+            question: "Describe a challenging travel experience, real or imaginary, using at least eight collocations from this lesson.",
+
+            questionAZ: "Bu dərsdəki ən azı səkkiz söz birləşməsindən istifadə edərək real və ya xəyali çətin səyahət təcrübəsini təsvir edin."
+        }
+
+    ]
+
+});
