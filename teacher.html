@@ -955,6 +955,44 @@ await loadStudents();
 })
 );
 
+info.appendChild(
+    element("label","Learning Programme")
+);
+
+const programmeSelect = document.createElement("select");
+
+programmeSelect.add(
+    new Option("IELTS & EAP","ielts-eap")
+);
+
+programmeSelect.add(
+    new Option("Abituriyent Academy","abituriyent")
+);
+
+programmeSelect.value =
+    student.programme === "abituriyent"
+    ? "abituriyent"
+    : "ielts-eap";
+
+info.appendChild(programmeSelect);
+
+info.appendChild(
+    button("Save Programme","green",async()=>{
+
+        await updateDoc(doc(db,"users",student.uid),{
+
+            programme:programmeSelect.value,
+            updatedAt:serverTimestamp()
+
+        });
+
+        notify("Student programme updated.");
+
+        await loadStudents();
+
+    })
+);
+
 if(student.status!=="active"){
 
 info.appendChild(
@@ -964,6 +1002,7 @@ await updateDoc(doc(db,"users",student.uid),{
 
 status:"active",
 level:levelSelect.value,
+programme:programmeSelect.value,
 updatedAt:serverTimestamp()
 
 });
