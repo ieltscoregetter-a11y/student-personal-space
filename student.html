@@ -2336,7 +2336,15 @@ onAuthStateChanged(auth,async user=>{
         }
 
         const profile=snapshot.data();
-
+if (
+    profile.role === "student" &&
+    profile.status === "active" &&
+    user.emailVerified &&
+    profile.programme === "abituriyent"
+) {
+    location.replace("./abituriyent.html");
+    return;
+}
         // ABITURIYENT PROGRAMME REDIRECTION
 
         if (
