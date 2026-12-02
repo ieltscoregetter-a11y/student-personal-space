@@ -801,10 +801,10 @@ function addQuestion(data = {}) {
     const container =
         $("abtQuestions");
 
-    if (container.children.length >= 100) {
+    if container.children.length >= 150 {
 
         message(
-            "Maximum 100 questions per test.",
+            "Maximum 150 questions per test.",
             true
         );
 
@@ -984,7 +984,7 @@ function importQuestions() {
         if (
             !Array.isArray(questions) ||
             !questions.length ||
-            questions.length > 100
+            questions.length > 150
         ) {
 
             throw new Error(
