@@ -340,6 +340,32 @@ button:disabled {
 
                 </div>
 
+<div id="programmeBox" style="display:none; margin-bottom:20px;">
+
+    <label for="programme">
+        Choose Your Learning Programme
+    </label>
+
+    <select id="programme"
+            style="width:100%;
+                   padding:15px;
+                   border:1px solid #dce0ec;
+                   border-radius:10px;
+                   background:white;
+                   font-size:15px;">
+
+        <option value="ielts-eap">
+            IELTS & EAP
+        </option>
+
+        <option value="abituriyent">
+            Abituriyent Academy – DİM
+        </option>
+
+    </select>
+
+</div>
+
                 <label for="email">Email address</label>
 
                 <input type="email"
@@ -522,7 +548,8 @@ function openRegistration() {
         "Join your personal learning space. Your teacher will approve your account.";
 
     nameBox.style.display = "block";
-
+document.getElementById("programmeBox")
+    .style.display = "block";
     nameInput.required = true;
 
     passwordInput.autocomplete = "new-password";
@@ -610,7 +637,7 @@ async function createStudentProfile(user, name) {
             email: user.email,
 
             role: "student",
-
+requestedProgramme: document.getElementById("programme").value,
             status: "pending",
 
             createdAt: serverTimestamp()
@@ -745,7 +772,15 @@ form.addEventListener("submit", async function(event) {
                     true
                 );
 
-                window.location.replace("teacher.html");
+                if (profile.programme === "abituriyent") {
+
+    window.location.replace("abituriyent.html");
+
+} else {
+
+    window.location.replace("student.html");
+
+}
 
             } else {
 
