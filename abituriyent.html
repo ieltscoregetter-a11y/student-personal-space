@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Abituriyent Academy | Student Personal Space</title>
+
+<link rel="stylesheet" href="./abituriyent.css">
+
+</head>
+
+<body>
+
+<!-- ACCOUNT VERIFICATION -->
+
+<div id="accessScreen" class="access-screen">
+
+    <div class="access-card">
+
+        <div class="access-icon">🎓</div>
+
+        <h1>Abituriyent Academy</h1>
+
+        <p id="accessMessage">
+            Hesabınız yoxlanılır...
+        </p>
+
+        <a href="./index.html" class="primary">
+            Giriş səhifəsi
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- APPLICATION -->
+
+<div id="academyApp" hidden>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="academySidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">🎓</div>
+
+        <div>
+
+            <strong>Abituriyent</strong>
+
+            <span>ACADEMY</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="student-summary">
+
+        <div class="student-avatar"
+             id="studentInitial">
+
+            S
+
+        </div>
+
+        <div>
+
+            <strong id="studentName">
+                Student
+            </strong>
+
+            <small>English Exam Preparation</small>
+
+        </div>
+
+    </div>
+
+
+    <nav id="academyNavigation">
+
+        <div class="nav-label">
+            ƏSAS MENYU
+        </div>
+
+        <button data-page="dashboard" class="active">
+            🏠 Dashboard
+        </button>
+
+        <button data-page="profile">
+            👤 My Profile
+        </button>
+
+
+        <div class="nav-label">
+            LEARNING CENTRE
+        </div>
+
+        <button data-page="grammar">
+            📘 Grammar
+        </button>
+
+        <button data-page="reading">
+            📖 Reading
+        </button>
+
+        <button data-page="listening">
+            🎧 Listening
+        </button>
+
+        <button data-page="vocabulary">
+            🔤 Vocabulary
+        </button>
+
+        <button data-page="writing">
+            ✍️ Writing
+        </button>
+
+
+        <div class="nav-label">
+            EXAM PREPARATION
+        </div>
+
+        <button data-page="collection1">
+            📕 Test Toplusu I
+        </button>
+
+        <button data-page="collection2">
+            📗 Test Toplusu II
+        </button>
+
+        <button data-page="tests">
+            📝 Topic Tests
+        </button>
+
+        <button data-page="mock">
+            ⏱ Sınaq İmtahanı
+        </button>
+
+
+        <div class="nav-label">
+            PERSONAL LEARNING
+        </div>
+
+        <button data-page="ai">
+            ✨ Smart Learning
+        </button>
+
+        <button data-page="mistakes">
+            🎯 Mistake Bank
+        </button>
+
+        <button data-page="progress">
+            📊 My Progress
+        </button>
+
+        <button data-page="homework">
+            📋 Homework
+        </button>
+
+        <button data-page="feedback">
+            💬 Teacher Feedback
+        </button>
+
+
+        <div class="nav-label">
+            ACCOUNT
+        </div>
+
+        <button id="signOutButton">
+            🚪 Sign Out
+        </button>
+
+    </nav>
+
+</aside>
+
+
+<!-- MOBILE MENU BACKDROP -->
+
+<div id="menuBackdrop" class="menu-backdrop" hidden></div>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <button id="menuToggle"
+                class="menu-toggle"
+                aria-label="Menyunu aç və ya bağla"
+                aria-expanded="true">
+
+            ☰
+
+        </button>
+
+        <div>
+
+            <strong id="currentPageTitle">
+                Dashboard
+            </strong>
+
+            <small>Abituriyent Learning Programme</small>
+
+        </div>
+
+    </div>
+
+    <span class="programme-tag">
+
+        DİM Preparation
+
+    </span>
+
+</header>
+
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                ENGLISH EXAM PREPARATION
+            </span>
+
+            <h1 id="welcomeTitle">
+                Xoş gəlmisiniz!
+            </h1>
+
+            <p>
+
+                Buraxılış imtahanına sistemli hazırlaş,
+                biliklərini möhkəmləndir və
+                inkişafını izləməyə başla.
+
+            </p>
+
+            <button class="hero-button"
+                    data-open="grammar">
+
+                Dərsə başla →
+
+            </button>
+
+        </div>
+
+        <div class="hero-art">
+            🎓
+        </div>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <article class="stat-card">
+
+            <span>📚 Tamamlanan dərslər</span>
+
+            <strong id="completedLessons">
+                0
+            </strong>
+
+            <small>Completed Lessons</small>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>📝 Tamamlanan testlər</span>
+
+            <strong id="completedTests">
+                0
+            </strong>
+
+            <small>Completed Tests</small>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>🎯 Orta nəticə</span>
+
+            <strong id="averageScore">
+                —
+            </strong>
+
+            <small>Average Score</small>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>⏱ Sınaq nəticəsi</span>
+
+            <strong id="latestMockScore">
+                —
+            </strong>
+
+            <small>Latest Mock Exam</small>
+
+        </article>
+
+    </div>
+
+
+    <div class="section-heading">
+
+        <h2>Learning Centre</h2>
+
+        <p>Öyrənmək istədiyiniz bölməni seçin.</p>
+
+    </div>
+
+
+    <div class="learning-grid"
+         id="learningCards">
+
+    </div>
+
+
+    <div class="section-heading">
+
+        <h2>Exam Preparation</h2>
+
+        <p>Test topluları və sınaq imtahanları.</p>
+
+    </div>
+
+
+    <div class="learning-grid">
+
+        <article class="learning-card">
+
+            <div class="card-icon purple">📕</div>
+
+            <span class="card-label">
+                DİM 2026
+            </span>
+
+            <h3>Test Toplusu I</h3>
+
+            <p>
+
+                Birinci test toplusunun
+                mövzuları üzrə hazırlanmış məşqlər.
+
+            </p>
+
+            <button class="primary"
+                    data-open="collection1">
+
+                Open Collection →
+
+            </button>
+
+        </article>
+
+
+        <article class="learning-card">
+
+            <div class="card-icon green">📗</div>
+
+            <span class="card-label">
+                DİM 2025
+            </span>
+
+            <h3>Test Toplusu II</h3>
+
+            <p>
+
+                İkinci test toplusunun
+                mövzuları üzrə hazırlanmış məşqlər.
+
+            </p>
+
+            <button class="primary"
+                    data-open="collection2">
+
+                Open Collection →
+
+            </button>
+
+        </article>
+
+
+        <article class="learning-card">
+
+            <div class="card-icon orange">⏱</div>
+
+            <span class="card-label">
+                EXAM PRACTICE
+            </span>
+
+            <h3>Sınaq İmtahanı</h3>
+
+            <p>
+
+                Vaxtlı imtahanlar, nəticələr
+                və səhvlərin təhlili.
+
+            </p>
+
+            <button class="primary"
+                    data-open="mock">
+
+                Exam Centre →
+
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+
+    <div class="section-heading">
+
+        <h1>My Profile</h1>
+
+        <p>Şəxsi məlumatlarım</p>
+
+    </div>
+
+    <article class="content-card">
+
+        <div class="large-avatar"
+             id="profileInitial">
+
+            S
+
+        </div>
+
+        <h2 id="profileName">Student</h2>
+
+        <p id="profileEmail"></p>
+
+        <span class="status-tag">
+            Abituriyent Programme
+        </span>
+
+        <hr>
+
+        <p>
+
+            <strong>Learning Goal:</strong>
+
+            DİM English Exam Preparation
+
+        </p>
+
+        <p>
+
+            <strong>Account Status:</strong>
+
+            Active Student
+
+        </p>
+
+    </article>
+
+</section>
+
+
+<!-- GRAMMAR -->
+
+<section class="page" id="grammar">
+
+    <div class="section-hero purple-bg">
+
+        <h1>📘 Grammar Centre</h1>
+
+        <p>
+
+            Qrammatik qaydalar, istisnalar,
+            nümunələr və imtahan tipli tapşırıqlar.
+
+        </p>
+
+    </div>
+
+    <div class="section-heading">
+
+        <h2>Grammar Units</h2>
+
+        <p>Qaydanı öyrən, sonra biliklərini yoxla.</p>
+
+    </div>
+
+    <div class="learning-grid"
+         id="grammarUnits">
+
+    </div>
+
+</section>
+
+
+<!-- READING -->
+
+<section class="page" id="reading">
+
+    <div class="section-hero blue-bg">
+
+        <h1>📖 Reading Centre</h1>
+
+        <p>
+
+            Mətnləri oxu, yeni sözləri öyrən
+            və imtahan tipli sualları cavablandır.
+
+        </p>
+
+    </div>
+
+    <div id="readingContent"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<!-- LISTENING -->
+
+<section class="page" id="listening">
+
+    <div class="section-hero green-bg">
+
+        <h1>🎧 Listening Lab</h1>
+
+        <p>
+
+            Audio materiallar,
+            dinləyib-anlama tapşırıqları
+            və transkriptlər.
+
+        </p>
+
+    </div>
+
+    <div id="listeningContent"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<!-- VOCABULARY -->
+
+<section class="page" id="vocabulary">
+
+    <div class="section-hero orange-bg">
+
+        <h1>🔤 Vocabulary Centre</h1>
+
+        <p>
+
+            İmtahan üçün vacib sözlər,
+            sinonimlər, antonimlər,
+            collocations və phrasal verbs.
+
+        </p>
+
+    </div>
+
+    <div id="vocabularyContent"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<!-- WRITING -->
+
+<section class="page" id="writing">
+
+    <div class="section-hero pink-bg">
+
+        <h1>✍️ Writing Academy</h1>
+
+        <p>
+
+            Cümlə qurmaq, tərcümə,
+            abzas yazmaq və fikirləri
+            düzgün ifadə etmək.
+
+        </p>
+
+    </div>
+
+    <div id="writingContent"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<!-- TEST COLLECTION I -->
+
+<section class="page" id="collection1">
+
+    <div class="section-hero purple-bg">
+
+        <span>ENGLISH · 2026</span>
+
+        <h1>📕 Test Toplusu I</h1>
+
+        <p>
+
+            DİM test toplusunun
+            birinci hissəsinin mövzuları üzrə məşqlər.
+
+        </p>
+
+    </div>
+
+    <div id="collection1Topics"
+         class="topic-list">
+
+    </div>
+
+</section>
+
+
+<!-- TEST COLLECTION II -->
+
+<section class="page" id="collection2">
+
+    <div class="section-hero green-bg">
+
+        <span>ENGLISH · 2025</span>
+
+        <h1>📗 Test Toplusu II</h1>
+
+        <p>
+
+            DİM test toplusunun
+            ikinci hissəsinin mövzuları üzrə məşqlər.
+
+        </p>
+
+    </div>
+
+    <div id="collection2Topics"
+         class="topic-list">
+
+    </div>
+
+</section>
+
+
+<!-- TOPIC TESTS -->
+
+<section class="page" id="tests">
+
+    <div class="section-hero blue-bg">
+
+        <h1>📝 Topic Tests</h1>
+
+        <p>
+
+            Mövzu üzrə testlər,
+            qarışıq tapşırıqlar
+            və avtomatik qiymətləndirmə.
+
+        </p>
+
+    </div>
+
+    <div id="testFilters" class="filter-panel">
+
+        <label for="testTopic">
+            Mövzu
+        </label>
+
+        <select id="testTopic">
+
+            <option value="all">
+                Bütün mövzular
+            </option>
+
+        </select>
+
+        <label for="testDifficulty">
+            Çətinlik səviyyəsi
+        </label>
+
+        <select id="testDifficulty">
+
+            <option value="all">Hamısı</option>
+
+            <option value="easy">Easy</option>
+
+            <option value="medium">Medium</option>
+
+            <option value="hard">Advanced</option>
+
+        </select>
+
+    </div>
+
+    <div id="topicTests"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<!-- MOCK EXAM -->
+
+<section class="page" id="mock">
+
+    <div class="section-hero orange-bg">
+
+        <h1>⏱ Mock Examination Centre</h1>
+
+        <p>
+
+            İmtahan şəraitində
+            bilik və bacarıqlarını yoxla.
+
+        </p>
+
+    </div>
+
+    <article class="content-card">
+
+        <h2>Sınaq İmtahanları</h2>
+
+        <p>
+
+            DİM modelinə uyğun hazırlanan
+            sınaqlar müəllim tərəfindən
+            yayımlandıqdan sonra burada görünəcək.
+
+        </p>
+
+        <div class="exam-features">
+
+            <span>🎧 Listening</span>
+
+            <span>📖 Reading</span>
+
+            <span>📘 Grammar</span>
+
+            <span>🔤 Vocabulary</span>
+
+            <span>✍️ Writing</span>
+
+            <span>⏱ Timer</span>
+
+            <span>📊 Results</span>
+
+        </div>
+
+    </article>
+
+    <div id="mockExams"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<!-- SMART LEARNING -->
+
+<section class="page" id="ai">
+
+    <div class="section-hero smart-bg">
+
+        <h1>✨ Smart Learning Centre</h1>
+
+        <p>
+
+            Fərdi öyrənmə,
+            izahlı tapşırıqlar
+            və təkrar materialları.
+
+        </p>
+
+    </div>
+
+    <div class="learning-grid">
+
+        <article class="learning-card">
+
+            <div class="card-icon purple">💡</div>
+
+            <h3>Grammar Explanations</h3>
+
+            <p>
+
+                Müəllimin hazırladığı
+                və təsdiqlədiyi əlavə izahlar.
+
+            </p>
+
+            <button class="primary"
+                    data-open="grammar">
+
+                Explore Grammar →
+
+            </button>
+
+        </article>
+
+        <article class="learning-card">
+
+            <div class="card-icon green">🎯</div>
+
+            <h3>Learn from Mistakes</h3>
+
+            <p>
+
+                Səhv etdiyin mövzuları
+                müəyyənləşdir və təkrar et.
+
+            </p>
+
+            <button class="primary"
+                    data-open="mistakes">
+
+                Mistake Bank →
+
+            </button>
+
+        </article>
+
+        <article class="learning-card">
+
+            <div class="card-icon blue">📈</div>
+
+            <h3>Personal Study Plan</h3>
+
+            <p>
+
+                Nəticələrinə uyğun müəllim
+                tərəfindən təyin edilən
+                fərdi öyrənmə planı.
+
+            </p>
+
+            <button class="primary"
+                    data-open="homework">
+
+                Study Plan →
+
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- MISTAKE BANK -->
+
+<section class="page" id="mistakes">
+
+    <div class="section-hero pink-bg">
+
+        <h1>🎯 Mistake Bank</h1>
+
+        <p>
+
+            Səhvlərini təhlil et,
+            qaydanı öyrən və yenidən məşq et.
+
+        </p>
+
+    </div>
+
+    <div id="mistakeContent"
+         class="content-card">
+
+        <h3>Hələ nəticə yoxdur</h3>
+
+        <p>
+
+            Testləri tamamladıqdan sonra
+            səhv cavabların burada göstəriləcək.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROGRESS -->
+
+<section class="page" id="progress">
+
+    <div class="section-hero green-bg">
+
+        <h1>📊 My Learning Progress</h1>
+
+        <p>
+
+            Nəticələrini və inkişafını
+            mövzular üzrə izləyin.
+
+        </p>
+
+    </div>
+
+    <div id="progressContent"
+         class="content-card">
+
+    </div>
+
+</section>
+
+
+<!-- HOMEWORK -->
+
+<section class="page" id="homework">
+
+    <div class="section-hero purple-bg">
+
+        <h1>📋 Homework</h1>
+
+        <p>
+
+            Müəllimin təyin etdiyi
+            ev tapşırıqları və fərdi təkrar planı.
+
+        </p>
+
+    </div>
+
+    <div id="homeworkContent"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<!-- FEEDBACK -->
+
+<section class="page" id="feedback">
+
+    <div class="section-hero blue-bg">
+
+        <h1>💬 Teacher Feedback</h1>
+
+        <p>
+
+            Müəllimin rəyləri,
+            tövsiyələri və qiymətləndirmələri.
+
+        </p>
+
+    </div>
+
+    <div id="feedbackContent"
+         class="learning-grid">
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    Abituriyent Academy © 2026
+
+    <br>
+
+    Student Personal Space
+
+</footer>
+
+</main>
+
+</div>
+
+
+<script type="module" src="./abituriyent.js"></script>
+
+</body>
+</html>
