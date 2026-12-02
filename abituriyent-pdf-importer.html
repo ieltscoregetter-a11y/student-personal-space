@@ -396,7 +396,7 @@ async function renderPage(number) {
     const viewport =
         page.getViewport({
 
-            scale:2.5
+            scale:4
 
         });
 
@@ -550,7 +550,15 @@ $("extractButton").onclick = async () => {
             }
 
         );
+await worker.setParameters({
 
+    tessedit_pageseg_mode: "6",
+
+    preserve_interword_spaces: "1",
+
+    user_defined_dpi: "300"
+
+});
         const extracted = [];
 
         for (
