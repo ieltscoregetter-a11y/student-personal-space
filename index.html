@@ -4,16 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Student Personal Space</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     background: #f4f6fc;
     color: #17213e;
 }
@@ -24,9 +26,14 @@ body {
 }
 
 .left-panel {
-    width: 55%;
-    padding: 70px;
-    background: linear-gradient(145deg, #111c3d, #39348b, #7655d6);
+    width: 52%;
+    padding: 60px;
+    background: linear-gradient(
+        145deg,
+        #111c3d,
+        #39348b,
+        #7655d6
+    );
     color: white;
     display: flex;
     flex-direction: column;
@@ -34,20 +41,20 @@ body {
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 700;
-    margin-bottom: 45px;
+    margin-bottom: 35px;
 }
 
 .left-panel h1 {
-    font-size: 52px;
+    font-size: clamp(36px, 4vw, 52px);
     line-height: 1.2;
     margin: 0 0 20px;
 }
 
 .left-panel p {
-    font-size: 18px;
-    line-height: 1.7;
+    font-size: 17px;
+    line-height: 1.8;
     color: #e2e5ff;
 }
 
@@ -55,25 +62,54 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
-    margin-top: 30px;
+    margin-top: 25px;
 }
 
 .feature {
     padding: 22px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.18);
+    background: #ffffff13;
+    border: 1px solid #ffffff30;
     border-radius: 16px;
-    font-size: 16px;
 }
 
 .feature span {
     display: block;
-    font-size: 30px;
+    font-size: 28px;
     margin-bottom: 10px;
 }
 
+.teacher-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    margin-top: 30px;
+    background: #ffffff15;
+    border: 1px solid #ffffff30;
+    border-radius: 18px;
+}
+
+.teacher-profile img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.teacher-profile h3 {
+    margin: 0 0 7px;
+    font-size: 18px;
+}
+
+.teacher-profile p {
+    margin: 3px 0;
+    font-size: 13px;
+}
+
 .right-panel {
-    width: 45%;
+    width: 48%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -82,47 +118,91 @@ body {
 
 .login-card {
     width: 100%;
-    max-width: 440px;
+    max-width: 510px;
     background: white;
-    padding: 40px;
+    padding: 35px;
     border-radius: 24px;
-    box-shadow: 0 15px 60px rgba(25,35,80,0.10);
+    box-shadow: 0 15px 60px #19235015;
 }
 
 .login-card h2 {
     font-size: 30px;
-    margin-bottom: 8px;
+    margin: 0 0 10px;
 }
 
 .subtitle {
     color: #788198;
-    margin-bottom: 28px;
-    line-height: 1.5;
-}
-
-.role-selector {
-    display: flex;
-    background: #eef0f8;
-    padding: 5px;
-    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
     margin-bottom: 25px;
 }
 
-.role {
-    flex: 1;
-    border: none;
-    padding: 14px;
-    border-radius: 9px;
-    background: transparent;
+.programme-heading {
+    font-size: 12px;
+    font-weight: 700;
     color: #64708b;
-    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.role-selector {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 28px;
+}
+
+.role {
+    min-width: 0;
+    padding: 16px 6px;
+    border: 2px solid #e4e7ef;
+    border-radius: 12px;
+    background: #f8f9fd;
+    color: #53617d;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.role span {
+    display: block;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.role small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    margin-top: 5px;
 }
 
 .role.active {
-    background: white;
+    background: #eee9ff;
+    border-color: #7655d6;
     color: #6544ce;
-    box-shadow: 0 2px 8px #dce0ee;
+}
+
+#abituriyent.active {
+    background: #e0f3ea;
+    border-color: #20796c;
+    color: #20796c;
+}
+
+.programme-info {
+    padding: 15px;
+    background: #eee9ff;
+    color: #6544ce;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 23px;
+}
+
+.programme-info.green {
+    background: #e0f3ea;
+    color: #20796c;
 }
 
 label {
@@ -138,8 +218,8 @@ input {
     margin-bottom: 20px;
     border: 1px solid #dce0ec;
     border-radius: 10px;
-    outline: none;
     font-size: 15px;
+    outline: none;
 }
 
 input:focus {
@@ -149,7 +229,11 @@ input:focus {
 .login-button {
     width: 100%;
     padding: 16px;
-    background: linear-gradient(120deg, #6352cf, #8546d9);
+    background: linear-gradient(
+        120deg,
+        #6352cf,
+        #8546d9
+    );
     border: none;
     border-radius: 12px;
     color: white;
@@ -158,17 +242,21 @@ input:focus {
     cursor: pointer;
 }
 
-.login-button:hover {
-    opacity: 0.9;
+.login-button.green {
+    background: linear-gradient(
+        120deg,
+        #15584f,
+        #299b86
+    );
 }
 
 button:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: not-allowed;
 }
 
 .extra-links {
-    margin-top: 22px;
+    margin-top: 20px;
     text-align: center;
     font-size: 14px;
     color: #788198;
@@ -179,24 +267,24 @@ button:disabled {
     background: transparent;
     color: #7655d6;
     font-weight: 600;
+    padding: 9px;
     cursor: pointer;
-    padding: 7px;
 }
 
 .footer {
-    margin-top: 30px;
+    margin-top: 25px;
     text-align: center;
-    font-size: 12px;
     color: #8991a5;
+    font-size: 12px;
 }
 
 #message {
     display: none;
     padding: 14px;
     margin-top: 15px;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .success {
@@ -209,21 +297,19 @@ button:disabled {
     color: #a34518;
 }
 
-#nameBox {
-    display: none;
-}
-
+#nameBox,
 #backToLogin {
     display: none;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
 
     .container {
         flex-direction: column;
     }
 
-    .left-panel, .right-panel {
+    .left-panel,
+    .right-panel {
         width: 100%;
     }
 
@@ -231,18 +317,32 @@ button:disabled {
         padding: 35px 25px;
     }
 
-    .left-panel h1 {
-        font-size: 36px;
+    .right-panel {
+        padding: 25px 15px;
     }
 
     .login-card {
         padding: 25px;
     }
 
+}
+
+@media (max-width: 450px) {
+
+    .login-card {
+        padding: 20px;
+    }
+
+    .role {
+        font-size: 11px;
+    }
+
     .features {
         gap: 10px;
     }
+
 }
+
 </style>
 </head>
 
@@ -250,182 +350,241 @@ button:disabled {
 
 <div class="container">
 
-    <section class="left-panel">
+<section class="left-panel">
 
-        <div class="logo">
-            🎓 STUDENT PERSONAL SPACE
+    <div class="logo">
+        🎓 STUDENT PERSONAL SPACE
+    </div>
+
+    <h1>
+        Your learning.<br>
+        Your space.<br>
+        Your future.
+    </h1>
+
+    <p>
+        A personalised learning environment for IELTS,
+        Academic English and DİM examination preparation.
+    </p>
+
+    <div class="features">
+
+        <div class="feature">
+            <span>🎓</span>
+            IELTS & EAP
         </div>
 
-        <h1>Your learning.<br>Your space.<br>Your future.</h1>
-
-        <p>
-            A personalised learning environment designed
-            to help you build confidence, develop your
-            English skills and achieve your academic goals.
-        </p>
-
-        <div class="features">
-
-            <div class="feature">
-                <span>📊</span>
-                Track Your Progress
-            </div>
-
-            <div class="feature">
-                <span>📝</span>
-                Interactive Tests
-            </div>
-
-            <div class="feature">
-                <span>📚</span>
-                Digital Library
-            </div>
-
-            <div class="feature">
-                <span>🎧</span>
-                Listening Lab
-            </div>
-
-            <div class="feature">
-                <span>📖</span>
-                Personalised Lessons
-            </div>
-
-            <div class="feature">
-                <span>🎯</span>
-                Learning Goals
-            </div>
-
+        <div class="feature">
+            <span>📘</span>
+            Abituriyent Academy
         </div>
 
-    </section>
+        <div class="feature">
+            <span>📝</span>
+            Interactive Tests
+        </div>
 
-    <section class="right-panel">
+        <div class="feature">
+            <span>⏱️</span>
+            Mock Examinations
+        </div>
 
-        <div class="login-card">
+        <div class="feature">
+            <span>📚</span>
+            Personalised Lessons
+        </div>
 
-            <h2 id="heading">Welcome back!</h2>
+        <div class="feature">
+            <span>📊</span>
+            Track Your Progress
+        </div>
 
-            <p class="subtitle" id="subtitle">
-                Sign in to your personal learning space.
+    </div>
+
+    <div class="teacher-profile">
+
+        <img src="./teacher.jpg"
+             alt="English Language Teacher">
+
+        <div>
+
+            <h3>
+                Teacher: Elnur Nazaraliyev
+            </h3>
+
+            <p>English Language Teacher</p>
+
+            <p>
+                IELTS · EAP · DİM Preparation
             </p>
 
-            <div class="role-selector">
+        </div>
 
-                <button type="button"
-                    class="role active"
-                    id="student">
-                    🎓 Student
-                </button>
+    </div>
 
-                <button type="button"
-                    class="role"
-                    id="teacher">
-                    👨‍🏫 Teacher
-                </button>
+</section>
 
-            </div>
 
-            <form id="loginForm">
+<section class="right-panel">
 
-                <div id="nameBox">
+<div class="login-card">
 
-                    <label for="fullName">Full Name</label>
+    <h2 id="heading">Welcome back!</h2>
 
-                    <input type="text"
-                        id="fullName"
-                        maxlength="60"
-                        placeholder="Enter your full name"
-                        autocomplete="name">
+    <p class="subtitle" id="subtitle">
+        Choose your learning programme and sign in.
+    </p>
 
-                </div>
+    <div class="programme-heading">
+        CHOOSE YOUR PROGRAMME
+    </div>
 
-<div id="programmeBox" style="display:none; margin-bottom:20px;">
+    <div class="role-selector">
 
-    <label for="programme">
-        Choose Your Learning Programme
-    </label>
+        <button type="button"
+                class="role active"
+                id="student">
 
-    <select id="programme"
-            style="width:100%;
-                   padding:15px;
-                   border:1px solid #dce0ec;
-                   border-radius:10px;
-                   background:white;
-                   font-size:15px;">
+            <span>🎓</span>
 
-        <option value="ielts-eap">
             IELTS & EAP
-        </option>
 
-        <option value="abituriyent">
-            Abituriyent Academy – DİM
-        </option>
+            <small>Student</small>
 
-    </select>
+        </button>
 
-</div>
+        <button type="button"
+                class="role"
+                id="abituriyent">
 
-                <label for="email">Email address</label>
+            <span>📘</span>
 
-                <input type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    autocomplete="email"
-                    required>
+            Abituriyent
 
-                <label for="password">Password</label>
+            <small>DİM Preparation</small>
 
-                <input type="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required>
+        </button>
 
-                <button class="login-button"
-                    id="submitButton"
-                    type="submit"
-                    disabled>
-                    Connecting...
-                </button>
+        <button type="button"
+                class="role"
+                id="teacher">
 
-            </form>
+            <span>👨‍🏫</span>
 
-            <div id="message" role="status"></div>
+            Teacher
 
-            <div class="extra-links">
+            <small>Admin Portal</small>
 
-                <button type="button" id="forgotPassword">
-                    Forgot password?
-                </button>
+        </button>
 
-                <div id="registrationLink">
+    </div>
 
-                    New student?
+    <div id="programmeInfo"
+         class="programme-info">
 
-                    <button type="button" id="registerButton">
-                        Create an account
-                    </button>
+        IELTS and English for Academic Purposes.
 
-                </div>
+    </div>
 
-                <button type="button" id="backToLogin">
-                    Back to Sign In
-                </button>
 
-            </div>
+    <form id="loginForm">
 
-            <div class="footer">
-                Student Personal Space © 2026
-                <br><br>
-                Learn. Practise. Progress. Achieve.
-            </div>
+        <div id="nameBox">
+
+            <label for="fullName">
+                Full Name
+            </label>
+
+            <input type="text"
+                   id="fullName"
+                   maxlength="60"
+                   autocomplete="name"
+                   placeholder="Enter your full name">
 
         </div>
 
-    </section>
+        <label for="email">
+            Email address
+        </label>
+
+        <input type="email"
+               id="email"
+               placeholder="Enter your email"
+               autocomplete="email"
+               required>
+
+        <label for="password">
+            Password
+        </label>
+
+        <input type="password"
+               id="password"
+               placeholder="Enter your password"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit"
+                id="submitButton"
+                class="login-button"
+                disabled>
+
+            Connecting...
+
+        </button>
+
+    </form>
+
+
+    <div id="message" role="status"></div>
+
+
+    <div class="extra-links">
+
+        <button type="button"
+                id="forgotPassword">
+
+            Forgot password?
+
+        </button>
+
+        <div id="registrationLink">
+
+            New student?
+
+            <button type="button"
+                    id="registerButton">
+
+                Create an account
+
+            </button>
+
+        </div>
+
+        <button type="button"
+                id="backToLogin">
+
+            Back to Sign In
+
+        </button>
+
+    </div>
+
+    <div class="footer">
+
+        Student Personal Space © 2026
+
+        <br><br>
+
+        Learn. Practise. Progress. Achieve.
+
+    </div>
 
 </div>
+
+</section>
+
+</div>
+
 
 <script type="module">
 
@@ -448,44 +607,53 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 
-const teacherUID = "KeJvbOCSSMf3XuzNh2gs4uNnGUR2";
+const teacherUID =
+    "KeJvbOCSSMf3XuzNh2gs4uNnGUR2";
+
+const $ = id => document.getElementById(id);
 
 let selectedRole = "student";
+
 let registerMode = false;
+
 let busy = false;
 
-const form = document.getElementById("loginForm");
+const emailInput = $("email");
 
-const emailInput = document.getElementById("email");
+const passwordInput = $("password");
 
-const passwordInput = document.getElementById("password");
+const nameInput = $("fullName");
 
-const nameInput = document.getElementById("fullName");
+const submitButton = $("submitButton");
 
-const submitButton = document.getElementById("submitButton");
 
-const nameBox = document.getElementById("nameBox");
-
+// ======================================
+// MESSAGES
+// ======================================
 
 function showMessage(text, success = false) {
 
-    const message = document.getElementById("message");
+    const message = $("message");
 
     message.style.display = "block";
 
-    message.className = success ? "success" : "error";
+    message.className =
+        success ? "success" : "error";
 
     message.textContent = text;
 
 }
 
-
 function clearMessage() {
 
-    document.getElementById("message").style.display = "none";
+    $("message").style.display = "none";
 
 }
 
+
+// ======================================
+// SELECT LEARNING PROGRAMME
+// ======================================
 
 function selectRole(role) {
 
@@ -495,98 +663,154 @@ function selectRole(role) {
 
     registerMode = false;
 
-    document.getElementById("student")
-        .classList.toggle("active", role === "student");
+    ["student", "abituriyent", "teacher"]
 
-    document.getElementById("teacher")
-        .classList.toggle("active", role === "teacher");
+        .forEach(id => {
 
-    document.getElementById("heading").textContent =
-        role === "teacher"
-        ? "Teacher Portal"
-        : "Welcome back!";
+            $(id).classList.toggle(
+                "active",
+                id === role
+            );
 
-    document.getElementById("subtitle").textContent =
-        role === "teacher"
-        ? "Manage students, lessons and learning resources."
-        : "Sign in to your personal learning space.";
+        });
 
-    nameBox.style.display = "none";
+    $("programmeInfo").classList.toggle(
+        "green",
+        role === "abituriyent"
+    );
+
+    submitButton.classList.toggle(
+        "green",
+        role === "abituriyent"
+    );
+
+    if (role === "abituriyent") {
+
+        $("heading").textContent =
+            "Abituriyent Academy";
+
+        $("subtitle").textContent =
+            "Şəxsi tədris kabinetinizə daxil olun.";
+
+        $("programmeInfo").textContent =
+            "DİM English · Grammar · Reading · Listening · Vocabulary · Writing · Sınaq";
+
+    } else if (role === "teacher") {
+
+        $("heading").textContent =
+            "Teacher Portal";
+
+        $("subtitle").textContent =
+            "Manage students and learning programmes.";
+
+        $("programmeInfo").textContent =
+            "Teacher Administration Centre";
+
+    } else {
+
+        $("heading").textContent =
+            "Welcome back!";
+
+        $("subtitle").textContent =
+            "Sign in to your personal learning space.";
+
+        $("programmeInfo").textContent =
+            "IELTS and English for Academic Purposes.";
+
+    }
+
+    $("nameBox").style.display = "none";
 
     nameInput.required = false;
 
-    passwordInput.autocomplete = "current-password";
+    passwordInput.autocomplete =
+        "current-password";
 
     passwordInput.minLength = 0;
 
     submitButton.textContent = "Sign In";
 
-    document.getElementById("registrationLink")
-        .style.display =
-        role === "student" ? "block" : "none";
+    $("registrationLink").style.display =
 
-    document.getElementById("backToLogin")
-        .style.display = "none";
+        role === "teacher" ? "none" : "block";
+
+    $("backToLogin").style.display = "none";
 
     clearMessage();
 
 }
 
 
+// ======================================
+// REGISTRATION MODE
+// ======================================
+
 function openRegistration() {
 
-    if (busy) return;
+    if (busy || selectedRole === "teacher") {
 
-    selectRole("student");
+        return;
+
+    }
 
     registerMode = true;
 
-    document.getElementById("heading").textContent =
-        "Create your account";
+    $("heading").textContent =
 
-    document.getElementById("subtitle").textContent =
-        "Join your personal learning space. Your teacher will approve your account.";
+        selectedRole === "abituriyent"
 
-    nameBox.style.display = "block";
-document.getElementById("programmeBox")
-    .style.display = "block";
+            ? "Abituriyent Registration"
+
+            : "Create your account";
+
+    $("subtitle").textContent =
+
+        "Create an account and wait for teacher approval.";
+
+    $("nameBox").style.display = "block";
+
     nameInput.required = true;
 
-    passwordInput.autocomplete = "new-password";
+    passwordInput.autocomplete =
+        "new-password";
 
     passwordInput.minLength = 8;
 
-    submitButton.textContent = "Create Account";
+    submitButton.textContent =
+        "Create Account";
 
-    document.getElementById("registrationLink")
-        .style.display = "none";
+    $("registrationLink").style.display =
+        "none";
 
-    document.getElementById("backToLogin")
-        .style.display = "inline-block";
+    $("backToLogin").style.display =
+        "inline-block";
+
+    clearMessage();
 
 }
 
 
-document.getElementById("student").onclick =
+$("student").onclick =
     () => selectRole("student");
 
+$("abituriyent").onclick =
+    () => selectRole("abituriyent");
 
-document.getElementById("teacher").onclick =
+$("teacher").onclick =
     () => selectRole("teacher");
 
-
-document.getElementById("registerButton").onclick =
+$("registerButton").onclick =
     openRegistration;
 
+$("backToLogin").onclick =
+    () => selectRole(selectedRole);
 
-document.getElementById("backToLogin").onclick =
-    () => selectRole("student");
 
-
+// ======================================
 // PASSWORD RESET
+// ======================================
 
-document.getElementById("forgotPassword")
-    .onclick = async function() {
+$("forgotPassword").onclick = async () => {
 
     if (busy) return;
 
@@ -594,7 +818,9 @@ document.getElementById("forgotPassword")
 
     if (!email || !emailInput.checkValidity()) {
 
-        showMessage("Please enter your email address first.");
+        showMessage(
+            "Please enter your email address."
+        );
 
         return;
 
@@ -605,14 +831,19 @@ document.getElementById("forgotPassword")
         await sendPasswordResetEmail(auth, email);
 
         showMessage(
+
             "If an account exists, a password reset email will be sent.",
+
             true
+
         );
 
-    } catch (error) {
+    } catch {
 
         showMessage(
-            "Unable to send the reset email. Please try again."
+
+            "Unable to send password reset email."
+
         );
 
     }
@@ -620,7 +851,9 @@ document.getElementById("forgotPassword")
 };
 
 
+// ======================================
 // CREATE STUDENT PROFILE
+// ======================================
 
 async function createStudentProfile(user, name) {
 
@@ -637,7 +870,7 @@ async function createStudentProfile(user, name) {
             email: user.email,
 
             role: "student",
-requestedProgramme: document.getElementById("programme").value,
+
             status: "pending",
 
             createdAt: serverTimestamp()
@@ -649,366 +882,449 @@ requestedProgramme: document.getElementById("programme").value,
 }
 
 
+// ======================================
 // LOGIN AND REGISTRATION
+// ======================================
 
-form.addEventListener("submit", async function(event) {
+$("loginForm").addEventListener(
 
-    event.preventDefault();
+    "submit",
 
-    if (busy) return;
+    async event => {
 
-    clearMessage();
+        event.preventDefault();
 
-    const email = emailInput.value.trim();
+        if (busy) return;
 
-    const password = passwordInput.value;
+        clearMessage();
 
-    busy = true;
+        const email = emailInput.value.trim();
 
-    submitButton.disabled = true;
+        const password = passwordInput.value;
 
-    submitButton.textContent = "Please wait...";
+        const requestedRole = selectedRole;
 
-    try {
+        busy = true;
 
-        // STUDENT REGISTRATION
+        submitButton.disabled = true;
 
-        if (registerMode) {
+        submitButton.textContent = "Please wait...";
 
-            const name = nameInput.value.trim();
+        try {
 
-            if (!name || password.length < 8) {
+
+            // STUDENT REGISTRATION
+
+            if (registerMode) {
+
+                if (requestedRole === "teacher") {
+
+                    showMessage("Invalid account type.");
+
+                    return;
+
+                }
+
+                const name = nameInput.value.trim();
+
+                if (!name || password.length < 8) {
+
+                    showMessage(
+
+                        "Enter your name and a password of at least 8 characters."
+
+                    );
+
+                    return;
+
+                }
+
+                const credential =
+
+                    await createUserWithEmailAndPassword(
+
+                        auth,
+
+                        email,
+
+                        password
+
+                    );
+
+                await createStudentProfile(
+
+                    credential.user,
+
+                    name
+
+                );
+
+                await sendEmailVerification(
+
+                    credential.user
+
+                );
+
+                await signOut(auth);
+
+                busy = false;
+
+                selectRole(requestedRole);
 
                 showMessage(
-                    "Please enter your name and a password of at least 8 characters."
+
+                    "Account created! Verify your email and wait for your teacher to approve your account and assign your learning programme.",
+
+                    true
+
                 );
 
                 return;
 
             }
 
+
+            // SIGN IN
+
             const credential =
-                await createUserWithEmailAndPassword(
+
+                await signInWithEmailAndPassword(
+
                     auth,
+
                     email,
+
                     password
+
                 );
 
-            await createStudentProfile(
-                credential.user,
-                name
+            const user = credential.user;
+
+            await reload(user);
+
+            await user.getIdToken(true);
+
+            const snapshot = await getDoc(
+
+                doc(db, "users", user.uid)
+
             );
 
-            await sendEmailVerification(
-                credential.user
-            );
-
-            await signOut(auth);
-
-            busy = false;
-
-            selectRole("student");
-
-            showMessage(
-                "Account created successfully! Please verify your email and wait for your teacher's approval.",
-                true
-            );
-
-            return;
-
-        }
-
-
-        // SIGN IN
-
-        const credential =
-            await signInWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-
-        const user = credential.user;
-
-        await reload(user);
-
-        await user.getIdToken(true);
-
-        const userRef = doc(db, "users", user.uid);
-
-        const userDoc = await getDoc(userRef);
-
-        if (!userDoc.exists()) {
-
-            await signOut(auth);
-
-            showMessage(
-                "Your account profile is incomplete. Contact your teacher."
-            );
-
-            return;
-
-        }
-
-        const profile = userDoc.data();
-
-
-        // TEACHER LOGIN
-
-        if (selectedRole === "teacher") {
-
-            if (
-
-                user.uid === teacherUID &&
-
-                profile.role === "teacher" &&
-
-                profile.status === "active"
-
-            ) {
-
-                showMessage(
-                    "Login successful. Opening Teacher Portal...",
-                    true
-                );
-
-                if (profile.programme === "abituriyent") {
-
-    window.location.replace("abituriyent.html");
-
-} else {
-
-    window.location.replace("student.html");
-
-}
-
-            } else {
+            if (!snapshot.exists()) {
 
                 await signOut(auth);
 
                 showMessage(
-                    "You do not have teacher access."
+
+                    "Your account profile is incomplete. Contact your teacher."
+
                 );
+
+                return;
 
             }
 
-            return;
-
-        }
+            const profile = snapshot.data();
 
 
-        // STUDENT LOGIN
+            // TEACHER ACCESS
 
-        if (profile.role !== "student") {
+            if (requestedRole === "teacher") {
 
-            await signOut(auth);
+                if (
 
-            showMessage(
-                "Please select the correct account type."
-            );
+                    user.uid === teacherUID &&
 
-            return;
+                    profile.role === "teacher" &&
 
-        }
+                    profile.status === "active"
 
+                ) {
 
-        // EMAIL VERIFICATION
+                    window.location.replace(
 
-        if (!user.emailVerified) {
+                        "./teacher.html"
 
-            try {
+                    );
 
-                await sendEmailVerification(user);
+                } else {
 
-                showMessage(
-                    "Please verify your email address. A new verification email has been sent."
-                );
+                    await signOut(auth);
 
-            } catch {
+                    showMessage(
 
-                showMessage(
-                    "Please check your inbox or spam folder for the verification email."
-                );
+                        "You do not have teacher access."
+
+                    );
+
+                }
+
+                return;
 
             }
 
-            await signOut(auth);
 
-            return;
+            // STUDENT ACCESS
 
-        }
+            if (profile.role !== "student") {
+
+                await signOut(auth);
+
+                showMessage(
+
+                    "Please select the correct account type."
+
+                );
+
+                return;
+
+            }
 
 
-        // TEACHER APPROVAL
+            // EMAIL VERIFICATION
 
-        if (profile.status === "pending") {
+            if (!user.emailVerified) {
+
+                try {
+
+                    await sendEmailVerification(user);
+
+                    showMessage(
+
+                        "Please verify your email. A verification email has been sent."
+
+                    );
+
+                } catch {
+
+                    showMessage(
+
+                        "Please check your inbox or spam folder."
+
+                    );
+
+                }
+
+                await signOut(auth);
+
+                return;
+
+            }
+
+
+            // TEACHER APPROVAL
+
+            if (profile.status === "pending") {
+
+                await signOut(auth);
+
+                showMessage(
+
+                    "Your account is waiting for teacher approval."
+
+                );
+
+                return;
+
+            }
+
+
+            if (profile.status !== "active") {
+
+                await signOut(auth);
+
+                showMessage(
+
+                    "Your account is not active."
+
+                );
+
+                return;
+
+            }
+
+
+            // PROGRAMME VERIFICATION
+
+            const programme =
+
+                profile.programme || "ielts-eap";
+
+
+            if (
+
+                requestedRole === "abituriyent" &&
+
+                programme !== "abituriyent"
+
+            ) {
+
+                await signOut(auth);
+
+                showMessage(
+
+                    "Your teacher has not assigned you to Abituriyent Academy yet. Please contact your teacher."
+
+                );
+
+                return;
+
+            }
+
+
+            // ABITURIYENT PORTAL
+
+            if (programme === "abituriyent") {
+
+                showMessage(
+
+                    "Abituriyent Academy açılır...",
+
+                    true
+
+                );
+
+                window.location.replace(
+
+                    "./abituriyent.html"
+
+                );
+
+                return;
+
+            }
+
+
+            // IELTS & EAP PORTAL
+
+            if (programme === "ielts-eap") {
+
+                showMessage(
+
+                    "Opening your IELTS & EAP learning space...",
+
+                    true
+
+                );
+
+                window.location.replace(
+
+                    "./student.html"
+
+                );
+
+                return;
+
+            }
+
 
             await signOut(auth);
 
             showMessage(
-                "Your account is waiting for teacher approval."
+
+                "Your learning programme has not been configured."
+
             );
 
-            return;
 
-        }
+        } catch (error) {
 
+            console.error(error);
 
-        // SUSPENDED ACCOUNT
+            const messages = {
 
-        if (profile.status !== "active") {
+                "auth/email-already-in-use":
 
-            await signOut(auth);
+                    "This email is already registered.",
+
+                "auth/invalid-email":
+
+                    "Please enter a valid email address.",
+
+                "auth/invalid-credential":
+
+                    "Incorrect email or password.",
+
+                "auth/wrong-password":
+
+                    "Incorrect email or password.",
+
+                "auth/user-not-found":
+
+                    "Incorrect email or password.",
+
+                "auth/weak-password":
+
+                    "Please choose a stronger password.",
+
+                "auth/too-many-requests":
+
+                    "Too many attempts. Try again later.",
+
+                "auth/network-request-failed":
+
+                    "Please check your internet connection.",
+
+                "auth/user-disabled":
+
+                    "This account has been disabled.",
+
+                "auth/unauthorized-domain":
+
+                    "This website domain is not authorised.",
+
+                "permission-denied":
+
+                    "Database permission denied."
+
+            };
 
             showMessage(
-                "Your account is not active. Please contact your teacher."
+
+                messages[error.code] ||
+
+                "Unable to complete the request: " +
+
+                (error.code || error.message)
+
             );
 
-            return;
+            if (auth.currentUser) {
+
+                await signOut(auth).catch(() => {});
+
+            }
+
+        } finally {
+
+            busy = false;
+
+            submitButton.disabled = false;
+
+            submitButton.textContent =
+
+                registerMode
+
+                    ? "Create Account"
+
+                    : "Sign In";
+
+            passwordInput.value = "";
 
         }
-
-
-        // OPEN STUDENT PORTAL
-
-        showMessage(
-            "Login successful. Opening your learning space...",
-            true
-        );
-
-        window.location.replace("student.html");
-
-
-    } catch (error) {
-
-        const messages = {
-
-            "auth/email-already-in-use":
-                "This email is already registered. Please sign in.",
-
-            "auth/invalid-email":
-                "Please enter a valid email address.",
-
-            "auth/invalid-credential":
-                "Incorrect email or password.",
-
-            "auth/user-not-found":
-                "Incorrect email or password.",
-
-            "auth/wrong-password":
-                "Incorrect email or password.",
-
-            "auth/weak-password":
-                "Please choose a stronger password.",
-
-            "auth/too-many-requests":
-                "Too many attempts. Please try again later.",
-
-            "auth/network-request-failed":
-                "Please check your internet connection.",
-
-            "auth/user-disabled":
-                "This account has been disabled.",
-
-            "auth/unauthorized-domain":
-                "This website domain is not authorised in Firebase.",
-
-            "permission-denied":
-                "Database permission denied."
-
-        };
-
-        showMessage(
-
-            messages[error.code] ||
-
-            "Unable to complete the request. " +
-            (error.code || "Please try again.")
-
-        );
-
-        if (auth.currentUser) {
-
-            await signOut(auth).catch(() => {});
-
-        }
-
-    } finally {
-
-        busy = false;
-
-        submitButton.disabled = false;
-
-        submitButton.textContent =
-            registerMode ? "Create Account" : "Sign In";
-
-        passwordInput.value = "";
 
     }
 
-});
+);
 
 
-// ENABLE LOGIN WHEN FIREBASE IS LOADED
+// ENABLE LOGIN
 
 submitButton.disabled = false;
 
-submitButton.textContent = "Sign In";
+selectRole("student");
 
 </script>
 
-<style>
-.teacher-profile {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 22px;
-    margin-top: 30px;
-    border-radius: 18px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.25);
-}
-
-.teacher-profile img {
-    width: 95px;
-    height: 95px;
-    object-fit: cover;
-    object-position: center 25%;
-    border-radius: 50%;
-    border: 3px solid white;
-}
-
-.teacher-profile h3 {
-    margin: 0 0 8px;
-    font-size: 20px;
-    color: white;
-}
-
-.teacher-profile p {
-    margin: 4px 0;
-    font-size: 14px;
-    color: #e2e5ff;
-}
-</style>
-
-<script>
-const teacherProfile = document.createElement("div");
-
-teacherProfile.className = "teacher-profile";
-
-teacherProfile.innerHTML = `
-    <img src="./teacher.jpg"
-         alt="Teacher Elnur Nazaraliyev">
-
-    <div>
-        <h3>Teacher: Elnur Nazaraliyev</h3>
-        <p>English Language Teacher</p>
-        <p>IELTS & English for Academic Purposes</p>
-    </div>
-`;
-
-document.querySelector(".left-panel")
-    .appendChild(teacherProfile);
-</script>
 </body>
 </html>
