@@ -575,8 +575,8 @@ body:not([data-learning-page="dashboard"]):not([data-learning-page="vocabulary"]
     📚 Digital Library
 </button>
 
-<button onclick="showPage('listening',this)">
-    🎧 Listening Lab
+<button onclick="location.href='./listening.html'">
+    🎧 IELTS Listening
 </button>
 
 <button onclick="showPage('reading',this)">
@@ -758,7 +758,7 @@ body:not([data-learning-page="dashboard"]):not([data-learning-page="vocabulary"]
     AVAILABLE
 </span>
 
-<h3>Listening Lab</h3>
+<h3>IELTS Listening Academy</h3>
 
 <p>
     Develop listening comprehension
@@ -771,10 +771,9 @@ body:not([data-learning-page="dashboard"]):not([data-learning-page="vocabulary"]
     inkişaf etdirin.
 </p>
 
-<button class="hub-button"
-        onclick="go('listening')">
-    Explore Listening →
-</button>
+<a href="./listening.html" class="hub-button">
+    Start Listening Practice →
+</a>
 
 </article>
 
@@ -981,21 +980,6 @@ body:not([data-learning-page="dashboard"]):not([data-learning-page="vocabulary"]
 </div>
 
 <br>
-
-<div class="card listening">
-
-<h2>🎧 Listening Lab</h2>
-
-<p>
-    Improve your listening and comprehension skills.
-</p>
-
-<button class="primary"
-        onclick="go('listening')">
-    Explore Listening Activities
-</button>
-
-</div>
 
 </div>
 
@@ -1339,20 +1323,6 @@ Read an English text
 </div>
 
 </section>
-
-
-<!-- LISTENING -->
-
-<section id="listening" class="page">
-
-<h2>🎧 Listening Lab</h2>
-
-<div class="resource-grid"
-     id="listeningResources">
-</div>
-
-</section>
-
 
 <!-- READING -->
 
@@ -2142,41 +2112,6 @@ function addWord(){
 }
 
 
-/* LISTENING RESOURCES */
-
-document.getElementById('listeningResources')
-    .innerHTML=
-
-    ['A1','A2','B1','B2','C1'].map(level=>`
-
-        <div class="resource">
-
-            <div class="book-cover"
-                 style="background:#e6dfff">
-                🎧
-            </div>
-
-            <h3>${level} Listening</h3>
-
-            <p>
-                Audio lessons and comprehension
-                activities.
-            </p>
-
-            <a class="primary"
-               href="https://learnenglish.britishcouncil.org/skills/listening/${level.toLowerCase()}-listening"
-               target="_blank"
-               rel="noopener">
-
-                Start Listening
-
-            </a>
-
-        </div>
-
-    `).join('');
-
-
 /* CLASSIFY AI SPEAKING COACH */
 
 /*
@@ -2200,7 +2135,7 @@ function classifyLearningCards(){
 
         'AI Speaking Coach':'speakingPractice',
 
-        'Listening Lab':'listening',
+       'IELTS Listening Academy':'listening',
 
         'Reading Centre':'reading',
 
