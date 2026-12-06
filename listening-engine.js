@@ -1167,11 +1167,13 @@ export async function getListeningProgress() {
 
     const records = await getMyProgress();
 
-    return records.filter(record =>
+return records.filter(record =>
 
-        record.module === "listening"
+    record.module === "listening" ||
 
-    );
+    record.module === "listening-history"
+
+);
 
 }
 
