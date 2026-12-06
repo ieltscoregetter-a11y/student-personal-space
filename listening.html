@@ -1175,7 +1175,9 @@ footer {
 <script type="module">
 
 import { auth, db } from "./firebase-config.js";
-
+import {
+    initListeningApp
+} from "./listening-app.js";
 import {
 
     onAuthStateChanged
@@ -1341,7 +1343,7 @@ onAuthStateChanged(auth, async user => {
             ? "Teacher Preview"
 
             : "IELTS & EAP";
-
+await initListeningApp(isTeacher);
 
     } catch (error) {
 
