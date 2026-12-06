@@ -1,0 +1,1372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Analytics | Teacher Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --navy:#17263f;
+    --purple:#7052d5;
+    --green:#16835b;
+    --red:#c44555;
+    --muted:#748097;
+    --border:#e3e8f1;
+    --background:#f4f6fb;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:var(--background);
+    font-family:Inter,Arial,sans-serif;
+    color:#24334c;
+}
+
+button,input,select{font:inherit}
+
+button{cursor:pointer}
+
+header{
+    background:var(--navy);
+    color:white;
+    padding:22px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+header h2{margin:0 0 5px}
+
+header p{
+    margin:0;
+    color:#bac6de;
+    font-size:13px;
+}
+
+.back{
+    text-decoration:none;
+    color:white;
+    background:#ffffff16;
+    border:1px solid #ffffff30;
+    padding:12px 18px;
+    border-radius:10px;
+}
+
+.hero{
+    padding:35px;
+    color:white;
+    background:linear-gradient(120deg,#17263f,#7052d5);
+}
+
+.hero h1{margin:0 0 10px}
+
+.hero p{
+    color:#e4e0f8;
+    line-height:1.7;
+}
+
+.container{
+    max-width:1450px;
+    margin:auto;
+    padding:25px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:24px;
+}
+
+.stat{
+    padding:23px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:white;
+}
+
+.stat strong{
+    display:block;
+    font-size:32px;
+    margin:10px 0;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    background:white;
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    margin-bottom:22px;
+}
+
+input,select{
+    padding:12px;
+    border:1px solid #dbe0e9;
+    border-radius:9px;
+    min-width:150px;
+}
+
+input{flex:1}
+
+.btn{
+    border:0;
+    padding:12px 17px;
+    border-radius:10px;
+    background:var(--purple);
+    color:white;
+    font-weight:600;
+}
+
+.btn:disabled{opacity:.5}
+
+.layout{
+    display:grid;
+    grid-template-columns:320px minmax(0,1fr);
+    gap:20px;
+}
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:22px;
+    min-width:0;
+}
+
+.student-card{
+    display:block;
+    width:100%;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px;
+    text-align:left;
+    margin-bottom:10px;
+    color:inherit;
+}
+
+.student-card:hover,
+.student-card.selected{
+    border-color:var(--purple);
+    background:#f3efff;
+}
+
+.student-name{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:7px;
+    overflow-wrap:anywhere;
+}
+
+.student-programme{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.activity{
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px;
+    margin:20px 0;
+    overflow-wrap:anywhere;
+}
+
+.activity h3{margin-top:0}
+
+.progress-track{
+    height:8px;
+    background:#eceaf3;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.progress-fill{
+    height:100%;
+    background:var(--purple);
+}
+
+.metric-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:16px 0;
+}
+
+.metric{
+    background:#f5f6fa;
+    padding:16px 10px;
+    border-radius:11px;
+    text-align:center;
+}
+
+.metric strong{
+    display:block;
+    font-size:25px;
+    margin-bottom:7px;
+}
+
+.metric span{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.green{color:var(--green)}
+.red{color:var(--red)}
+.purple{color:var(--purple)}
+
+.status{
+    font-size:11px;
+    display:inline-block;
+    padding:6px 10px;
+    background:#eee9ff;
+    color:#573bb5;
+    border-radius:7px;
+    margin-bottom:8px;
+}
+
+.status.complete{
+    background:#e0f5e9;
+    color:var(--green);
+}
+
+details{
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-top:12px;
+    padding:15px;
+}
+
+summary{
+    font-weight:600;
+    cursor:pointer;
+}
+
+.answer-item{
+    border-top:1px solid var(--border);
+    padding:15px 0;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.answer-item p{
+    margin:6px 0;
+    white-space:pre-wrap;
+}
+
+.word{
+    display:inline-block;
+    padding:7px 10px;
+    background:#fff0f0;
+    color:#a43a48;
+    border-radius:7px;
+    margin:5px;
+    font-size:13px;
+}
+
+.empty{
+    padding:30px 10px;
+    color:var(--muted);
+    text-align:center;
+    line-height:1.8;
+}
+
+.error{
+    background:#fce5e7;
+    color:#a43a48;
+    padding:15px;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+[hidden]{display:none!important}
+
+@media(max-width:850px){
+    .layout{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .container{padding:14px}
+    .panel{padding:16px}
+}
+
+@media(max-width:500px){
+    .metric strong{font-size:20px}
+    .hero{padding:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>Student Personal Space</h2>
+        <p>Teacher Analytics Centre</p>
+    </div>
+
+    <a class="back" href="./teacher.html">
+        ← Teacher Dashboard
+    </a>
+</header>
+
+<section class="hero">
+    <h1>Student Learning Analytics</h1>
+
+    <p>
+        Monitor student progress, vocabulary development,
+        quiz performance and learning activities.
+    </p>
+
+    <strong>Teacher: Elnur Nazaraliyev</strong>
+</section>
+
+<div class="container">
+
+    <div id="accessMessage" class="panel">
+        Verifying teacher access...
+    </div>
+
+    <div id="analyticsApp" hidden>
+
+        <div class="stats">
+
+            <div class="stat">
+                <span class="muted">Active Students</span>
+                <strong id="totalStudents">0</strong>
+            </div>
+
+            <div class="stat">
+                <span class="muted">Active Today</span>
+                <strong class="green" id="activeToday">0</strong>
+            </div>
+
+            <div class="stat">
+                <span class="muted">Latest Completed Quizzes</span>
+                <strong class="purple" id="completedQuizzes">0</strong>
+            </div>
+
+            <div class="stat">
+                <span class="muted">Average Quiz Score</span>
+                <strong id="averageScore">—</strong>
+            </div>
+
+        </div>
+
+        <div class="toolbar">
+
+            <input id="searchStudent"
+                   placeholder="Search student name...">
+
+            <select id="programmeFilter">
+                <option value="all">All Programmes</option>
+                <option value="ielts-eap">IELTS & EAP</option>
+                <option value="abituriyent">Abituriyent Academy</option>
+            </select>
+
+            <button id="refreshButton" class="btn">
+                Refresh Data
+            </button>
+
+        </div>
+
+        <p id="lastRefresh" class="muted"></p>
+
+        <div class="layout">
+
+            <aside class="panel">
+                <h2>Students</h2>
+                <div id="studentList"></div>
+            </aside>
+
+            <main class="panel" id="studentReport">
+
+                <div class="empty">
+                    Select a student to view their
+                    learning progress and results.
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import { vocabularyUnits } from "./vocabulary-data.js";
+
+import {
+    getStudentProgress
+} from "./progress-manager.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    collection,
+    getDocs,
+    getDoc,
+    doc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const TEACHER_UID = "KeJvbOCSSMf3XuzNh2gs4uNnGUR2";
+
+const $ = id => document.getElementById(id);
+
+let students = [];
+
+let reports = new Map();
+
+let selectedStudent = null;
+
+let loadErrors = 0;
+
+function escapeHTML(value = "") {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
+
+function number(value) {
+
+    const n = Number(value);
+
+    return Number.isFinite(n)
+        ? Math.max(0,n)
+        : 0;
+}
+
+function programmeName(programme) {
+
+    return programme === "abituriyent"
+        ? "Abituriyent Academy"
+        : "IELTS & EAP";
+}
+
+function timeValue(value) {
+
+    return value?.toMillis?.() || 0;
+}
+
+function formatDate(value) {
+
+    const ms = timeValue(value);
+
+    return ms
+        ? new Date(ms).toLocaleString("en-GB")
+        : "No recorded activity";
+}
+
+function latestActivity(records) {
+
+    return [...records].sort(
+        (a,b) =>
+            timeValue(b.updatedAt) -
+            timeValue(a.updatedAt)
+    )[0];
+}
+
+function getVocabularyUnit(record) {
+
+    return vocabularyUnits.find(unit =>
+
+        record.activityId ===
+        encodeURIComponent(
+            "vocabulary__" + unit.id
+        )
+
+    );
+}
+
+function quizStats(record) {
+
+    const unit = getVocabularyUnit(record);
+
+    const state = record.state || {};
+
+    if (!unit) return null;
+
+    const answers = state.quizAnswers || {};
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    unit.quiz.forEach((question,index) => {
+
+        const answer = answers[index];
+
+        if (
+            !Number.isInteger(answer) ||
+            answer < 0 ||
+            answer >= question.options.length
+        ) {
+
+            unanswered++;
+
+        } else if (
+            answer === question.answer
+        ) {
+
+            correct++;
+
+        } else {
+
+            incorrect++;
+
+        }
+
+    });
+
+    const total = unit.quiz.length;
+
+    return {
+
+        correct,
+        incorrect,
+        unanswered,
+        total,
+
+        submitted:
+            state.quizSubmitted === true &&
+            unanswered === 0,
+
+        score:
+            total
+            ? Math.round(correct / total * 100)
+            : 0
+
+    };
+
+}
+
+onAuthStateChanged(auth, async user => {
+
+    $("analyticsApp").hidden = true;
+
+    $("accessMessage").hidden = false;
+
+    students = [];
+
+    reports.clear();
+
+    selectedStudent = null;
+
+    if (!user || user.uid !== TEACHER_UID) {
+
+        $("accessMessage").textContent =
+            "Teacher access required.";
+
+        return;
+    }
+
+    try {
+
+        const profile = await getDoc(
+            doc(db,"users",user.uid)
+        );
+
+        if (
+            !profile.exists() ||
+            profile.data().role !== "teacher" ||
+            profile.data().status !== "active"
+        ) {
+
+            throw new Error("Teacher access denied.");
+
+        }
+
+        $("accessMessage").hidden = true;
+
+        $("analyticsApp").hidden = false;
+
+        await loadAnalytics();
+
+    } catch(error) {
+
+        $("analyticsApp").hidden = true;
+
+        $("accessMessage").hidden = false;
+
+        $("accessMessage").textContent =
+            error.message;
+
+    }
+
+});
+
+async function loadAnalytics() {
+
+    const uid = auth.currentUser?.uid;
+
+    if (uid !== TEACHER_UID) return;
+
+    $("refreshButton").disabled = true;
+
+    $("lastRefresh").textContent =
+        "Loading student records...";
+
+    try {
+
+        const snapshot = await getDocs(
+            collection(db,"users")
+        );
+
+        const nextStudents = snapshot.docs
+
+            .map(item => ({
+                ...item.data(),
+                id:item.id
+            }))
+
+            .filter(item =>
+                item.role === "student" &&
+                item.status === "active"
+            )
+
+            .sort((a,b) =>
+                String(a.name || "")
+                    .localeCompare(
+                        String(b.name || "")
+                    )
+            );
+
+        const nextReports = new Map();
+
+        loadErrors = 0;
+
+        for (const student of nextStudents) {
+
+            try {
+
+                const records =
+                    await getStudentProgress(student.id);
+
+                nextReports.set(
+                    student.id,
+                    records
+                );
+
+            } catch(error) {
+
+                loadErrors++;
+
+                console.error(
+                    "Student progress error:",
+                    student.id,
+                    error
+                );
+
+                nextReports.set(student.id,null);
+
+            }
+
+        }
+
+        if (auth.currentUser?.uid !== uid) return;
+
+        students = nextStudents;
+
+        reports = nextReports;
+
+        renderSummary();
+
+        renderStudents();
+
+        renderSelectedStudent();
+
+        $("lastRefresh").textContent =
+
+            "Last refreshed: " +
+
+            new Date().toLocaleString("en-GB") +
+
+            (loadErrors
+                ? ` · ${loadErrors} student records could not be loaded.`
+                : "");
+
+    } catch(error) {
+
+        $("lastRefresh").textContent =
+            "Unable to load analytics: " +
+            error.message;
+
+    } finally {
+
+        $("refreshButton").disabled = false;
+
+    }
+
+}
+
+function renderSummary() {
+
+    const today = new Date();
+
+    today.setHours(0,0,0,0);
+
+    let active = 0;
+
+    const scores = [];
+
+    students.forEach(student => {
+
+        const records =
+            reports.get(student.id) || [];
+
+        if (records.some(record =>
+
+            timeValue(record.updatedAt) >=
+            today.getTime()
+
+        )) {
+
+            active++;
+
+        }
+
+        records.forEach(record => {
+
+            if (
+                record.module !== "vocabulary"
+            ) return;
+
+            const stats = quizStats(record);
+
+            if (stats?.submitted) {
+
+                scores.push(stats.score);
+
+            }
+
+        });
+
+    });
+
+    $("totalStudents").textContent =
+        students.length;
+
+    $("activeToday").textContent =
+        active;
+
+    $("completedQuizzes").textContent =
+        scores.length;
+
+    $("averageScore").textContent =
+        scores.length
+
+        ? Math.round(
+            scores.reduce((a,b) => a+b,0) /
+            scores.length
+        ) + "%"
+
+        : "—";
+
+}
+
+function renderStudents() {
+
+    const search = $("searchStudent")
+        .value.trim().toLowerCase();
+
+    const programme =
+        $("programmeFilter").value;
+
+    const filtered = students.filter(student => {
+
+        const name = String(
+            student.name || student.email || ""
+        ).toLowerCase();
+
+        return name.includes(search) && (
+
+            programme === "all" ||
+
+            (student.programme || "ielts-eap")
+                === programme
+
+        );
+
+    });
+
+    $("studentList").innerHTML = filtered.map(
+        (student,index) => {
+
+            const records =
+                reports.get(student.id);
+
+            const latest =
+                latestActivity(records || []);
+
+            return `
+
+                <button
+
+                    class="student-card
+                    ${selectedStudent === student.id
+                        ? "selected" : ""}"
+
+                    data-student-index="${index}">
+
+                    <div class="student-name">
+                        ${escapeHTML(
+                            student.name ||
+                            student.email ||
+                            "Student"
+                        )}
+                    </div>
+
+                    <div class="student-programme">
+                        ${programmeName(student.programme)}
+                    </div>
+
+                    <p class="muted">
+                        ${records === null
+                            ? "Unable to load progress"
+                            : latest
+                                ? escapeHTML(latest.title)
+                                : "No recorded activity"}
+                    </p>
+
+                    <span class="muted">
+                        ${latest
+                            ? escapeHTML(
+                                formatDate(latest.updatedAt)
+                            )
+                            : ""}
+                    </span>
+
+                </button>
+
+            `;
+
+        }
+    ).join("") ||
+
+    '<div class="empty">No matching students.</div>';
+
+    document
+        .querySelectorAll("[data-student-index]")
+        .forEach(button => {
+
+            button.onclick = () => {
+
+                selectedStudent = filtered[
+                    Number(button.dataset.studentIndex)
+                ].id;
+
+                renderStudents();
+
+                renderSelectedStudent();
+
+            };
+
+        });
+
+}
+
+function renderSelectedStudent() {
+
+    const student = students.find(
+        item => item.id === selectedStudent
+    );
+
+    if (!student) {
+
+        $("studentReport").innerHTML =
+            '<div class="empty">Select a student to view their report.</div>';
+
+        return;
+
+    }
+
+    const records = reports.get(student.id);
+
+    if (records === null) {
+
+        $("studentReport").innerHTML =
+            '<div class="error">Unable to load this student’s progress.</div>';
+
+        return;
+
+    }
+
+    const sorted = [...(records || [])]
+        .sort((a,b) =>
+
+            timeValue(b.updatedAt) -
+            timeValue(a.updatedAt)
+
+        );
+
+    const latest = sorted[0];
+
+    $("studentReport").innerHTML = `
+
+        <h2>
+            ${escapeHTML(
+                student.name ||
+                student.email ||
+                "Student"
+            )}
+        </h2>
+
+        <p class="muted">
+            ${programmeName(student.programme)}
+        </p>
+
+        <p>
+            <strong>Last recorded activity:</strong>
+            ${latest
+                ? escapeHTML(latest.title)
+                : "None"}
+        </p>
+
+        <p class="muted">
+            ${latest
+                ? escapeHTML(
+                    formatDate(latest.updatedAt)
+                )
+                : ""}
+        </p>
+
+        <hr style="border:0;border-top:1px solid #e3e8f1">
+
+        ${sorted.map(renderActivity).join("") ||
+
+            `<div class="empty">
+                No saved learning activities yet.
+            </div>`
+
+        }
+
+    `;
+
+}
+
+function renderActivity(record) {
+
+    const total = number(record.totalItems);
+
+    const completed = Math.min(
+        total,
+        number(record.completedItems)
+    );
+
+    const percentage = total
+
+        ? Math.round(completed / total * 100)
+
+        : 0;
+
+    return `
+
+        <article class="activity">
+
+            <span class="status
+                ${record.status === "completed"
+                    ? "complete" : ""}">
+
+                ${record.status === "completed"
+                    ? "Completed"
+                    : "In Progress"}
+
+            </span>
+
+            <h3>${escapeHTML(record.title)}</h3>
+
+            <div class="muted">
+                Module: ${escapeHTML(record.module)}
+            </div>
+
+            <div class="progress-track">
+
+                <div class="progress-fill"
+                     style="width:${percentage}%">
+                </div>
+
+            </div>
+
+            <p>
+                <strong>${percentage}%</strong>
+                · ${completed}/${total} items attempted
+                or rated
+            </p>
+
+            <p class="muted">
+                Updated: ${escapeHTML(
+                    formatDate(record.updatedAt)
+                )}
+            </p>
+
+            ${record.module === "vocabulary"
+
+                ? renderVocabularyReport(record)
+
+                : `<p class="muted">
+                    Detailed module reporting
+                    has not been connected yet.
+                   </p>`
+
+            }
+
+        </article>
+
+    `;
+
+}
+
+function renderVocabularyReport(record) {
+
+    const state = record.state || {};
+
+    const unit = getVocabularyUnit(record);
+
+    const stats = quizStats(record);
+
+    const ratings = state.ratings || {};
+
+    const translations = state.translations || {};
+
+    const review = Object.entries(ratings)
+
+        .filter(([word,rating]) =>
+            rating === "practice"
+        )
+
+        .map(([word]) => word);
+
+    const attemptedTranslations =
+
+        Object.values(translations)
+
+        .filter(value =>
+            typeof value === "string" &&
+            value.trim()
+        ).length;
+
+    const mastered = Object.values(ratings)
+        .filter(v => v === "mastered").length;
+
+    const learning = Object.values(ratings)
+        .filter(v => v === "learning").length;
+
+    return `
+
+        <p>
+            <strong>Last section:</strong>
+            ${escapeHTML(state.tab || "overview")}
+        </p>
+
+        <h3>Flashcard Progress</h3>
+
+        <p class="muted">
+            Last viewed card:
+            ${unit?.flashcards.length
+                ? Math.min(
+                    unit.flashcards.length,
+                    number(state.cardIndex)+1
+                  ) + " / " + unit.flashcards.length
+                : "Not available"}
+        </p>
+
+        <div class="metric-grid">
+
+            <div class="metric">
+                <strong class="green">
+                    ${mastered}
+                </strong>
+                <span>Mastered</span>
+            </div>
+
+            <div class="metric">
+                <strong class="purple">
+                    ${learning}
+                </strong>
+                <span>Learning</span>
+            </div>
+
+            <div class="metric">
+                <strong class="red">
+                    ${review.length}
+                </strong>
+                <span>Need Practice</span>
+            </div>
+
+        </div>
+
+        <h3>Topic Quiz Performance</h3>
+
+        <p>
+
+            <strong>
+
+                ${stats?.submitted
+                    ? stats.score + "%"
+                    : "Not submitted"}
+
+            </strong>
+
+            <span class="muted">
+
+                ${stats
+                    ? ` · ${stats.total - stats.unanswered}/${stats.total} answered`
+                    : ""}
+
+            </span>
+
+        </p>
+
+        ${stats ? `
+
+            <div class="metric-grid">
+
+                <div class="metric">
+                    <strong class="green">
+                        ${stats.correct}
+                    </strong>
+                    <span>Correct</span>
+                </div>
+
+                <div class="metric">
+                    <strong class="red">
+                        ${stats.incorrect}
+                    </strong>
+                    <span>Incorrect</span>
+                </div>
+
+                <div class="metric">
+                    <strong>
+                        ${stats.unanswered}
+                    </strong>
+                    <span>Unanswered</span>
+                </div>
+
+            </div>
+
+            <details>
+
+                <summary>
+                    View Quiz Answers
+                </summary>
+
+                ${renderQuizDetails(unit,state)}
+
+            </details>
+
+        ` : ""}
+
+        <details>
+
+            <summary>
+
+                Words to Review
+                (${review.length})
+
+            </summary>
+
+            <div style="margin-top:12px">
+
+                ${review.map(word => `
+
+                    <span class="word">
+                        ${escapeHTML(word)}
+                    </span>
+
+                `).join("") ||
+
+                    "<p>No words marked for review.</p>"
+
+                }
+
+            </div>
+
+        </details>
+
+        <details>
+
+            <summary>
+
+                Translation Practice
+                (${attemptedTranslations})
+
+            </summary>
+
+            ${renderTranslationDetails(
+                unit,
+                translations
+            )}
+
+        </details>
+
+    `;
+
+}
+
+function renderQuizDetails(unit,state) {
+
+    if (!unit) return "Quiz content unavailable.";
+
+    const answers = state.quizAnswers || {};
+
+    return unit.quiz.map((question,index) => {
+
+        const answer = answers[index];
+
+        const answered =
+
+            Number.isInteger(answer) &&
+
+            answer >= 0 &&
+
+            answer < question.options.length;
+
+        const correct =
+            answered &&
+            answer === question.answer;
+
+        return `
+
+            <div class="answer-item">
+
+                <strong>
+
+                    ${index+1}.
+                    ${escapeHTML(question.question)}
+
+                </strong>
+
+                <p class="${
+                    answered
+                        ? correct
+                            ? "green"
+                            : "red"
+                        : "muted"
+                }">
+
+                    Student answer:
+
+                    ${answered
+
+                        ? escapeHTML(
+                            question.options[answer]
+                          )
+
+                        : "Not answered"
+
+                    }
+
+                </p>
+
+                <p class="green">
+
+                    Correct answer:
+
+                    ${escapeHTML(
+                        question.options[question.answer]
+                    )}
+
+                </p>
+
+                <p class="muted">
+
+                    ${escapeHTML(
+                        question.explanation ||
+                        question.explanationAZ ||
+                        ""
+                    )}
+
+                </p>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+function renderTranslationDetails(unit,translations) {
+
+    if (!unit) return "Lesson content unavailable.";
+
+    return unit.translations.map((task,index) => {
+
+        return `
+
+            <div class="answer-item">
+
+                <strong>
+
+                    Sentence ${index+1}
+
+                </strong>
+
+                <p>
+
+                    ${escapeHTML(task.az)}
+
+                </p>
+
+                <p>
+
+                    <strong>Student answer:</strong>
+
+                    ${escapeHTML(
+                        translations[index] ||
+                        "Not attempted"
+                    )}
+
+                </p>
+
+                <p class="green">
+
+                    <strong>Model answer:</strong>
+
+                    ${escapeHTML(task.modelAnswer)}
+
+                </p>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+$("refreshButton").onclick = loadAnalytics;
+
+$("searchStudent").oninput = renderStudents;
+
+$("programmeFilter").onchange = renderStudents;
+
+</script>
+
+</body>
+</html>
