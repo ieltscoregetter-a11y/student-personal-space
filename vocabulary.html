@@ -942,7 +942,10 @@ footer {
 <script type="module">
 
 import { vocabularyUnits } from "./vocabulary-data.js";
-
+import {
+    saveProgress,
+    getMyProgress
+} from "./progress-manager.js";
 import { auth, db } from "./firebase-config.js";
 
 import {
@@ -1138,7 +1141,20 @@ onAuthStateChanged(auth, async user => {
 
         $("learningApp").hidden = false;
 
-        initialise();
+        progressEnabled = data.role === "student";
+
+if (progressEnabled &&
+    (data.programme || "ielts-eap") !== "ielts-eap") {
+
+    location.replace("./abituriyent.html");
+    return;
+}
+
+await restoreVocabularyProgress();
+
+initialise();
+
+setTab(currentTab);
 
     } catch (error) {
 
@@ -1236,23 +1252,17 @@ function renderTopics() {
 
                 if (!unit) return;
 
-                currentUnit = unit;
+               persistVocabulary();
 
-                cardIndex = 0;
+currentUnit = unit;
 
-                flipped = false;
+applyVocabularyState(unit.id);
 
-                quizAnswers = {};
+renderTopics();
 
-                quizSubmitted = false;
+renderUnitHeader();
 
-                quizScore = null;
-
-                setTab("overview");
-
-                renderTopics();
-
-                renderUnitHeader();
+setTab(currentTab);
 
             };
 
@@ -2634,6 +2644,788 @@ function renderProgress() {
     `;
 
 }
+
+// ==========================================
+// VOCABULARY AUTOSAVE AND RESUME
+// ==========================================
+
+let progressEnabled = false;
+let vocabularyStates = {};
+let vocabularySaveQueue = Promise.resolve();
+let unsavedChanges = 0;
+let saveFailed = false;
+
+const vocabularyTabs = [
+    "overview",
+    "flashcards",
+    "context",
+    "quiz",
+    "translation",
+    "speaking",
+    "progress"
+];
+
+
+// ==========================================
+// SAVE STATUS
+// ==========================================
+
+const saveStatus = document.createElement("span");
+
+saveStatus.id = "vocabularySaveStatus";
+
+saveStatus.style.cssText = `
+    font-size:12px;
+    padding:8px 12px;
+    border-radius:8px;
+    background:#ffffff15;
+    color:white;
+`;
+
+saveStatus.textContent = "Learning progress";
+
+document.querySelector(".header-actions")
+    ?.prepend(saveStatus);
+
+function showSaveStatus(text, color = "white") {
+
+    saveStatus.textContent = text;
+    saveStatus.style.color = color;
+
+}
+
+
+// ==========================================
+// CAPTURE CURRENT UNIT STATE
+// ==========================================
+
+function captureVocabularyState() {
+
+    const unitId = currentUnit.id;
+
+    const ratings = {
+        ...getUnitProgress()
+    };
+
+    const translations = {};
+
+    currentUnit.translations.forEach((_, index) => {
+
+        const value =
+            translationAnswers[unitId + "-" + index];
+
+        if (typeof value === "string") {
+
+            translations[index] = value;
+
+        }
+
+    });
+
+    const answers = {
+        ...quizAnswers
+    };
+
+    const correct = currentUnit.quiz.filter(
+        (question, index) =>
+            answers[index] === question.answer
+    ).length;
+
+    const answered =
+        Object.keys(answers).length;
+
+    return {
+
+        tab: currentTab,
+
+        cardIndex,
+
+        flipped,
+
+        ratings,
+
+        quizAnswers: answers,
+
+        quizSubmitted,
+
+        quizScore,
+
+        translations,
+
+        quizCorrect: correct,
+
+        quizIncorrect:
+            Math.max(0, answered - correct),
+
+        quizAnswered: answered,
+
+        quizTotal: currentUnit.quiz.length,
+
+        mastered: Object.values(ratings)
+            .filter(value => value === "mastered")
+            .length,
+
+        learning: Object.values(ratings)
+            .filter(value => value === "learning")
+            .length,
+
+        needPractice: Object.values(ratings)
+            .filter(value => value === "practice")
+            .length
+
+    };
+
+}
+
+
+// ==========================================
+// SAVE TO FIREBASE
+// ==========================================
+
+function persistVocabulary() {
+
+    if (!currentUnit) return;
+
+    const unit = currentUnit;
+
+    const state = captureVocabularyState();
+
+    vocabularyStates[unit.id] = state;
+
+    if (!progressEnabled) return;
+
+    const uid = auth.currentUser?.uid;
+
+    if (!uid) return;
+
+    const totalItems =
+
+        unit.flashcards.length +
+
+        unit.quiz.length +
+
+        unit.translations.length;
+
+    const completedItems =
+
+        Object.keys(state.ratings).length +
+
+        state.quizAnswered +
+
+        Object.values(state.translations)
+            .filter(value => value.trim())
+            .length;
+
+    const payload = {
+
+        module: "vocabulary",
+
+        activity: unit.id,
+
+        title: unit.title,
+
+        currentIndex: state.cardIndex,
+
+        totalItems: Math.max(1, totalItems),
+
+        completedItems: completedItems,
+
+        status:
+            completedItems === totalItems &&
+            state.quizSubmitted
+                ? "completed"
+                : "in-progress",
+
+        state
+
+    };
+
+    unsavedChanges++;
+
+    showSaveStatus("Saving progress...");
+
+    vocabularySaveQueue = vocabularySaveQueue
+
+        .catch(() => {})
+
+        .then(async () => {
+
+            if (auth.currentUser?.uid !== uid) {
+
+                throw new Error("Account changed.");
+
+            }
+
+            await saveProgress(payload);
+
+            saveFailed = false;
+
+            showSaveStatus(
+                "✓ Progress saved",
+                "#a7f3c5"
+            );
+
+        })
+
+        .catch(error => {
+
+            console.error(
+                "Vocabulary save failed:",
+                error
+            );
+
+            saveFailed = true;
+
+            showSaveStatus(
+                "Progress not saved",
+                "#ffc3c3"
+            );
+
+        })
+
+        .finally(() => {
+
+            unsavedChanges--;
+
+        });
+
+}
+
+
+// ==========================================
+// RESTORE UNIT STATE
+// ==========================================
+
+function applyVocabularyState(unitId) {
+
+    const saved =
+        vocabularyStates[unitId] || {};
+
+    cardIndex = Math.max(
+
+        0,
+
+        Math.min(
+
+            currentUnit.flashcards.length - 1,
+
+            Number(saved.cardIndex) || 0
+
+        )
+
+    );
+
+    flipped = saved.flipped === true;
+
+    progress[unitId] = {
+        ...(saved.ratings || {})
+    };
+
+    quizAnswers = {};
+
+    Object.entries(
+        saved.quizAnswers || {}
+    ).forEach(([index, value]) => {
+
+        const question =
+            currentUnit.quiz[Number(index)];
+
+        if (
+
+            question &&
+
+            Number.isInteger(value) &&
+
+            value >= 0 &&
+
+            value < question.options.length
+
+        ) {
+
+            quizAnswers[index] = value;
+
+        }
+
+    });
+
+    quizSubmitted =
+
+        saved.quizSubmitted === true &&
+
+        Object.keys(quizAnswers).length ===
+            currentUnit.quiz.length;
+
+    quizScore = quizSubmitted
+
+        ? Math.round(
+
+            currentUnit.quiz.filter(
+                (question, index) =>
+                    quizAnswers[index] ===
+                    question.answer
+            ).length /
+
+            Math.max(1, currentUnit.quiz.length)
+            * 100
+
+        )
+
+        : null;
+
+    Object.keys(translationAnswers)
+
+        .filter(key =>
+            key.startsWith(unitId + "-")
+        )
+
+        .forEach(key => {
+
+            delete translationAnswers[key];
+
+        });
+
+    Object.entries(
+
+        saved.translations || {}
+
+    ).forEach(([index, value]) => {
+
+        translationAnswers[
+            unitId + "-" + index
+        ] = String(value);
+
+    });
+
+    currentTab =
+        vocabularyTabs.includes(saved.tab)
+            ? saved.tab
+            : "overview";
+
+}
+
+
+// ==========================================
+// LOAD STUDENT PROGRESS
+// ==========================================
+
+async function restoreVocabularyProgress() {
+
+    vocabularyStates = {};
+
+    progress = {};
+
+    translationAnswers = {};
+
+    currentUnit = vocabularyUnits[0];
+
+    if (!progressEnabled) {
+
+        applyVocabularyState(currentUnit.id);
+
+        return;
+
+    }
+
+    showSaveStatus("Loading progress...");
+
+    try {
+
+        const records = await getMyProgress();
+
+        const vocabularyRecords = records.filter(
+            record => record.module === "vocabulary"
+        );
+
+        vocabularyRecords.forEach(record => {
+
+            vocabularyUnits.forEach(unit => {
+
+                const activityId =
+                    encodeURIComponent(
+                        "vocabulary__" + unit.id
+                    );
+
+                if (record.activityId === activityId) {
+
+                    vocabularyStates[unit.id] =
+                        record.state || {};
+
+                }
+
+            });
+
+        });
+
+        vocabularyRecords.sort((a, b) =>
+
+            (b.updatedAt?.toMillis?.() || 0) -
+
+            (a.updatedAt?.toMillis?.() || 0)
+
+        );
+
+        const latest = vocabularyRecords[0];
+
+        if (latest) {
+
+            const latestUnit = vocabularyUnits.find(
+                unit =>
+
+                    latest.activityId ===
+
+                    encodeURIComponent(
+                        "vocabulary__" + unit.id
+                    )
+            );
+
+            if (latestUnit) {
+
+                currentUnit = latestUnit;
+
+            }
+
+        }
+
+        applyVocabularyState(currentUnit.id);
+
+        showSaveStatus(
+            "✓ Progress loaded",
+            "#a7f3c5"
+        );
+
+    } catch (error) {
+
+        progressEnabled = false;
+
+        showSaveStatus(
+            "Unable to load progress",
+            "#ffc3c3"
+        );
+
+        throw error;
+
+    }
+
+}
+
+
+// ==========================================
+// AUTOMATIC SAVING EVENTS
+// ==========================================
+
+let translationSaveTimer = null;
+
+$("stageContent").addEventListener(
+    "change",
+    event => {
+
+        if (
+            event.target.matches(
+                "[data-question], [data-translation]"
+            )
+        ) {
+
+            clearTimeout(translationSaveTimer);
+
+            persistVocabulary();
+
+        }
+
+    }
+);
+
+$("stageContent").addEventListener(
+    "input",
+    event => {
+
+        if (
+            event.target.matches("[data-translation]")
+        ) {
+
+            clearTimeout(translationSaveTimer);
+
+            translationSaveTimer = setTimeout(
+                () => {
+
+                    translationSaveTimer = null;
+
+                    persistVocabulary();
+
+                },
+                800
+            );
+
+            showSaveStatus("Unsaved changes...");
+
+        }
+
+    }
+);
+
+$("stageContent").addEventListener(
+    "click",
+    event => {
+
+        const target = event.target.closest(
+            "#previousCard, #nextCard, #flipCard, " +
+            "#flashcard, #submitQuiz, #retryQuiz, " +
+            "[data-rating]"
+        );
+
+        if (target) {
+
+            persistVocabulary();
+
+        }
+
+    }
+);
+
+$("stageContent").addEventListener(
+    "keydown",
+    event => {
+
+        if (
+
+            event.target.id === "flashcard" &&
+
+            ["Enter", " "].includes(event.key)
+
+        ) {
+
+            persistVocabulary();
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// SAVE WHEN SWITCHING TABS
+// ==========================================
+
+const originalSetTab = setTab;
+
+setTab = function(tab) {
+
+    clearTimeout(translationSaveTimer);
+
+    translationSaveTimer = null;
+
+    originalSetTab(tab);
+
+    persistVocabulary();
+
+};
+
+
+// ==========================================
+// UNSAVED CHANGES WARNING
+// ==========================================
+
+window.addEventListener(
+    "beforeunload",
+    event => {
+
+        if (
+
+            unsavedChanges > 0 ||
+
+            translationSaveTimer !== null ||
+
+            saveFailed
+
+        ) {
+
+            event.preventDefault();
+
+            event.returnValue = "";
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// FLASHCARDS COPY FUNCTION
+// ==========================================
+
+const copyStyle = document.createElement("style");
+
+copyStyle.textContent = `
+
+.flashcard,
+.flashcard *,
+.context-card,
+.context-text,
+.target-word,
+.word-tag,
+.question-title,
+.translation-text {
+
+    user-select:text !important;
+    -webkit-user-select:text !important;
+
+}
+
+`;
+
+document.head.appendChild(copyStyle);
+
+
+async function copyVocabularyText(text) {
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        showSaveStatus(
+            "✓ Copied",
+            "#a7f3c5"
+        );
+
+    } catch (error) {
+
+        window.prompt(
+            "Copy this vocabulary:",
+            text
+        );
+
+    }
+
+}
+
+
+const originalRenderFlashcards =
+    renderFlashcards;
+
+renderFlashcards = function() {
+
+    originalRenderFlashcards();
+
+    const card =
+        currentUnit.flashcards[cardIndex];
+
+    const flashcard = $("flashcard");
+
+    if (!card || !flashcard) return;
+
+    const originalFlip = flashcard.onclick;
+
+    flashcard.onclick = event => {
+
+        if (
+            window.getSelection()?.toString().trim()
+        ) {
+
+            return;
+
+        }
+
+        originalFlip?.(event);
+
+    };
+
+    const copyWord = document.createElement("button");
+
+    copyWord.type = "button";
+
+    copyWord.className = "btn btn-secondary";
+
+    copyWord.textContent = "📋 Copy Word";
+
+    copyWord.onclick = () =>
+
+        copyVocabularyText(card.word);
+
+
+    const copyMeaning =
+        document.createElement("button");
+
+    copyMeaning.type = "button";
+
+    copyMeaning.className = "btn btn-secondary";
+
+    copyMeaning.textContent = "📋 Copy Meaning";
+
+    copyMeaning.onclick = () =>
+
+        copyVocabularyText(card.meaningAZ);
+
+
+    const copyAll = document.createElement("button");
+
+    copyAll.type = "button";
+
+    copyAll.className = "btn btn-primary";
+
+    copyAll.textContent = "📋 Copy All";
+
+    copyAll.onclick = () =>
+
+        copyVocabularyText([
+
+            card.word,
+
+            card.pronunciation,
+
+            card.meaningAZ,
+
+            card.definition,
+
+            card.example,
+
+            card.exampleAZ,
+
+            card.collocation
+
+        ].filter(Boolean).join("\n"));
+
+    const copyRow = document.createElement("div");
+
+    copyRow.className = "button-row";
+
+    copyRow.append(
+        copyWord,
+        copyMeaning,
+        copyAll
+    );
+
+    flashcard.after(copyRow);
+
+};
+
+
+// ==========================================
+// UPDATE OLD SESSION-ONLY MESSAGE
+// ==========================================
+
+const originalRenderProgress = renderProgress;
+
+renderProgress = function() {
+
+    originalRenderProgress();
+
+    const boxes = $("stageContent")
+        .querySelectorAll(".info-box");
+
+    const lastBox = boxes[boxes.length - 1];
+
+    if (lastBox) {
+
+        lastBox.textContent =
+
+            progressEnabled
+
+            ? "Your learning progress is saved to your account. Check the save status above before leaving."
+
+            : "Progress saving is unavailable in preview mode.";
+
+    }
+
+};
 
 </script>
     
