@@ -472,3 +472,360 @@ export const listeningTests = [
     }
 
 ];
+
+const test1 = listeningTests.find(
+    test => test.id === "cambridge-21-test-1"
+);
+
+const textQuestion = (number, before, answers, after = "") => ({
+    number,
+    type: "text",
+    before,
+    after,
+    answers
+});
+
+const choiceQuestion = (number, question, options, answer) => ({
+    number,
+    type: "choice",
+    question,
+    options,
+    answers: [answer]
+});
+
+const multiQuestion = (number, question, options, answers) => ({
+    number,
+    type: "multi",
+    question,
+    options,
+    answers,
+    points: 2
+});
+
+const matchingQuestion = (number, question, answer) => ({
+    number,
+    type: "matching",
+    question,
+    answers: [answer]
+});
+
+
+// ==========================================
+// PART 1 — TRANSPORT SURVEY
+// ==========================================
+
+test1.parts[0].groups[0].heading =
+    "Transport survey";
+
+test1.parts[0].groups[0].questions = [
+
+    textQuestion(1,
+        "Postal code:",
+        ["DW30 7YZ", "DW307YZ"]
+    ),
+
+    textQuestion(2,
+        "Journey date:",
+        ["24 April", "24th April"]
+    ),
+
+    textQuestion(3,
+        "Shopping and an appointment with the",
+        ["dentist"]
+    ),
+
+    textQuestion(4,
+        "Driving was avoided because of expensive",
+        ["parking"]
+    ),
+
+    textQuestion(5,
+        "Starting bus stop:",
+        ["Claxby"],
+        "Street"
+    ),
+
+    textQuestion(6,
+        "The bus arrived",
+        ["late"]
+    ),
+
+    textQuestion(7,
+        "Fewer buses operate during the",
+        ["evening"]
+    ),
+
+    textQuestion(8,
+        "Main destination when using her car:",
+        ["supermarket"]
+    ),
+
+    textQuestion(9,
+        "Reason for avoiding city cycling:",
+        ["pollution"]
+    ),
+
+    textQuestion(10,
+        "No bicycle at home because there is insufficient",
+        ["storage"]
+    )
+
+];
+
+
+// ==========================================
+// PART 2 — VOLUNTEERING
+// ==========================================
+
+test1.parts[1].groups[0].heading =
+    "Volunteering for ACE";
+
+test1.parts[1].groups[0].questions = [
+
+    choiceQuestion(11,
+        "What is the problem with the seating arrangements?",
+        [
+            "The seats are too small.",
+            "There are insufficient seats.",
+            "The seating is crowded in some areas."
+        ],
+        "C"
+    ),
+
+    choiceQuestion(12,
+        "How important is a volunteer's age?",
+        [
+            "Other qualities matter more.",
+            "Younger people are less dependable.",
+            "The majority are around sixty."
+        ],
+        "A"
+    ),
+
+    choiceQuestion(13,
+        "How is volunteer training organised?",
+        [
+            "It continues throughout the work.",
+            "It is delivered by managers.",
+            "It is provided over the internet."
+        ],
+        "A"
+    )
+
+];
+
+test1.parts[1].groups[1].questions = [
+
+    multiQuestion(14,
+        "Which TWO factors should applicants consider?",
+        [
+            "Personal finances",
+            "Dedication to the role",
+            "Previous employment",
+            "Career ambitions",
+            "Time available"
+        ],
+        ["B", "E"]
+    )
+
+];
+
+test1.parts[1].groups[2].options = [
+
+    "Acting experience",
+    "Creative ideas",
+    "Experience as a parent",
+    "Knowledge of nutrition",
+    "Experience in shops",
+    "Ability to remember details",
+    "Physical fitness"
+
+];
+
+test1.parts[1].groups[2].questions = [
+
+    matchingQuestion(16, "Raising funds", "B"),
+
+    matchingQuestion(17, "Collecting litter", "G"),
+
+    matchingQuestion(18, "Children's play activities", "D"),
+
+    matchingQuestion(19, "Story club", "A"),
+
+    matchingQuestion(20, "First-aid work", "F")
+
+];
+
+
+// ==========================================
+// PART 3 — FASHION DESIGN
+// ==========================================
+
+test1.parts[2].groups[0].heading =
+    "Careers in fashion design";
+
+test1.parts[2].groups[0].questions = [
+
+    choiceQuestion(21,
+        "What difficulty did Chantal experience during the talk?",
+        [
+            "Someone obstructed her view.",
+            "She could not find a seat.",
+            "Nearby students were chatting."
+        ],
+        "A"
+    ),
+
+    choiceQuestion(22,
+        "What surprised the students about employment opportunities?",
+        [
+            "Increasing competition",
+            "The range of possible careers",
+            "The excitement of particular jobs"
+        ],
+        "B"
+    ),
+
+    choiceQuestion(23,
+        "How did both students regard the speaker's message?",
+        [
+            "It was sometimes unfair to them.",
+            "It was difficult to understand.",
+            "It criticised the fashion industry."
+        ],
+        "A"
+    ),
+
+    choiceQuestion(24,
+        "What disappointed them about careers guidance at school?",
+        [
+            "Its timing",
+            "Its quantity",
+            "The people providing it"
+        ],
+        "C"
+    ),
+
+    choiceQuestion(25,
+        "What do the students disagree about?",
+        [
+            "The most suitable fashion career",
+            "The point at which to specialise",
+            "Their reasons for entering fashion"
+        ],
+        "B"
+    ),
+
+    choiceQuestion(26,
+        "What is Hugo's attitude towards unpaid assistant work?",
+        [
+            "He accepts the reality of it.",
+            "He considers it dishonest.",
+            "He expects others to reform it."
+        ],
+        "A"
+    )
+
+];
+
+test1.parts[2].groups[1].questions = [
+
+    multiQuestion(27,
+        "Which TWO errors did the speaker make in her first position?",
+        [
+            "Misleading her employer",
+            "Focusing excessively on her appearance",
+            "Expecting fame",
+            "Prioritising financial rewards",
+            "Displaying negative feelings towards her client"
+        ],
+        ["B", "E"]
+    )
+
+];
+
+test1.parts[2].groups[2].questions = [
+
+    multiQuestion(29,
+        "Which TWO kinds of retail information do both students consider valuable?",
+        [
+            "Reasons for product returns",
+            "Time spent shopping",
+            "Demand for unavailable designs",
+            "Seasonal purchasing patterns",
+            "Common clothing sizes"
+        ],
+        ["A", "C"]
+    )
+
+];
+
+
+// ==========================================
+// PART 4 — ELEPHANT TRANSLOCATION
+// ==========================================
+
+test1.parts[3].groups[0].heading =
+    "Elephant translocation";
+
+test1.parts[3].groups[0].questions = [
+
+    textQuestion(31,
+        "Overpopulation resulted in damage to",
+        ["fences"],
+        "around the reserve."
+    ),
+
+    textQuestion(32,
+        "Animals were selected from the same",
+        ["family"]
+    ),
+
+    textQuestion(33,
+        "The teams used",
+        ["helicopters"],
+        "to direct the animals."
+    ),
+
+    textQuestion(34,
+        "Rapid immobilisation helped minimise",
+        ["stress"]
+    ),
+
+    textQuestion(35,
+        "To protect their lungs, elephants were positioned on their",
+        ["sides"]
+    ),
+
+    textQuestion(36,
+        "The team continually checked their",
+        ["breathing"]
+    ),
+
+    textQuestion(37,
+        "Measurements included tusks and",
+        ["feet"]
+    ),
+
+    textQuestion(38,
+        "Local communities gained better",
+        ["employment"],
+        "opportunities."
+    ),
+
+    textQuestion(39,
+        "Former poachers surrendered their",
+        ["weapons"]
+    ),
+
+    textQuestion(40,
+        "Economic benefits included growth in",
+        ["tourism"]
+    )
+
+];
+
+
+// ENABLE PRACTICE TEST
+
+test1.published = true;
