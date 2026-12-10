@@ -911,7 +911,9 @@ footer {
                     data-tab="speaking">
                 🎙 Speaking
             </button>
-
+            <button class="tab" data-tab="notes">
+                My Notes
+            </button>
             <button class="tab"
                     data-tab="progress">
                 📊 My Progress
@@ -1334,6 +1336,7 @@ function renderStage() {
 
         speaking: renderSpeaking,
 
+               notes: renderNotes,
         progress: renderProgress
 
     };
@@ -1361,7 +1364,43 @@ function heading(title, description) {
 
 
 // OVERVIEW
+function renderNotes() {
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
 
+    const key = "ielts:vocabulary:notes:" +
+        JSON.stringify([uid, currentUnit.id]);
+
+    $("stageContent").innerHTML = `
+        ${heading("My Notes", currentUnit.title)}
+        <label for="vocabularyNote">Your vocabulary notes</label>
+        <textarea id="vocabularyNote" rows="10"
+            placeholder="Write new words, collocations, and example sentences."></textarea>
+        <p id="vocabularyNoteStatus" class="muted" role="status">
+            Notes are saved automatically in this browser.
+        </p>
+    `;
+
+    const note = $("vocabularyNote");
+    const status = $("vocabularyNoteStatus");
+
+    try {
+        note.value = localStorage.getItem(key) ?? "";
+    } catch {
+        status.textContent = "Browser storage is unavailable.";
+    }
+
+    note.addEventListener("input", () => {
+        if (auth.currentUser?.uid !== uid) return;
+
+        try {
+            localStorage.setItem(key, note.value);
+            status.textContent = "Saved in this browser.";
+        } catch {
+            status.textContent = "Your note could not be saved in this browser.";
+        }
+    });
+}
 function renderOverview() {
 
     $("stageContent").innerHTML = `
