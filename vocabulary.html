@@ -1291,7 +1291,28 @@ function renderUnitHeader() {
 
 }
 
+let sectionResults = {};
 
+function recordSectionResult(section, entry, result) {
+    sectionResults = {
+        ...sectionResults,
+        [section]: { ...sectionResults[section], [entry]: result }
+    };
+    persistVocabulary();
+}
+
+function bindCompletionButtons(section) {
+    document.querySelectorAll("[data-complete-index]").forEach(button => {
+        button.onclick = () => {
+            const key = button.dataset.completeIndex;
+            const done = !sectionResults[section]?.[key];
+
+            recordSectionResult(section, key, done);
+            button.setAttribute("aria-pressed", String(done));
+            button.textContent = done ? "Completed" : "Mark as completed";
+        };
+    });
+}
 function setTab(tab) {
 
     currentTab = tab;
@@ -1314,8 +1335,13 @@ function setTab(tab) {
 document.querySelectorAll(".tab")
     .forEach(button => {
 
-        button.onclick = () =>
+                button.onclick = () => {
             setTab(button.dataset.tab);
+
+            if (["overview", "progress"].includes(button.dataset.tab)) {
+                recordSectionResult("visited", button.dataset.tab, true);
+            }
+        };
 
     });
 
@@ -1438,6 +1464,10 @@ function renderStage() {
                 }
 
                 score.textContent = `${correct} / ${fields.length} correct`;
+                                recordSectionResult("bookPractice", title, {
+                    correct,
+                    total: fields.length
+                });
             });
 
             form.append(check, score);
@@ -1513,7 +1543,19 @@ function renderNotes() {
     } catch {
         status.textContent = "Browser storage is unavailable.";
     }
+    note.addEventListener("change", () => {
+        if (auth.currentUser?.uid !== uid) return;
 
+        try {
+            const saved = localStorage.getItem(key) ?? "";
+
+            if (saved === note.value) {
+                recordSectionResult("notes", "saved", Boolean(saved.trim()));
+            }
+        } catch {
+            // The input handler reports unavailable browser storage.
+        }
+    });
     note.addEventListener("input", () => {
         if (auth.currentUser?.uid !== uid) return;
 
@@ -2086,7 +2128,11 @@ function renderContexts() {
                         </button>
 
                     </div>
-
+                    <button type="button" class="btn btn-secondary"
+                            data-complete-index="${i}"
+                            aria-pressed="${Boolean(sectionResults.context?.[i])}">
+                        ${sectionResults.context?.[i] ? "Completed" : "Mark as completed"}
+                    </button>
                     <div class="answer-box"
                          id="context-${i}"
                          hidden>
@@ -2101,7 +2147,7 @@ function renderContexts() {
         ).join("")}
 
     `;
-
+    bindCompletionButtons("context");
     bindRevealButtons();
 
     document.querySelectorAll("[data-read]")
@@ -2613,12 +2659,16 @@ function renderSpeaking() {
                     </button>
 
                 </div>
-
+                    <button type="button" class="btn btn-secondary"
+                            data-complete-index="${i}"
+                            aria-pressed="${Boolean(sectionResults.speaking?.[i])}">
+                        ${sectionResults.speaking?.[i] ? "Completed" : "Mark as completed"}
+                    </button>
             `
         ).join("")}
 
     `;
-
+    bindCompletionButtons("speaking");
     document.querySelectorAll("[data-speak-question]")
         .forEach(button => {
 
@@ -2900,7 +2950,7 @@ function captureVocabularyState() {
     return {
 
         tab: currentTab,
-
+        sectionResults,
         cardIndex,
 
         flipped,
