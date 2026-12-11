@@ -1591,3 +1591,42 @@ vocabularyUnits.push({
         }
     ]
 });
+const bankAccountsUnit = vocabularyUnits.find(
+    unit => unit.id === "unit-03-bank-accounts"
+);
+
+bankAccountsUnit.flashcards.push(
+    ...[
+        ["formalities", "rəsmi prosedurlar", "The official steps you must complete.", "Opening the account involved a few formalities."],
+        ["bank branch", "bank filialı", "A local office of a bank.", "I visited my local bank branch."],
+        ["fill in", "doldurmaq", "Write the required information on a form.", "Please fill in this application form."],
+        ["bank charges", "bank xidmət haqları", "Fees charged by a bank.", "Check the bank charges before opening an account."],
+        ["overdraft", "hesabdakı vəsaitdən artıq istifadə imkanı", "An arrangement that lets you spend more than is in your account, up to an agreed limit.", "I asked the bank about an overdraft."],
+        ["interest", "faiz", "Money earned on savings or charged on borrowed money.", "The account earns interest."],
+        ["cheque", "çek", "A written instruction asking a bank to pay a specified amount.", "He paid by cheque."],
+        ["deposit account", "depozit hesabı", "An account used to hold savings, often earning interest.", "She keeps her savings in a deposit account."],
+        ["give notice", "əvvəlcədən xəbər vermək", "Tell someone in advance that you will do something.", "You may need to give notice before withdrawing money."],
+        ["deposit", "hesaba yatırılan pul", "Money paid into an account.", "My statement shows a deposit of £100."],
+        ["withdrawal", "hesabdan pul çıxarılması", "Money taken out of an account.", "The statement shows a cash withdrawal."],
+        ["standing order", "sabit məbləğli avtomatik ödəniş tapşırığı", "An instruction to pay the same amount automatically at regular intervals.", "I pay my rent by standing order."],
+        ["expenditure", "xərclər", "The total amount of money spent.", "Our monthly expenditure rose."],
+        ["income", "gəlir", "Money that you receive or earn.", "Her income covers her monthly expenses."],
+        ["overdrawn", "mənfi balansda olan", "Owing the bank money because your account balance is below zero.", "My account is overdrawn."],
+        ["keep a record of", "qeydini aparmaq", "Write down details so you can check them later.", "I keep a record of my spending."],
+        ["counterfoil", "çekin kitabçada qalan kötüyü", "The part of a cheque that stays in the cheque book.", "She noted the amount on the counterfoil."],
+        ["crossed cheque", "üzərinə iki paralel xətt çəkilmiş çek", "A cheque marked with two parallel lines, normally paid into a bank account.", "He paid the crossed cheque into his account."],
+        ["cash a cheque", "çeki nağd pula çevirmək", "Exchange a cheque for cash.", "Where can I cash this cheque?"],
+        ["borrow from", "kimdənsə borc almaq", "Receive something temporarily from someone.", "I borrowed money from my sister."],
+        ["ask for", "istəmək, xahiş etmək", "Request something.", "I asked for a copy of my statement."],
+        ["prefer A to B", "A-nı B-dən üstün tutmaq", "Like one thing more than another.", "I prefer online banking to visiting a branch."],
+        ["at regular intervals", "müntəzəm fasilələrlə", "Repeatedly with a similar amount of time between each event.", "I check my balance at regular intervals."],
+        ["take money out of", "hesabdan pul çıxarmaq", "Remove money from an account.", "She took some money out of her account."],
+        ["withdraw cash from", "bir yerdən nağd pul çıxarmaq", "Take cash from an account or a cash machine.", "I withdrew cash from an ATM."]
+    ].map(([word, meaningAZ, definition, example]) => ({
+        word,
+        meaningAZ,
+        definition,
+        example,
+        group: "Book Vocabulary"
+    }))
+);
