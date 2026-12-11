@@ -1321,7 +1321,131 @@ document.querySelectorAll(".tab")
 
 
 function renderStage() {
+    const isBankAccounts = currentUnit.id === "unit-03-bank-accounts";
+    let bookTab = document.querySelector('[data-tab="book-practice"]');
 
+    if (isBankAccounts && !bookTab) {
+        bookTab = document.createElement("button");
+        bookTab.type = "button";
+        bookTab.className = "tab";
+        bookTab.dataset.tab = "book-practice";
+        bookTab.textContent = "Book Practice";
+        bookTab.addEventListener("click", () => setTab("book-practice"));
+        document.querySelector('[data-tab="quiz"]').before(bookTab);
+    }
+
+    if (bookTab) bookTab.hidden = !isBankAccounts;
+
+    if (currentTab === "book-practice") {
+        if (!isBankAccounts) {
+            setTab("overview");
+            return;
+        }
+
+        const exercises = [
+            ["1. Opening an Account", [
+                ["Mina wants to ___ a bank ___ before starting her new job.", "open", "account"],
+                ["The employee explained the ___ at her local ___.", "formalities", "branch"],
+                ["Please ___ the application form before you leave.", "fill in"],
+                ["Ask about ___ and what happens if you use an ___.", "bank charges", "overdraft"]
+            ]],
+            ["2. Current and Deposit Accounts", [
+                ["I use a ___ account to pay my bills.", "current"],
+                ["This ___ account earns ___.", "deposit", "interest"],
+                ["My grandfather paid by ___.", "cheque"],
+                ["Check whether you need to give ___ before you ___ money.", "notice", "withdraw"]
+            ]],
+            ["3. Using Your Account", [
+                ["My bank ___ shows a ___ of £100 and a cash ___ of £20.", "statement", "deposit", "withdrawal"],
+                ["Check your ___ before making a payment.", "balance"],
+                ["We pay the same amount of rent every month by ___.", "standing order"]
+            ]],
+            ["4. Spending", [
+                ["Our monthly ___ was higher than our ___.", "expenditure", "income"],
+                ["The account went ___ after the payment.", "overdrawn"],
+                ["I use a spreadsheet to ___ of my spending.", "keep a record"],
+                ["Write the amount on the ___ in the cheque book.", "counterfoil"],
+                ["A ___ cheque generally goes into an account. You cannot usually ___ it over the counter.", "crossed", "cash"]
+            ]],
+            ["5. Prepositions", [
+                ["I borrowed some money ___ my sister.", "from"],
+                ["Please fill ___ the application form.", "in"],
+                ["I asked ___ a copy of my statement.", "for"],
+                ["I prefer online banking ___ visiting a branch.", "to"],
+                ["I review my account ___ regular intervals.", "at"],
+                ["She took some money ___ her account.", "out of"],
+                ["He withdrew cash ___ an ATM.", "from"]
+            ]]
+        ];
+
+        const stage = $("stageContent");
+
+        stage.innerHTML = heading(
+            "Book Practice",
+            "Bank Accounts · B. J. Thomas, pp. 5–6 · Adapted exercises"
+        );
+
+        for (const [title, rows] of exercises) {
+            const form = document.createElement("form");
+            form.className = "info-box";
+
+            const words = [...new Set(rows.flatMap(row => row.slice(1)))].sort();
+            form.innerHTML = `<h3>${title}</h3><p>Word bank: ${words.join(" · ")}</p>`;
+
+            const fields = [];
+
+            rows.forEach(([sentence, ...answers], rowIndex) => {
+                const line = document.createElement("p");
+                line.append(`${rowIndex + 1}. `);
+
+                sentence.split("___").forEach((part, index) => {
+                    if (index > 0) {
+                        const input = document.createElement("input");
+                        input.type = "text";
+                        input.size = 14;
+                        input.style.maxWidth = "100%";
+                        input.setAttribute("aria-label", `Sentence ${rowIndex + 1}, gap ${index}`);
+
+                        const feedback = document.createElement("span");
+                        fields.push({ input, feedback, answer: answers[index - 1] });
+                        line.append(input, feedback);
+                    }
+
+                    line.append(part);
+                });
+
+                form.append(line);
+            });
+
+            const check = document.createElement("button");
+            check.type = "submit";
+            check.className = "btn btn-primary";
+            check.textContent = "Check answers";
+
+            const score = document.createElement("p");
+            score.setAttribute("role", "status");
+
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+                let correct = 0;
+
+                for (const { input, feedback, answer } of fields) {
+                    const response = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+                    const matches = response === answer;
+
+                    feedback.textContent = matches ? " ✓ Correct " : " Try again ";
+                    if (matches) correct++;
+                }
+
+                score.textContent = `${correct} / ${fields.length} correct`;
+            });
+
+            form.append(check, score);
+            stage.append(form);
+        }
+
+        return;
+    }
     const stages = {
 
         overview: renderOverview,
