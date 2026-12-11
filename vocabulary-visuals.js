@@ -488,7 +488,30 @@ const drawings = {
     `
 
 };
+Object.assign(drawings, {
+    "open a bank account": () => bankingScene("🏦", "📝", "✓"),
+    "current account": () => bankingScene("🏦", "💳", "→"),
+    "savings account": () => bankingScene("🪙", "🐖", "→"),
+    "account balance": () => bankingScene("📱", "💰", "="),
+    "deposit money": () => bankingScene("💵", "🏦", "→"),
+    "withdraw cash": () => bankingScene("🏧", "💵", "→"),
+    "bank transfer": () => bankingScene("🏦", "🏦", "→"),
+    "debit card": () => bankingScene("💳", "🛒", "→"),
+    "bank statement": () => bankingScene("🏦", "📄", "→"),
+    "monthly fee": () => bankingScene("📅", "💵", "−")
+});
 
+function bankingScene(left, right, symbol) {
+    return `
+        <rect x="85" y="65" width="160" height="170" rx="22" fill="#fff"/>
+        <rect x="355" y="65" width="160" height="170" rx="22" fill="#fff"/>
+        <g text-anchor="middle" font-size="68">
+            <text x="165" y="174">${left}</text>
+            <text x="435" y="174">${right}</text>
+        </g>
+        <text x="300" y="168" text-anchor="middle"
+              font-size="54" font-weight="700" fill="${dark}">${symbol}</text>`;
+}
 function makeImage(word) {
 
     const drawing = drawings[word];
