@@ -1040,7 +1040,52 @@ function renderActivity(record) {
     `;
 
 }
+function renderVocabularySectionResults(unit, results) {
+    const completed = section =>
+        Object.values(results[section] || {}).filter(Boolean).length;
 
+    const attempts = Object.entries(results.bookPractice || {});
+
+    const items = (tasks, saved, label) => (tasks || []).map((task, index) => {
+        const title = label === "Context" ? task.title : task.question;
+        const status = saved?.[index]
+            ? "Marked complete"
+            : "No completion recorded";
+
+        return `<li>${escapeHTML(title)} · ${status}</li>`;
+    }).join("");
+
+    return `
+        <ul>
+            <li>Overview · ${results.visited?.overview ? "Opened" : "No visit recorded"}</li>
+            <li>Context · ${completed("context")} / ${unit?.contexts?.length ?? "?"} marked complete</li>
+            <li>Speaking · ${completed("speaking")} / ${unit?.speaking?.length ?? "?"} marked complete by student</li>
+            <li>My Notes · ${results.notes?.saved ? "Note saved" : "No note activity recorded"}</li>
+            <li>My Progress · ${results.visited?.progress ? "Opened" : "No visit recorded"}</li>
+        </ul>
+
+        ${unit ? `
+            <details>
+                <summary>Context and Speaking tasks</summary>
+                <ul>
+                    ${items(unit.contexts, results.context, "Context")}
+                    ${items(unit.speaking, results.speaking, "Speaking")}
+                </ul>
+            </details>
+        ` : ""}
+
+        ${unit?.id === "unit-03-bank-accounts" ? `
+            <details>
+                <summary>Book Practice · ${attempts.length} / 5 checked</summary>
+                ${attempts.length ? `<ul>${attempts
+                    .sort(([a], [b]) => a.localeCompare(b))
+                    .map(([name, score]) => `
+                        <li>${escapeHTML(name)} · ${number(score.correct)} / ${number(score.total)} correct</li>
+                    `).join("")}</ul>` : "<p>No checks recorded yet.</p>"}
+            </details>
+        ` : ""}
+    `;
+}
 function renderVocabularyReport(record) {
 
     const state = record.state || {};
@@ -1082,7 +1127,8 @@ function renderVocabularyReport(record) {
             <strong>Last section:</strong>
             ${escapeHTML(state.tab || "overview")}
         </p>
-
+        <h3>Vocabulary Activity</h3>
+        ${renderVocabularySectionResults(unit, state.sectionResults || {})}
         <h3>Flashcard Progress</h3>
 
         <p class="muted">
