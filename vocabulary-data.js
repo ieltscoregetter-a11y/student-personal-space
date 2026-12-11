@@ -1514,3 +1514,80 @@ vocabularyUnits.splice(1, 0, {
     ]
 
 });
+vocabularyUnits.push({
+    id: "unit-03-bank-accounts",
+    title: "Bank Accounts",
+    titleAZ: "Bank hesabları",
+    level: "B1–B2",
+    source: "IELTS Vocabulary",
+    pages: "Banking",
+    icon: "🏦",
+
+    objectives: [
+        "Use everyday banking vocabulary.",
+        "Practise common banking collocations."
+    ],
+
+    objectivesAZ: [
+        "Bank hesablarına aid sözləri öyrənmək.",
+        "Bankla bağlı söz birləşmələrini məşq etmək."
+    ],
+
+    flashcards: [
+        ["open a bank account", "bank hesabı açmaq", "Start using a new account at a bank.", "I'd like to open a bank account.", "Bank hesabı açmaq istəyirəm.", "open an account online", "/ˈəʊpən ə bæŋk əˈkaʊnt/", "Verb phrase"],
+        ["current account", "cari hesab", "A bank account for everyday payments.", "My salary goes into my current account.", "Maaşım cari hesabıma köçürülür.", "use a current account for everyday spending", "/ˈkʌrənt əˌkaʊnt/", "Noun phrase"],
+        ["savings account", "əmanət hesabı", "A bank account for money you want to save.", "I put money into my savings account every month.", "Hər ay əmanət hesabıma pul qoyuram.", "put money into a savings account", "/ˈseɪvɪŋz əˌkaʊnt/", "Noun phrase"],
+        ["account balance", "hesabdakı pul qalığı", "The amount of money in an account.", "I checked my account balance before paying.", "Ödəniş etməzdən əvvəl hesabımdakı qalığı yoxladım.", "check your account balance", "/əˈkaʊnt ˈbæləns/", "Noun phrase"],
+        ["deposit money", "hesaba pul yatırmaq", "Put money into a bank account.", "She deposited money into her account.", "O, hesabına pul yatırdı.", "deposit cash", "/dɪˈpɒzɪt ˈmʌni/", "Verb phrase"],
+        ["withdraw cash", "nağd pul çıxarmaq", "Take cash out of a bank account.", "I withdrew cash from an ATM.", "Bankomatdan nağd pul çıxardım.", "withdraw cash from an ATM", "/wɪðˈdrɔː kæʃ/", "Verb phrase"],
+        ["bank transfer", "bank köçürməsi", "A payment sent from one bank account to another.", "I paid the rent by bank transfer.", "Kirayə haqqını bank köçürməsi ilə ödədim.", "make a bank transfer", "/ˈbæŋk ˌtrænsfɜː/", "Noun phrase"],
+        ["debit card", "debet kartı", "A card that uses money from your bank account.", "Can I pay by debit card?", "Debet kartı ilə ödəyə bilərəm?", "pay by debit card", "/ˈdebɪt kɑːd/", "Noun phrase"],
+        ["bank statement", "bank hesabından çıxarış", "A record of money going into and out of an account.", "I downloaded my bank statement.", "Bank hesabımdan çıxarışı yüklədim.", "download a bank statement", "/ˈbæŋk ˌsteɪtmənt/", "Noun phrase"],
+        ["monthly fee", "aylıq xidmət haqqı", "An amount you pay each month for a service.", "Does this account have a monthly fee?", "Bu hesabın aylıq xidmət haqqı var?", "charge a monthly fee", "/ˈmʌnθli fiː/", "Noun phrase"]
+    ].map(([word, meaningAZ, definition, example, exampleAZ, collocation, pronunciation, partOfSpeech]) => ({
+        word, meaningAZ, definition, example, exampleAZ, collocation, pronunciation, partOfSpeech,
+        group: "Everyday Banking"
+    })),
+
+    contexts: [
+        {
+            title: "At the Bank",
+            text: "Aysel wanted to open a bank account. She chose a current account for everyday payments and asked if there was a monthly fee. The bank gave her a debit card.",
+            textAZ: "Aysel bank hesabı açmaq istəyirdi. Gündəlik ödənişlər üçün cari hesab seçdi və aylıq xidmət haqqının olub-olmadığını soruşdu. Bank ona debet kartı verdi.",
+            targetWords: ["open a bank account", "current account", "monthly fee", "debit card"]
+        },
+        {
+            title: "Paying the Rent",
+            text: "Murad checked his account balance before making a bank transfer to pay his rent. A week later, he checked his bank statement to see whether the payment appeared on it.",
+            textAZ: "Murad kirayə haqqını bank köçürməsi ilə ödəməzdən əvvəl hesabındakı qalığı yoxladı. Bir həftə sonra ödənişin görünüb-görünmədiyini öyrənmək üçün hesabından çıxarışa baxdı.",
+            targetWords: ["account balance", "bank transfer", "bank statement"]
+        }
+    ],
+
+    quiz: [
+        ["Which account is mainly used to save money?", ["A current account", "A savings account", "A bank statement", "A debit card"], 1, "A savings account is for money you want to save.", "Əmanət hesabı pul yığmaq üçündür."],
+        ["You take money out of an ATM. What do you do?", ["Deposit cash", "Open an account", "Withdraw cash", "Check a statement"], 2, "Withdraw means take money out.", "Withdraw hesabdan pul çıxarmaq deməkdir."],
+        ["What shows the payments into and out of your account?", ["A bank statement", "A debit card", "A monthly fee", "A savings account"], 0, "A bank statement records account activity.", "Hesabdan çıxarış daxil olan və çıxan ödənişləri göstərir."],
+        ["I sent the rent directly from my account to my landlord's account. What did I make?", ["A cash withdrawal", "A monthly fee", "An account balance", "A bank transfer"], 3, "A bank transfer moves money between accounts.", "Bank köçürməsi bir hesabdan digərinə pul göndərməkdir."]
+    ].map(([question, options, answer, explanation, explanationAZ]) => ({
+        question, options, answer, explanation, explanationAZ
+    })),
+
+    translations: [
+        ["Bank hesabı açmaq istəyirəm.", "open a bank account", "I'd like to open a bank account."],
+        ["Kirayə haqqını bank köçürməsi ilə ödədim.", "pay by bank transfer", "I paid the rent by bank transfer."],
+        ["Bankomatdan nağd pul çıxarmalıyam.", "withdraw cash", "I need to withdraw cash from an ATM."],
+        ["Bu hesabın aylıq xidmət haqqı var?", "monthly fee", "Does this account have a monthly fee?"]
+    ].map(([az, hint, modelAnswer]) => ({ az, hint, modelAnswer })),
+
+    speaking: [
+        {
+            question: "Role-play opening a bank account. Ask about the monthly fee, the debit card, and online banking.",
+            questionAZ: "Bank hesabı açma dialoqu qurun. Aylıq xidmət haqqı, debet kartı və onlayn bankçılıq haqqında suallar verin."
+        },
+        {
+            question: "Do you prefer paying by card or in cash? Give two reasons and a real-life example.",
+            questionAZ: "Kartla, yoxsa nağd ödəməyə üstünlük verirsiniz? İki səbəb və real həyatdan bir nümunə göstərin."
+        }
+    ]
+});
